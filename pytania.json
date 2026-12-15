@@ -1,0 +1,1618 @@
+[
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Czym jest informacja i zadanie algorytmiczne oraz jakie są własności i sposoby zapisu algorytmów?",
+    "odpowiedz": "**Informacja** – dane z nadanym kontekstem (np. 30 stopni).\n\n**Dane** – surowe dane (np. 30).\n\n**Zadanie algorytmiczne** – opis problemu składający się ze specyfikacji danych wejściowych i specyfikacji wyniku. Rozwiązaniem zadania jest algorytm.\n\n**Własności:**\n- poprawność,\n- skończoność,\n- ogólność,\n- efektywność (zużywa możliwie mało czasu),\n- posiadanie wejścia i wyjścia.\n\n**Sposoby zapisania:**\n- opis słowny,\n- lista kroków,\n- schemat blokowy,\n- pseudokod,\n- kod w języku programowania."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Na czym polega algorytmizacja i czym charakteryzują się schematy zwarte Nassi-Schneidermana (NS)?",
+    "odpowiedz": "**Algorytmizacja** – proces przekładania problemu na algorytm.\n\n**Schematy zwarte Nassi-Schneidermana (NS)** – graficzna metoda opisu algorytmów strukturalnych (sekwencja, wybór, pętla)."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Czym różni się składnia od semantyki języka programowania oraz jakie są podstawowe konstrukcje programowania strukturalnego?",
+    "odpowiedz": "**Składnia** – zbiór reguł określających poprawną formę zapisu kodu (symbole, słowa kluczowe itp.).\n\n**Semantyka** – co dany zapis kodu naprawdę robi.\n\n**Przykład:**\n- składnia: `a + b`\n- semantyka: `2 + 3 = 5` lub `\"a\" + \"b\" = \"ab\"`\n\n**Podstawowe konstrukcje programowania strukturalnego:**\n- sekwencja (wykonywanie kolejno instrukcji),\n- wybór,\n- iteracja."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Jakie wyróżniamy proste typy danych oraz jak koduje się w pamięci znaki, liczby stałopozycyjne i zmiennopozycyjne?",
+    "odpowiedz": "**Proste typy danych:**\n- całkowite,\n- zmiennoprzecinkowe,\n- znakowe,\n- logiczne.\n\n**Kodowanie znaków:**\n- **ASCII** – podstawowy standard 128 znaków,\n- **Unicode i UTF-8** – uniwersalne standardy obejmujące znaki wszystkich pism.\n\n**Kodowanie liczb stałopozycyjnych:**\n- **bez znaku (NKB)** – zakres od 0 do 2^n - 1 dla n bitów,\n- **ZM (znak-moduł)** – najstarszy bit określa znak,\n- **ZU1** – zanegowanie bitów liczby dodatniej daje ujemną,\n- **ZU2** – zanegowanie bitów liczby dodatniej oraz dodanie 1.\n\n**Kodowanie liczb zmiennoprzecinkowych (IEEE 754):**\n- **bit znaku (S)** – znak liczby,\n- **wykładnik (E)** – rząd wielkości (przesunięcie przecinka),\n- **mantysa (M)** – cyfry znaczące liczby."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Czym są strukturalne typy danych w językach programowania i jakie są ich główne przykłady?",
+    "odpowiedz": "**Strukturalne typy danych** – typ danych zbudowany z wielu elementów powiązanych ze sobą (statyczne, dynamiczne, jednorodne, niejednorodne).\n\n**Przykłady:**\n- tablica,\n- set,\n- map,\n- string,\n- słownik."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Na czym polega podejście zstępujące i wstępujące w programowaniu oraz czym różni się procedura od funkcji?",
+    "odpowiedz": "**Podejście zstępujące** – definiujemy główny problem i dzielimy go na mniejsze.\n\n**Podejście wstępujące** – tworzymy małe, konkretne funkcje, a następnie łączymy je w większe moduły.\n\n**Procedura** – nie zwraca bezpośrednio wartości (wykonuje ciąg czynności lub zmian w programie).\n\n**Funkcja** – zwraca konkretną wartość (obliczenie i dostarczenie wyniku)."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Na czym polega rekurencja w programowaniu, jakie klasyczne problemy rozwiązuje i czym są modele danych?",
+    "odpowiedz": "**Rekurencja** – funkcja wywołuje samą siebie (wymaga warunku stopu).\n\n**Rozwiązuje:**\n- silnię,\n- ciąg Fibonacciego,\n- problemy metodą \"dziel i zwyciężaj\".\n\n**Model danych** – opis tego, jak dane są zorganizowane, powiązane i jakie operacje można na nich wykonać."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Czym jest złożoność obliczeniowa algorytmu, funkcja złożoności oraz rząd złożoności (notacja asymptotyczna)?",
+    "odpowiedz": "**Złożoność obliczeniowa** – miara określająca, ile zasobów komputera zużyje algorytm w zależności od rozmiaru danych wejściowych (np. czas, pamięć).\n\n**Przypadki analizy:**\n- pesymistyczny,\n- średni,\n- optymistyczny.\n\n**Funkcja złożoności** – wzór matematyczny zliczający wszystkie operacje wykonywane przez algorytm dla danych o rozmiarze n.\n\n**Rząd złożoności** – uzyskujemy, upraszczając funkcję złożoności i zostawiając wyraz najwyższego rzędu.\n\n**Notacja asymptotyczna:**\n- **O** – ograniczenie górne (algorytm zadziała nie wolniej niż dany rząd),\n- **Omega (Ω)** – ograniczenie dolne (minimalna liczba kroków),\n- **Theta (Θ)** – ograniczenie ścisłe z obu stron (rząd wzrostu, gdy ograniczenie górne i dolne są takie same)."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Jakie są podstawowe pojęcia lingwistyki matematycznej oraz czym są wzorce, wyrażenia regularne, automaty i gramatyki?",
+    "odpowiedz": "**Pojęcia lingwistyki matematycznej:**\n- **alfabet** – skończony zbiór symboli,\n- **słowo (łańcuch)** – skończony ciąg symboli z danego alfabetu,\n- **język formalny** – podzbiór wszystkich możliwych słów, jakie da się ułożyć z alfabetu.\n\n**Wzorzec** – szablon opisujący regułę dopasowania ciągu znaków.\n**Wyrażenie regularne** – wzorzec tekstowy opisujący zbiór ciągów znaków (dopasowanie, szukanie, walidacja).\n\n**Automat** – model maszyny, która przechodzi między określonymi stanami w reakcji na sygnał wejściowy:\n- **automat skończony** – nie posiada pamięci, wie tylko w jakim jest stanie,\n- **automat ze stosem** – rozszerza automat skończony o stos, w każdym kroku analizuje bieżący stan oraz symbol na szczycie stosu (możliwe badanie zagnieżdżeń),\n- **Maszyna Turinga** – posiada nieskończoną taśmę pamięci (najogólniejszy model obliczeń).\n\n**Gramatyka formalna** – zbiór reguł (produkcji) służący do generowania wszystkich poprawnych słów danego języka (np. regularna, bezkontekstowa)."
+  },
+  {
+    "przedmiot": "Wprowadzenie do informatyki",
+    "pytanie": "Czym charakteryzują się klasy problemów P, NP i NP-zupełne oraz na czym opiera się teoria i maszyna Turinga?",
+    "odpowiedz": "**P** – problemy, które komputer potrafi szybko rozwiązać (czas działania rośnie wielomianowo względem rozmiaru danych).\n\n**NP** – problemy, dla których niekoniecznie znamy szybki sposób rozwiązania, ale gdy dostaniemy gotowy wynik, jesteśmy w stanie szybko (w czasie wielomianowym) sprawdzić, czy jest poprawny.\n\n**NP-zupełne** – najtrudniejsze problemy w klasie NP; szybkie rozwiązanie jednego problemu NP-zupełnego pozwala przetłumaczyć i szybko rozwiązać każdy inny problem z klasy NP.\n\n**Maszyna Turinga** – abstrakcyjna maszyna posiadająca nieskończoną taśmę pamięci; głowica jest ustawiona nad jednym z pól i w zależności od stanu oraz odczytanego znaku decyduje, co wpisać w pole, w którą stronę się poruszyć (w lewo lub w prawo) i do jakiego stanu przejść. Przetwarza dane wejściowe w konkretny wynik (teoria: uniwersalny model obliczeń – wykona każdy algorytm oraz wyznacza granice obliczalności, np. problem stopu)."
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jaka jest budowa programu w języku C, czym są zmienne, stałe, operatory i wyrażenia oraz jak przebiega kompilacja i uruchamianie programu?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym charakteryzuje się programowanie imperatywne i jak zapisuje się algorytmy za pomocą schematów Nassi-Schneidermana?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jaka jest różnica między funkcjami standardowymi a własnymi w języku C oraz jaką rolę pełnią prototypy funkcji?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jak działają instrukcje warunkowe i wyboru (if, if...else, switch) w języku C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Na czym polega niejawna konwersja oraz jawne rzutowanie typów w języku C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym różnią się pętle while, do...while oraz for w języku C i kiedy stosuje się każdą z nich?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym różnią się zmienne lokalne od globalnych (zasięg i czas życia) oraz jakie grupy operatorów występują w języku C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym są zmienne wskaźnikowe, jak działa arytmetyka wskaźnikowa oraz jak przekazuje się wskaźniki jako argumenty funkcji w C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jak deklaruje się i inicjalizuje tablice statyczne jedno- i wielowymiarowe, tablice o zmiennym rozmiarze (VLA) oraz tablice wskaźników w C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jak działa dynamiczna alokacja pamięci (malloc, calloc, realloc, free) oraz jakie wyróżniamy klasy pamięci (auto, static, extern, register) w C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jak reprezentowane są łańcuchy znakowe (C-stringi) i jakie funkcje służą do ich wczytywania, wypisywania oraz przetwarzania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym różnią się struktury (struct), unie (union), pola bitowe, typy wyliczeniowe (enum) oraz aliasy typedef w języku C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jak realizuje się operacje plikowe (tekstowe i binarne), tryby otwarcia plików oraz dostęp swobodny (fseek, ftell) w języku C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Czym różnią się formatowane i nieformatowane funkcje wejścia-wyjścia w C oraz jak działają specyfikatory formatu dla printf() i scanf()?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jakie są zasady priorytetów i łączności operatorów w C oraz jak obsługuje się datę i czas w bibliotece standardowej?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie strukturalne (zagadnienia dotyczą języka C)",
+    "pytanie": "Jaką rolę pełni preprocesor języka C (dyrektywy #include, #define, kompilacja warunkowa) oraz jakie główne zmiany wprowadził standard C99?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jakie są główne paradygmaty i filary programowania obiektowego (abstrakcja, hermetyzacja, dziedziczenie, polimorfizm) w języku C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Na czym polega przeciążanie operatorów, jaką rolę pełni wskaźnik this oraz czym różnią się referencje od wskaźników w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jak działają funkcje wirtualne, wirtualne destruktory oraz klasy abstrakcyjne (czysto wirtualne) w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jak zbudowany jest strumieniowy system wejścia-wyjścia w C++ (iostream, fstream, stringstream) i jak formatuje się w nim dane?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jak działa dynamiczna alokacja pamięci (operatory new i delete) oraz czym charakteryzują się statyczne pola i metody klas w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Do czego służą szablony funkcji i klas (programowanie uogólnione) oraz przestrzenie nazw (namespace) w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jak działa mechanizm obsługi wyjątków (try, catch, throw) i rozwijania stosu w języku C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jakie możliwości oferuje klasa std::string oraz z jakich głównych komponentów składa się biblioteka STL (kontenery, iteratory, algorytmy)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Czym charakteryzują się wizualne biblioteki i frameworki obiektowe VCL, .NET oraz Qt?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w C++",
+    "pytanie": "Jakie są główne mechanizmy tworzenia aplikacji okienkowych w bibliotece Qt (sygnały i sloty, zarządzanie pamięcią, układy widgetów)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jaka jest definicja algorytmu, jakie cechy musi spełniać poprawny algorytm oraz jak wyraża się jego złożoność i zapis?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Na czym polegają techniki algorytmiczne: dziel i zwyciężaj, metoda zachłanna, programowanie dynamiczne oraz rekurencja?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jak działają i jaką złożoność mają algorytmy sortowania: BubbleSort, InsertSort, SelectSort, QuickSort oraz MergeSort?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Na czym polega problem flagi polskiej i flagi francuskiej oraz jak działają algorytmy selekcji Hoare'a i magicznych piątek?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jakie są podstawowe algorytmy wyszukiwania informacji w tablicach (wyszukiwanie liniowe, binarne, interpolacyjne) i jaka jest ich złożoność?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jak działają algorytmy wyszukiwania wzorca w tekście (np. naiwny, KMP, Karp-Rabin) oraz jaką rolę pełnią w nich funkcje haszujące?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Czym charakteryzują się dynamiczne struktury danych: stos (LIFO), kolejka (FIFO) oraz lista (jedno- i dwukierunkowa)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Czym jest drzewo w informatyce oraz jak działają i czym się różnią drzewa BST, AVL oraz B-drzewa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jaka jest definicja kopca binarnego i jak przebiega algorytm sortowania przez kopcowanie (HeapSort)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Jak reprezentuje się grafy w pamięci oraz jakie są główne algorytmy grafowe (BFS, DFS, Dijkstra, MST) i ich zastosowania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Czym jest otoczka wypukła zbioru punktów i jak krok po kroku działa algorytm Grahama?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy algorytmiki",
+    "pytanie": "Czym są problemy klasy NP i NP-zupełne w algorytmice i jakie są ich klasyczne przykłady (np. SAT, problem komiwojażera, plecakowy)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie są główne zadania, zasady działania oraz architektury (struktura monolityczna, mikrojądro, hybrydowa) systemów operacyjnych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jak działają uprawnienia (rwx, ACL), rodzaje plików, potoki, przekierowania strumieni i kontrola procesów w środowisku powłoki (shell)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Na czym polega programowanie w powłoce (skrypty bash), obsługa sygnałów (trap) oraz przetwarzanie tekstu za pomocą sed i awk?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jak działa narzędzie make i pliki Makefile oraz czym różni się tworzenie i linkowanie bibliotek statycznych (.a) od współdzielonych (.so) w C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie są podstawowe pojęcia i operacje w rozproszonym systemie kontroli wersji Git (repozytorium, commit, gałęzie, scalanie, konflikty)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie mechanizmy komunikacji międzyprocesowej (IPC) występują w systemach uniksowych (potoki nienazwane, FIFO, kolejki komunikatów, pamięć współdzielona, semafory)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Czym różni się proces od wątku oraz na czym polega szeregowanie zadań procesora, wywłaszczanie, przełączanie kontekstu, zakleszczenie i głodzenie?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Na czym polega problem sekcji krytycznej i jak realizuje się synchronizację wątków POSIX (pthread) za pomocą muteksów i semaforów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jak działa pamięć wirtualna, stronicowanie, algorytmy zastępowania stron (FIFO, LRU, optymalny) oraz odwzorowywanie plików w pamięci (mmap)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie są zadania systemu plików, czym różni się alokacja ciągła, listowa i indeksowa (i-węzły) oraz dowiązania twarde od symbolicznych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie są metody obsługi urządzeń wejścia-wyjścia (odpytywanie/polling, przerwania sprzętowe, bezpośredni dostęp do pamięci DMA)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jak zarządzana jest pamięć masowa (algorytmy planowania dostępu do dysku, sterowniki urządzeń) oraz jak działa buforowane I/O w bibliotece C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wstęp do systemów operacyjnych",
+    "pytanie": "Jakie są podstawowe mechanizmy ochrony i bezpieczeństwa w systemach operacyjnych (uwierzytelnianie, kontrola dostępu, izolacja procesów)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Czym charakteryzują się modele warstwowe ISO/OSI i TCP/IP, jakie są rodzaje sieci oraz podstawowe urządzenia sieciowe (hub, switch, router)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jak działa adresacja w warstwie 2 (adresy MAC) oraz w warstwie 3 (adresy IPv4 i IPv6, maski podsieci, CIDR)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Czego dotyczą standardy IEEE 802.1 i 802.3 oraz jak działają protokół STP, agregacja łączy (LACP), Port Security i sieci VLAN?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jakie są zadania warstwy sieciowej oraz czym różni się trasowanie statyczne od dynamicznego na przykładzie protokołów RIP i OSPF?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Czym są listy kontroli dostępu (ACL standardowe i rozszerzone) oraz jak działa translacja adresów NAT (statyczna, dynamiczna, PAT)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jak działa dynamiczne przydzielanie adresów IP za pomocą protokołu DHCP (proces DORA) oraz SLAAC w IPv6?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Czym różnią się protokoły warstwy transportowej TCP i UDP (niezawodność, nawiązywanie połączenia, kontrola przepływu, zastosowania)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jak działają i do czego służą protokoły warstwy aplikacji: DNS, SMTP/IMAP/POP3, SSH, RDP, VNC oraz FTP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jakie są podstawowe zagrożenia i mechanizmy zapewniania bezpieczeństwa w sieciach komputerowych (firewalle, VPN, szyfrowanie, segmentacja)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sieci komputerowych",
+    "pytanie": "Jakie są główne kierunki rozwoju lokalnych sieci komputerowych (standardy Wi-Fi 6/7, sieci definiowane programowo SDN, PoE, 10GbE+)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Jakie rodzaje błędów występują w obliczeniach numerycznych oraz co oznaczają pojęcia uwarunkowania zadania, poprawności i stabilności numerycznej oraz reguły Kahana?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Na czym polega schemat Hornera, interpolacja wielomianowa (Lagrange'a, Newtona) oraz wzór iteracyjny Neville'a?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Czym są funkcje sklejane (splajny, np. kubiczne) oraz wielomiany ortogonalne i jakie mają zastosowanie w analizie numerycznej?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Czym różni się aproksymacja średniokwadratowa od jednostajnej oraz na czym polega metoda najmniejszych kwadratów i układy Czebyszewa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Na czym polega całkowanie numeryczne za pomocą kwadratur interpolacyjnych, złożonych kwadratur Newtona-Cotesa (trapezów, Simpsona) oraz kwadratur Gaussa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Jakie są bezpośrednie i iteracyjne metody rozwiązywania układów równań liniowych oraz na czym polega metoda ortogonalizacji Householdera (rozkład QR)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Jak działają metody rozwiązywania równań nieliniowych i ich układów (bisekcja, siecznych, wielowymiarowa metoda Newtona) i od czego zależy ich zbieżność?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Jak rozwiązuje się numerycznie równania różniczkowe zwyczajne (zagadnienie początkowe) za pomocą metody Eulera oraz metod Rungego-Kutty?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Algorytmy analizy numerycznej",
+    "pytanie": "Czym są wartości własne i wektory własne macierzy oraz jak wyznacza się je metodami numerycznymi (np. metoda potęgowa, algorytm QR)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jakie są główne cechy języka Java (JVM, bytecode, niezależność od platformy), struktura programu, modularyzacja oraz narzędzia budowania i zarządzania zależnościami (Maven/Gradle)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jakie typy danych (proste i referencyjne), operatory, tablice oraz klasy do obsługi łańcuchów znaków (String, StringBuilder) występują w Javie?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jak w Javie realizuje się programowanie obiektowe (klasy, konstruktory, przeciążanie i przesłanianie metod, modyfikatory dostępu, kompozycja, dziedziczenie, klasy abstrakcyjne, interfejsy)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jakie mechanizmy programowania funkcyjnego (wyrażenia lambda, interfejsy funkcyjne, Stream API), typów generycznych (generics) i kolekcji oferuje Java?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jak buduje się graficzny interfejs użytkownika (GUI) w Javie (Swing/JavaFX: kontenery, komponenty, menedżery układu, obsługa zdarzeń)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jaka jest hierarchia wyjątków w Javie (checked vs unchecked), jak działa obsługa wyjątków (try-catch-finally, try-with-resources) oraz logowanie pracy aplikacji?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jak zorganizowany jest system wejścia-wyjścia w Javie (strumienie bajtowe i znakowe java.io, java.nio, serializacja obiektów)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jak realizuje się komunikację sieciową (gniazda TCP/UDP, klient HTTP) oraz usługi sieciowe (REST, SOAP) w języku Java?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jak tworzy się wątki w Javie (Thread, Runnable, ExecutorService) i jak synchronizuje się dostęp do zasobów (synchronized, Lock, kolekcje współbieżne)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "W jaki sposób aplikacje Java łączą się z bazami danych i utrwalają dane (JDBC, JPA, Hibernate, wzorzec ORM)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie obiektowe w Java",
+    "pytanie": "Jakie są podstawowe mechanizmy i dobre praktyki bezpieczeństwa w aplikacjach Java (walidacja danych, szyfrowanie JCA, uwierzytelnianie i autoryzacja)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Czym jest baza danych, jakie pełni funkcje w organizacji oraz jak klasyfikuje się współczesne bazy danych (relacyjne, NoSQL: dokumentowe, klucz-wartość, kolumnowe, grafowe)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Czym jest System Zarządzania Bazą Danych (SZBD/DBMS), jakie ma funkcje oraz jakie wyróżniamy modele danych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Na czym opiera się relacyjny model danych (relacja, krotka, atrybut, klucze główny i obcy, więzy integralności, operacje algebry relacji)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Na czym polega modelowanie pojęciowe danych za pomocą diagramów związków encji (ERD: encje, atrybuty, związki i ich liczności)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Jakie są reguły transformacji modelu związków encji (ERD) do modelu relacyjnego (encje, związki 1:1, 1:N, M:N) oraz na czym polega normalizacja (1NF, 2NF, 3NF)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Jakie są najpopularniejsze współczesne silniki relacyjnych baz danych oraz jakie narzędzia administracyjno-programistyczne służą do pracy z nimi?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Jak za pomocą języka SQL (DDL) tworzy się i modyfikuje tabele, związki, więzy integralności (PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK) oraz indeksy?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Jak w języku SQL (DML) realizuje się wstawianie, modyfikowanie i usuwanie danych (INSERT, UPDATE, DELETE) z zachowaniem spójności transakcyjnej (ACID)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Jak konstruuje się złożone zapytania SELECT w SQL (złączenia JOIN, grupowanie GROUP BY, filtrowanie HAVING, podzapytania, funkcje agregujące)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Wprowadzenie do systemów baz danych",
+    "pytanie": "Na czym polega optymalizacja zapytań SQL (rola indeksów B-drzewiastych, analiza planu wykonania EXPLAIN, unikanie kosztownych operacji)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie są podstawowe pojęcia grafiki 2D (piksel, rozdzielczość, głębia bitowa, przestrzenie barw RGB, CMYK, HSV, kanał alfa)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie są główne narzędzia i biblioteki służące do tworzenia i przetwarzania grafiki rastrowej oraz czym się charakteryzują?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Czym różnią się przekształcenia rastrowe punktowe (bezkontekstowe) od kontekstowych (filtracja splotowa) oraz na czym polega interpolacja obrazu?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Czym różni się bezstratna od stratnej kompresji obrazu rastrowego i jak działają popularne formaty (PNG, GIF, JPEG, WebP)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jak reprezentuje się grafikę wektorową 2D (krzywe Beziera, B-sklejane), jakie przekształcenia geometryczne się stosuje i jakie narzędzia ją obsługują?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie są podstawowe pojęcia i metody reprezentacji obiektów w grafice 3D (siatki wielokątów, woksele, krzywe/powierzchnie NURBS, graf sceny i hierarchia obiektów)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jak realizuje się przekształcenia geometryczne obiektów 3D (translacja, rotacja, skalowanie) za pomocą macierzy i współrzędnych jednorodnych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie narzędzia, silniki i API graficzne (np. Blender, OpenGL, DirectX, Vulkan, WebGL) wykorzystuje się w grafice 3D?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie podstawowe operacje wykonuje się na siatkach 3D (teselacja, upraszczanie/decymacja, wygładzanie normalnych, mapowanie UV)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Na czym polega potok renderowania sceny 3D, rzutowanie (równoległe i perspektywiczne) oraz modele oświetlenia (Phonga, PBR) i cieniowania (Gouraud, Phong)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy grafiki komputerowej",
+    "pytanie": "Jakie są podstawy i rodzaje animacji rastrowej i wektorowej (animacja poklatkowa, klatki kluczowe i interpolacja/tweening, animacja szkieletowa)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Czym zajmuje się inżynieria oprogramowania, jakie są zasady etyki zawodowej inżyniera oprogramowania oraz jakie są etapy i modele cyklu życia oprogramowania (kaskadowy, spiralny, iteracyjny, Agile)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Na czym polega analiza systemów informacyjno-decyzyjnych oraz modelowanie procesów biznesowych i dokumentów w notacjach BPMN i XML?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Czym jest inżynieria wymagań, jak dzieli się wymagania (funkcjonalne i pozafunkcjonalne) oraz jak przebiega ich pozyskiwanie, specyfikacja i walidacja?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Czym różni się podejście strukturalne od obiektowego w projektowaniu oprogramowania oraz do czego służą notacje DFD, ERD, UML i narzędzia CASE?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Czym różnią się modele danych: konceptualny, logiczny i implementacyjny (fizyczny) oraz jak uwzględnia się podejście obiektowe i UX podczas projektowania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Jakie są zasady projektowania użytecznego interfejsu użytkownika (heurystyki Nielsena, dostępność WCAG), narzędzia prototypowania oraz wyzwania internacjonalizacji (i18n/l10n)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Jakie są zasady projektowania systemów kodowania danych (kody znaczące, nieznaczące, hierarchiczne) oraz jak działają cyfry kontrolne (np. PESEL, ISBN, EAN)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Czym różni się weryfikacja od walidacji oprogramowania oraz jakie są poziomy i metody testowania (jednostkowe, integracyjne, systemowe, akceptacyjne; czarnoskrzynkowe i białoskrzynkowe)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Na czym polega pielęgnacja i rozwój oprogramowania na etapie eksploatacji, zarządzanie zmianą, zarządzanie konfiguracją oraz migracja/wymiana systemu?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy inżynierii oprogramowania",
+    "pytanie": "Jakie modele i normy zapewnienia jakości oprogramowania stosuje się w praktyce (np. ISO/IEC 25010, ISO 9001, CMMI)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Czym jest bezpieczeństwo informacji (triada CIA: poufność, integralność, dostępność), jakie są typowe zagrożenia oraz standardy zarządzania (np. ISO/IEC 27001)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie są rodzaje wirtualizacji (pełna, parawirtualizacja, konteneryzacja), jej zastosowania, zalety oraz specyficzne zagrożenia bezpieczeństwa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie mechanizmy bezpieczeństwa wbudowane są w systemy operacyjne i na czym polega utwardzanie (hardening) systemu operacyjnego?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie są podstawowe pojęcia i cele kryptografii (szyfrowanie, deszyfrowanie, klucz, algorytm, zasada Kerckhoffsa, kryptoanaliza)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Czym różni się kryptografia symetryczna (np. AES) od asymetrycznej (np. RSA, ECC), jakie mają zalety, wady i typowe zastosowania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Czym jest kryptograficzna funkcja skrótu (hash), jakie warunki musi spełniać i jakie są przykłady bezpiecznych oraz wycofanych algorytmów (SHA-256, SHA-3, MD5, SHA-1)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jak działa Infrastruktura Klucza Publicznego (PKI), certyfikaty cyfrowe X.509, podpis elektroniczny oraz protokół TLS/SSL?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie są najczęstsze zagrożenia dla bezpieczeństwa danych (wycieki, utrata, ransomware) oraz podstawowe metody ich ochrony (kopie zapasowe 3-2-1, szyfrowanie, DLP)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie są główne rodzaje złośliwego oprogramowania (wirusy, robaki, trojany, ransomware, spyware, rootkity) oraz metody wykrywania i ochrony przed nimi?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jakie są najczęstsze ataki w sieciach komputerowych (MITM, DDoS, ARP/DNS spoofing, sniffing) oraz podstawowe metody obrony przed nimi?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Jak działają zapory sieciowe (firewalle bezstanowe, stanowe, NGFW, WAF) oraz wirtualne sieci prywatne (VPN: IPsec, WireGuard, OpenVPN)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Bezpieczeństwo informacji",
+    "pytanie": "Czym jest Polityka Bezpieczeństwa Informacji (PBI), jakie elementy powinna zawierać i jaką rolę pełni w organizacji?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Jak działa architektura klient-serwer i protokół HTTP/HTTPS oraz jaka jest struktura dokumentu HTML5, rola znaczników semantycznych i walidatorów W3C?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Jak działa stylowanie stron w CSS (sposoby dołączania, kaskadowość i specyficzność selektorów, model pudełkowy Box Model, walidacja CSS)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Jak buduje się formularze HTML5 i dlaczego walidacja danych (atrybuty HTML5, wyrażenia regularne, walidacja po stronie serwera) jest kluczowa dla bezpieczeństwa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Na czym polega responsywne projektowanie stron (RWD), dostępność (WCAG), aplikacje PWA, optymalizacja SEO oraz wykorzystanie narzędzi deweloperskich przeglądarki?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Jaką rolę pełni język JavaScript po stronie klienta, jak osadza się skrypty w HTML oraz jakie są jego podstawowe elementy składni i wbudowane obiekty?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Czym jest Obiektowy Model Dokumentu (DOM) oraz jak za pomocą JavaScript obsługuje się zdarzenia, pola formularzy i wyrażenia regularne?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Czym jest biblioteka jQuery, jakie problemy historycznie rozwiązywała (manipulacja DOM, zdarzenia, AJAX) i jakie ma dziś zastosowanie?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy aplikacji internetowych",
+    "pytanie": "Jak działa framework CSS Bootstrap (system siatki grid, breakpointy responsywne, gotowe komponenty i klasy pomocnicze)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Jakie wyróżniamy główne paradygmaty programowania oraz generacje języków programowania ?",
+    "odpowiedz": "**Paradygmat programowania** – fundamentalny styl i model budowania programów (współczesne języki często są wieloparadygmatowe). **Imperatywny** (opisuje JAK program działa krok po kroku): - **Strukturalny / proceduralny** – podział programu na funkcje/procedury oraz bloki (`if`, pętle) zamiast skoków `goto` (stary sposób przechodzenia do innych sekcji w programie) (np. C) - **Obiektowy (OOP)** – łączenie danych i operujących na nich metod w klasy i obiekty (np. Java, C++); opiera się na: 1. **Abstrakcja** – ukrywanie implementacji, tylko istotne cechy obiektu (CO obiekt robi zamiast JAK to robi) 2. **Hermetyzacja** – ochrona danych wewnątrz klasy (`private`, `protected`, `public`), gettery/settery 3. **Dziedziczenie** – przejmowanie pól i metod z klasy bazowej przez klasę pochodną 4. **Polimorfizm** – jeden interfejs, wiele różnych zachowań obiektu w zależności od typu (`override`) **Deklaratywne** (opisuje CO chcemy uzyskać): - **Funkcyjny** – czyste funkcje matematyczne bez modyfikowania stanu pamięci - **Logiczny** – budujemy bazę wiedzy opartą na logice i zadajemy pytania (Prolog) - **Zapytaniowy / opisowy** – określenie pożądanego wyniku (SQL) **Generacje języków:** - **1GL (Język maszynowy)** – kod binarny wykonywany bezpośrednio przez CPU - **2GL (Asembler)** – symbole tłumaczone bezpośrednio na kod maszynowy - **3GL (Języki wysokiego poziomu)** – niezależne od sprzętu, czytelna składnia, kompilowane lub interpretowane (C, C++, Java) - **4GL (Języki bardzo wysokiego poziomu)** – pod konkretne zadanie, często deklaratywne (SQL) - **5GL (Języki logiczne)** – programista definiuje problem, fakty i ograniczenia, a algorytm rozwiązuje go sam (Prolog)"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Jak definiuje się składnię i semantykę języków oraz jakie istnieją mechanizmy typowania, przekazywania parametrów i przeciążania?",
+    "odpowiedz": "**Składnia** – zbiór reguł określających poprawną budowę, zapis i łączenie znaczników kodu **Semantyka** – określa znaczenie poprawnych składniowo instrukcji (jaki efekt wykonają) **Mechanizmy typowania:** - **statyczne** – kontrola typów podczas kompilacji - **dynamiczne** – kontrola typów podczas działania programu - **silne** – silnie blokuje mieszanie niepasujących typów - **słabe** – automatyczne rzutowanie - **jawne** – podanie ręczne typu - **wnioskowane** – kompilator sam dedukuje kontekst **Przekazywanie parametrów przez:** - **wartość** – kopia danych - **referencję** – adres oryginału - **wartość-wynik** – kopia wchodzi do funkcji i po zakończeniu jest kopiowana do oryginału - **nazwę / leniwe** – argument jest przekazywany jako wyrażenie i obliczany dopiero w momencie użycia wewnątrz funkcji **Przeciążenia:** - mechanizm polimorfizmu, tworzenie wielu operacji o tej samej nazwie - kilka metod może mieć różną liczbę i/lub typ argumentów i wykonywać inne rzeczy - nadanie operatorom własnego działania dla klas"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Czym charakteryzuje się programowanie imperatywne (zmienne, stan, wiązanie statyczne i dynamiczne, stos wywołań i zarządzanie pamięcią)?",
+    "odpowiedz": "**Programowanie imperatywne** – paradygmat polegający na opisaniu, jak krok po kroku rozwiązać problem.\n\n**Zmienna** – nazwa obszaru w pamięci, przechowującego wartość, którą można wielokrotnie modyfikować.\n\n**Stan** – zawartość wszystkich zmiennych i struktur danych w pamięci w danej chwili.\n\n**Wiązanie** – przypisanie nazwie w kodzie konkretnego typu, adresu lub implementacji funkcji.\n\n**Wiązanie statyczne** – zachodzi przed uruchomieniem programu (nie można już zmienić).\n\n**Wiązanie dynamiczne** – zachodzi dopiero w trakcie wykonania programu.\n\n**Stos wywołań (LIFO)** – obsługa wywołania funkcji, zapisanie argumentów, zmiennych lokalnych oraz adresu powrotu.\n\n**Zarządzanie pamięcią:**\n- **pamięć statyczna** – zmienne globalne i statyczne istniejące przez cały czas działania programu,\n- **stos** – automatyczna, szybka pamięć na zmienne lokalne,\n- **sterta (heap)** – pamięć przydzielana dynamicznie ręcznie przez programistę (new/delete, malloc/free)."
+  },
+
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Jakie są podstawy programowania funkcyjnego (czyste funkcje, niezmienność danych, rachunek lambda, funkcje wyższego rzędu, leniwa ewaluacja, inferencja typów)?",
+    "odpowiedz": "**Czyste funkcje** – dla tych samych argumentów zawsze zwracają ten sam wynik, nie modyfikują zmiennych i stanu zewnętrznego (bez efektów ubocznych). **Niezmienność danych** – raz utworzona wartość nie może zostać zmodyfikowana. **Rachunek lambda** – możliwość używania nienazwanych funkcji. **Funkcje wyższego rzędu** – funkcje można przypisać do zmiennych, przekazać jako argument do innych oraz zwracać jako wynik. **Leniwa ewaluacja** – obliczenia są wykonywane dopiero wtedy, gdy wynik jest potrzebny. **Inferencja typów (wnioskowanie)** – automatyczne dedukowanie typów na podstawie kontekstu."
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Na czym opiera się programowanie w logice na przykładzie języka Prolog (fakty, reguły, klauzule Horna, unifikacja, rezolucja i nawroty/backtracking)?",
+    "odpowiedz": "**Fakt** – bezwarunkowo prawdziwe twierdzenie.\n\n**Reguły** – zależność warunkowa zapisana przez nas.\n\n**Klauzule Horna** – sposób zapisu zdań w Prologu mających co najwyżej jeden wniosek (głowę), aby móc jednoznacznie wnioskować.\n\n**Unifikacja** – porównanie zapisów i podstawienie zmiennych tak, aby stały się identyczne.\n\n**Rezolucja** – mechanizm wnioskowania, polegający na zastępowaniu celu głównego podcelami, aż do dopasowania do znanych faktów.\n\n**Nawroty** – cofanie się silnika do ostatniego punktu wyboru i kasowanie przypisanych zmiennych, gdy ścieżka prowadzi do błędu."
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Czym charakteryzują się dodatkowe paradygmaty programowania: aspektowe (AOP), zdarzeniowe, generyczne, refleksyjne, reaktywne/przepływu danych oraz współbieżne i rozproszone?",
+    "odpowiedz": "**Programowanie aspektowe** – kod pomocniczy trafia do osobnych modułów.\n\n**Programowanie zdarzeniowe** – pętla zdarzeń, która nasłuchuje sygnałów i wywołuje do nich funkcje obsługi.\n\n**Programowanie generyczne** – duża reużywalność kodu poprzez używanie typów generycznych.\n\n**Programowanie refleksyjne** – program analizuje i modyfikuje własne struktury i zachowania w runtime (np. framework DI).\n\n**Programowanie reaktywne** – asynchroniczny strumień danych zmieniający się w czasie; opisujemy, co ma się stać, jak pojawią się nowe dane.\n\n**Programowanie przepływu danych** – program działa jak powiązana sieć komórek, zmiana w jednej automatycznie wyzwala przeliczanie innych (Excel).\n\n**Programowanie współbieżne** – wiele zadań jednocześnie (wątki) lub naprzemiennie na jednej maszynie.\n\n**Programowanie rozproszone** – jeden system realizuje wiele komputerów połączonych siecią."
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym jest uczenie maszynowe i jakie są jego główne rodzaje (uczenie nadzorowane, nienadzorowane, ze wzmocnieniem; podział zbioru danych i problem przeuczenia)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jakie środowiska i biblioteki języka Python stanowią podstawowy ekosystem do analizy danych i sztucznej inteligencji (NumPy, Pandas, Scikit-learn, PyTorch/TensorFlow, Jupyter)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jak działa algorytm k-najbliższych sąsiadów (k-NN), jak dobiera się parametr k i metrykę odległości oraz dlaczego wymaga skalowania cech?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Na czym polega regresja liniowa (prosta i wieloraka), funkcja kosztu MSE, metoda spadku gradientu oraz regularyzacja (L1/Lasso, L2/Ridge)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jak działają maszyny wektorów nośnych (SVM), czym jest margines klasyfikacji oraz na czym polega sztuczka jądrowa (kernel trick)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym różni się Analiza Głównych Składowych (PCA) od Liniowej Analizy Dyskryminacyjnej (LDA) w redukcji wymiarowości danych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jak buduje się drzewa decyzyjne (kryteria podziału: entropia/przyrost informacji, indeks Giniego), jak zapobiega się ich przeuczeniu (pruning) oraz jak działają lasy losowe?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jaka jest budowa sztucznego neuronu (perceptronu), jaką rolę pełnią wagi, bias oraz nieliniowe funkcje aktywacji (ReLU, sigmoid, tanh, softmax)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Na czym polega proces uczenia i wnioskowania w sieci neuronowej (propagacja w przód, funkcja straty, optymalizatory SGD/Adam, epoki i batche)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym różnią się sieci jednowarstwowe od wielowarstwowych (MLP) i jak działa algorytm propagacji wstecznej błędu (backpropagation)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym charakteryzują się sieci samoorganizujące się (np. mapy Kohonena SOM) oraz klasyczne sieci rekurencyjne (np. sieci Hopfielda, Elmana)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym jest uczenie głębokie (Deep Learning) i jakie techniki pozwalają trenować głębokie sieci (inicjalizacja wag, Batch Normalization, Dropout, połączenia rezydualne)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jak zbudowane są i jak działają głębokie splotowe sieci neuronowe (CNN: warstwy konwolucyjne, filtry/jądra, pooling) oraz gdzie się je stosuje?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Jak działają głębokie sieci rekurencyjne (RNN, LSTM, GRU), jaki problem rozwiązują bramki pamięci i w jakich zadaniach są wykorzystywane?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
+    "pytanie": "Czym są autoenkodery (enkoder, przestrzeń ukryta/latent space, dekoder), jakie są ich rodzaje (np. odszumiające, wariacyjne VAE) i zastosowania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jakie są podstawowe pojęcia i paradygmaty programowania obiektowego (klasy, obiekty, hermetyzacja, dziedziczenie, polimorfizm) oraz jak są realizowane w języku C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jak realizuje się wielokrotne wykorzystanie kodu w C++ (kompozycja, dziedziczenie prywatne, dziedziczenie wielokrotne, szablony) oraz czym różni się polimorfizm statyczny od dynamicznego?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jakie są najważniejsze biblioteki C++ oraz na czym polega metaprogramowanie z użyciem szablonów, klas cech (traits) i klas wytycznych (policies)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Na czym polega programowanie generyczne z wykorzystaniem biblioteki STL (kontenery, iteratory, funktory, algorytmy) oraz jakie wyróżniamy kontenery specjalne i numeryczne?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jakie możliwości w zakresie programowania generycznego i narzędzi pomocniczych oferują biblioteki Boost w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "W jaki sposób realizowane jest programowanie generyczne oraz szablony kontenerów i mechanizmów w bibliotece Qt?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jak działa strumieniowy system wejścia-wyjścia oraz mechanizmy obsługi błędów i wyjątków w języku C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jakie możliwości oferuje klasa std::string, narzędzia przetwarzania tekstu w STL i Boost oraz biblioteka wyrażeń regularnych w C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jak zarządza się pamięcią w C++, na czym polega technika RAII zapobiegająca wyciekom zasobów oraz jak działają inteligentne wskaźniki?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jaka jest składnia i zastosowanie wyrażeń lambda (listy przechwytujące) oraz krotek (std::tuple) w nowoczesnym C++?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie obiektowe (C++)",
+    "pytanie": "Jak organizuje się i wykonuje testy jednostkowe w języku C++ na przykładzie frameworka CPPUnit?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jak zbudowana jest architektura aplikacji webowej z bazą danych, jak działają metody i nagłówki HTTP oraz jak PHP odbiera dane z formularzy HTML?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jakie typy danych, tablice asocjacyjne, operacje na plikach oraz funkcje obsługi ciągów i wyrażeń regularnych występują w języku PHP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jak tworzy się funkcje i szablony w PHP oraz jak aplikacja internetowa współpracuje z systemem plików na serwerze WWW?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jak realizuje się programowanie obiektowe w PHP (klasy, modyfikatory dostępu, dziedziczenie, elementy statyczne, klasy abstrakcyjne, interfejsy, wyjątki)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jak przebiega współpraca aplikacji PHP z bazą danych MySQL i narzędziem phpMyAdmin oraz czym różnią się interfejsy mysqli i PDO?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jakie są zagrożenia transakcji internetowych, rola szyfrowania i certyfikatów cyfrowych oraz jak działają sesje i uwierzytelnianie w bezstanowym protokole HTTP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jaka jest strategia tworzenia bezpiecznych aplikacji webowych, jakie występują główne ataki sieciowe (np. SQLi, XSS, CSRF) i jak zabezpiecza się przed nimi aplikacje w PHP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Na czym polega model modułowej aplikacji internetowej i jak organizuje się strukturę plików na przykładzie serwisu firmowego?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Czym jest projektowanie obiektowe, wzorce projektowe i UML oraz jak działa architektura wielowarstwowa i wzorzec MVC w PHP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Na czym polega asynchroniczna transmisja danych z serwera i dynamiczna interakcja z użytkownikiem przy użyciu technologii AJAX, jQuery i PHP?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji internetowych",
+    "pytanie": "Jakie są aktualne platformy programistyczne do budowy aplikacji internetowych oraz na czym polega mapowanie obiektowo-relacyjne (ORM)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Na czym polega obiektowość w informatyce, analiza i modelowanie obiektowe systemów informatycznych oraz jakie wyróżniamy perspektywy modelu?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jak przebiega obiektowa analiza i specyfikacja wymagań z wykorzystaniem person, historyjek użytkownika (User Stories) oraz scenariuszy przypadków użycia?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jaka jest historia, ogólne zasady i typologia diagramów języka UML oraz jakie rodzaje związków i stereotypów w nim występują?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Na czym polega modelowanie perspektywy zewnętrznej systemu w UML za pomocą diagramów przypadków użycia oraz podstawowych diagramów sekwencji?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jak modeluje się perspektywę strukturalną systemu (klasy, związki, interfejsy) w UML oraz na czym polega metoda kart CRC?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jak modeluje się dynamikę i zachowanie systemu w UML za pomocą diagramów czynności, stanów, sekwencji oraz komunikacji (współpracy)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Do czego służą i jak buduje się diagramy komponentów oraz diagramy wdrożeniowe podczas modelowania implementacji systemu informatycznego?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Na czym polega profilowanie języka UML oraz do czego służy język formalnych ograniczeń OCL (Object Constraint Language)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jaką rolę pełnią narzędzia CASE w generowaniu kodu oraz jakie są cele, metody i narzędzia inżynierii odwrotnej oprogramowania?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Czym są wzorce projektowe (pojęcia, klasyfikacja, przykłady) oraz jakie wzorce stosuje się w zarządzaniu zasobami, aplikacjach webowych i interfejsach?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Jakie techniki obiektowe stosuje się w projektowaniu baz danych i na czym polega mapowanie obiektowo-relacyjne (ORM)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowana inżynieria oprogramowania",
+    "pytanie": "Czym charakteryzuje się podejście komponentowe, metodyki FDD i TDD, architektura SOA oraz inżynieria systemów czasu rzeczywistego, niezawodności i bezpieczeństwa?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak deklaruje się zmienne i stałe oraz jakie typy liczbowe, literały i mechanizmy bezpieczeństwa typów (w tym Optionals) występują w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak reprezentowane są napisy (String) i znaki (Character) oraz jakie operacje wykonuje się na literałach znakowych w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak działają instrukcje warunkowe (if, guard, switch) oraz pętle iteracyjne (for-in, while, repeat-while) w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak definiuje się i obsługuje tablice (Array) oraz typy wyliczeniowe (enum) w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Czym charakteryzują się złożone typy danych w Swift: struktury (struct), zbiory (Set) oraz słowniki (Dictionary)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak definiuje się i wywołuje funkcje w Swift, jak działają etykiety argumentów, parametry inout oraz typy funkcyjne i domknięcia (closures)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "W jaki sposób realizowane są paradygmaty programowania zorientowanego obiektowo w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak wygląda definicja klasy, jej składowe (właściwości, metody, inicjalizatory) oraz mechanizm dziedziczenia klas w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Czym są protokoły (protocol) w języku Swift, jak implementuje się zgodność z protokołem i rozszerzenia protokołów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Czym różnią się typy wartościowe (struktury, wyliczenia) od typów referencyjnych (klasy) i jak łączy się je w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "W jaki sposób obsługuje się kontrolki interfejsu użytkownika, akcje oraz wzorzec delegacji (delegates) w aplikacjach pisanych w Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie w języku SWIFT",
+    "pytanie": "Jak tworzy się komentarze dokumentacyjne oraz pisze testy jednostkowe (XCTest) w języku Swift?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jakie są podstawowe pojęcia zarządzania bazami danych oraz główne założenia relacyjnego modelu bazy danych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Na czym polega modelowanie struktury relacyjnego modelu danych (encje, relacje, klucze, więzy integralności, normalizacja)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jakie są główne zadania związane z zarządzaniem i administracją bazami danych SQL na przykładzie wybranych Systemów Zarządzania Bazami Danych (SZBD)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jakie narzędzia administracyjne, mechanizmy bezpieczeństwa (użytkownicy, role), metody importu/eksportu oraz strategie kopii zapasowych stosuje się w bazach SQL?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jakie są podstawowe pojęcia (twierdzenie CAP, model BASE) i główne rodzaje nierelacyjnych baz danych NoSQL?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Czym różnią się poszczególne rodzaje baz NoSQL (dokumentowe, klucz-wartość, kolumnowe, grafowe) na konkretnych przykładach i jak wygląda ich administracja?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jak realizuje się mechanizmy bezpieczeństwa (zarządzanie użytkownikami i rolami), import/eksport danych oraz kopie zapasowe w bazach NoSQL?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Jaka jest struktura i możliwości języka zapytań SQL (podział na DDL, DML, DQL, DCL) w relacyjnych bazach danych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zarządzanie bazami SQL i NoSQL",
+    "pytanie": "Czym charakteryzują się języki zapytań i mechanizmy odpytywania danych w wybranych bazach NoSQL (np. MongoDB, Neo4j, Cassandra)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jakie są podstawowe pojęcia, cele oraz zasady integracji systemów informatycznych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Czym charakteryzują się główne style integracji aplikacji: transfer plików, współdzielona baza danych, zdalne wywoływanie procedur (RPC) oraz przesyłanie komunikatów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jakie wyróżniamy rodzaje architektur integracyjnych (np. punkt-punkt, hub-and-spoke, szyna usług ESB, mikroserwisy) oraz jakie są ich wady i zalety?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jakie są najważniejsze wzorce integracji w zakresie informacji, aplikacji, danych oraz usług?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Na czym polega architektura sterowana zdarzeniami (EDA) oraz przetwarzanie sieciowe i chmurowe w kontekście integracji systemów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jakie podstawowe technologie oraz narzędzia (np. brokery wiadomości, bramy API, platformy ESB/iPaaS, narzędzia ETL) stosuje się w integracji systemów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jakie są najpopularniejsze standardy zapisu i wymiany dokumentów oraz danych w integracji systemów (XML, XSD, JSON, YAML, EDI)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jak działają systemy wymiany i kolejkowania wiadomości (MQ – np. RabbitMQ, Apache Kafka) w systemach rozproszonych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Czym różnią się usługi sieciowe SOAP i REST oraz jakie są główne standardy projektowania i dokumentowania tych serwisów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Jak przebiega integracja aplikacji chmurowych i hybrydowych oraz jakie usługi chmurowe służą do integracji systemów?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Integracja systemów",
+    "pytanie": "Na czym polega specyfika integracji systemów wykorzystujących elementy Internetu Rzeczy (IoT – protokoły lekkie jak MQTT, bramy brzegowe, strumienie danych)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Czym są webowe szkielety programistyczne (frameworki), jakie koncepcje i architektury realizują oraz jaki jest przekrój współczesnych technologii?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jakie języki programowania wykorzystuje się w aplikacjach internetowych oraz jakie standardy, rozszerzenia (np. TypeScript) i paradygmaty w nich dominują?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jaka jest architektura oraz główne mechanizmy szkieletu programistycznego Laravel do budowy warstwy usług aplikacji internetowych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jak w szkieletach webowych realizuje się warstwę danych, interakcję z bazami danych oraz operacje CRUD (np. poprzez ORM i migracje)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jaka jest budowa i zasady działania szkieletu programistycznego Angular do tworzenia warstwy prezentacji (komponenty, serwisy, wstrzykiwanie zależności, RxJS)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Na czym opiera się działanie biblioteki React do budowy warstwy prezentacji (komponenty, JSX, Virtual DOM, stan, właściwości props, hooki)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jak projektuje się i implementuje interfejsy programistyczne aplikacji internetowych (API) typu REST (zasoby, metody HTTP, kody odpowiedzi, bezstanowość)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jak we współczesnych frameworkach webowych realizuje się zarządzanie użytkownikami, uwierzytelnianie (sesje, JWT, OAuth2), autoryzację i bezpieczeństwo?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Szkielety programistyczne w aplikacjach internetowych",
+    "pytanie": "Jak przebiega diagnostyka błędów, testowanie oraz proces wdrażania i optymalizacji wydajności aplikacji budowanych w szkieletach webowych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Czym jest chmura obliczeniowa, jakie wyróżniamy rodzaje chmur (publiczna, prywatna, hybrydowa) oraz modele usług (IaaS, PaaS, SaaS, FaaS)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Jaką rolę pełnią techniki wirtualizacji (maszyny wirtualne, hiperwizory, konteneryzacja) w infrastrukturze chmur obliczeniowych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Jakie rodzaje pamięci masowych występują w chmurze obliczeniowej (obiektowa, blokowa, plikowa) i jak się je obsługuje?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Jakie rozwiązania i narzędzia w systemach Linux służą do budowy i zarządzania środowiskami chmurowymi (np. KVM, OpenStack, Docker, Kubernetes)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Na czym polega paradygmat programowania równoległego MapReduce oraz jak zbudowany jest system Apache Hadoop (HDFS, YARN)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Z jakich kluczowych elementów składa się nowoczesna aplikacja w chmurze obliczeniowej (architektura Cloud-Native, skalowalność, bezstanowość, odporność na awarie)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "W jaki sposób wykorzystuje się język Java i jego biblioteki (np. Spring Cloud, SDK chmurowe) do programowania aplikacji w chmurze?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Do czego służą i jak działają narzędzia Apache Pig oraz Apache Hive w ekosystemie chmury obliczeniowej i przetwarzania Big Data?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Jaka jest charakterystyka i przegląd głównych usług chmury obliczeniowej Amazon Web Services (AWS)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji w chmurze obliczeniowej",
+    "pytanie": "Jakie rozwiązania i kluczowe usługi chmurowe oferują firmy Google (Google Cloud Platform) oraz Microsoft (Microsoft Azure)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Na czym polega specyfika programowania mobilnego na platformę iOS oraz jak przebiega cykl życia aplikacji iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Z jakich warstw składa się architektura systemu iOS (Cocoa Touch, Media, Core Services, Core OS) i jak działa izolacja aplikacji (Sandbox)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak realizowany jest wzorzec architektoniczny Model-Widok-Kontroler (MVC) w aplikacjach na platformę iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jakie są wytyczne projektowania interfejsu Apple (Human Interface Guidelines) oraz czym różni się podejście deklaratywne w SwiftUI od imperatywnego w UIKit?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jakie możliwości oferuje środowisko Xcode oraz do czego służą Storyboard i Auto Layout podczas budowania interfejsu iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jaka jest rola i cykl życia kontrolera widoku (UIViewController) oraz widoku (UIView) w aplikacji iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jakie są zastosowania oraz ograniczenia symulatorów/emulatorów urządzeń mobilnych w procesie tworzenia aplikacji iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "W jaki sposób wykorzystuje się system kontroli wersji Git podczas tworzenia aplikacji iOS w środowisku Xcode?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak przebiega proces wytwarzania prostych aplikacji iOS (struktura projektu, nawigacja, obsługa zdarzeń interfejsu)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak tworzy się aplikacje iOS oparte o widoki list i tabel (UITableView / List w SwiftUI, źródła danych, ponowne użycie komórek)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak wykorzystuje się frameworki Core Location oraz MapKit do budowy aplikacji iOS opartych o mapy i lokalizację?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "W jaki sposób realizuje się obsługę gestów dotykowych (Gesture Recognizers) w aplikacjach na platformę iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak implementuje się komunikację sieciową i pobieranie danych z API w aplikacjach iOS (URLSession, Codable)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jakie lekkie bazy danych i mechanizmy trwałego zarządzania danymi lokalnymi stosuje się w iOS (Core Data, SQLite, SwiftData, UserDefaults)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jakie narzędzia i metody stosuje się do testowania (XCTest) oraz debugowania aplikacji mobilnych na platformę iOS?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę iOS",
+    "pytanie": "Jak działa zarządzanie pamięcią w iOS (mechanizm ARC – Automatic Reference Counting) oraz jak wygląda proces dystrybucji aplikacji (TestFlight, App Store)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jaka jest architektura platformy Android (jądro Linux, środowisko uruchomieniowe ART, framework aplikacji) oraz jakie typy urządzeń obsługuje?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jakie narzędzia oferuje środowisko programistyczne Android Studio (Gradle, emulator AVD, Logcat, Profiler, ADB) i jakie są ich możliwości?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Z jakich głównych elementów składa się projekt aplikacji dla platformy Android (AndroidManifest.xml, zasoby, kod źródłowy, pliki konfiguracyjne Gradle)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jak tworzy się graficzny interfejs użytkownika w Androidzie (układy XML, Jetpack Compose) oraz jak przekazuje się dane między elementami aplikacji (Intent, Bundle, ViewModel)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jakie są główne sposoby trwałego przechowywania danych w aplikacjach Android (SharedPreferences/DataStore, system plików, SQLite, biblioteka Room)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jak realizuje się wielozadaniowość (wątek UI, Kotlin Coroutines, WorkManager) oraz komunikację między składnikami aplikacji Android (Activity, Service, BroadcastReceiver, ContentProvider)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jakie są podstawy komunikacji sieciowej na platformie Android (uprawnienia, wykonywanie zapytań w tle, biblioteki Retrofit/OkHttp, parsowanie JSON)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Czym są usługi Google Play (Google Play Services) i jakie funkcjonalności pozwalają zintegrować w aplikacjach Android?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "W jaki sposób modyfikuje się standardowy wygląd komponentów graficznych w Androidzie (style, motywy, zasoby Drawable, tworzenie własnych widoków Custom Views)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jak realizuje się obsługę multimediów (odtwarzanie i nagrywanie dźwięku i wideo, obsługa aparatu) na platformie Android?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jakie są podstawy tworzenia grafiki 2D i 3D oraz animacji na platformie Android (Canvas, Drawable, OpenGL ES / Vulkan)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Programowanie aplikacji mobilnych na platformę Android",
+    "pytanie": "Jakie są główne różnice i zasady dostosowywania aplikacji Android pod różne typy urządzeń (telefony, tablety, składane ekrany, Wear OS, Android TV)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Interakcja człowiek-komputer",
+    "pytanie": "Czym zajmuje się interakcja człowiek-komputer (HCI) i ergonomia interfejsu, jaką rolę odgrywa kognitywistyka (wysiłek poznawczy, zapamiętywalność) oraz co opisują modele Rasmussena, ICS, KLM i prawa Fittsa oraz Hicka?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Interakcja człowiek-komputer",
+    "pytanie": "Jakie są elementy i obiekty interfejsu oprogramowania, style dialogu i interakcji (CLI, TUI, GUI, WIMP, MUI, NUI), rola fizycznego interfejsu oraz Złote Zasady projektowania Shneidermana?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Interakcja człowiek-komputer",
+    "pytanie": "Jak przebiega projektowanie interfejsu i UX: tworzenie profili użytkowników, analiza zadań i aktywności oraz metody i narzędzia prototypowania (szkice, storyboardy, mockupy, prototypy, metody formalne)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Interakcja człowiek-komputer",
+    "pytanie": "Jakie są kryteria jakości, użyteczności i dostępności (WCAG, W3C) interfejsów oraz jak prowadzi się ich ocenę z udziałem użytkowników (eksperymenty, eye-tracking, click-tracking) i metodami eksperckimi (ocena heurystyczna Nielsena-Molicha, LUT, WUP)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "W jaki sposób przetwarza się, parsuje i waliduje pliki XML w języku Java (interfejsy DOM, SAX, StAX, JAXB)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Na czym polega polimorfizm w języku Java i jakie jego rodzaje (dynamiczny, statyczny, parametryczny) są wykorzystywane?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jak realizuje się internacjonalizację (i18n) i lokalizację (l10n) aplikacji w Javie przy użyciu klas Locale i ResourceBundle?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jakie wybrane wzorce projektowe (kreacyjne, strukturalne, czynnościowe) stosuje się w zaawansowanym programowaniu w Javie i jak wygląda ich implementacja?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jakie mechanizmy i dobre praktyki stosuje się do zapewnienia bezpieczeństwa w aplikacjach Java (kryptografia JCA/JCE, uwierzytelnianie, autoryzacja)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Do czego służy, jak działa (przetwarzanie adnotacji w czasie kompilacji) i jakie główne adnotacje udostępnia biblioteka Lombok?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jaka jest architektura, cel i podstawowe koncepcje frameworka Spring (kontener IoC, ziarna Spring Beans, konfiguracja)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Na czym polega zasada odwrócenia sterowania (IoC) i mechanizm wstrzykiwania zależności (Dependency Injection) we frameworku Spring?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jakie są zadania wybranych modułów ekosystemu Spring (np. Spring Boot, Spring Data JPA, Spring Security, Spring AOP)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jak działa wzorzec architektoniczny Model-Widok-Kontroler (MVC) w aplikacjach tworzonych przy użyciu Spring MVC?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Na czym polega mapowanie obiektowo-relacyjne (ORM) oraz zarządzanie encjami i transakcjami w bibliotece Hibernate / JPA?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Do czego służy i jak działa biblioteka JSoup podczas parsowania i manipulacji dokumentami HTML w Javie?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jak tworzy się i organizuje testy jednostkowe w języku Java z wykorzystaniem biblioteki JUnit?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Czym są metody macierzyste (native) w Javie i jak realizuje się integrację z kodem natywnym (C/C++) za pomocą interfejsu JNI?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Zaawansowane programowanie w Javie",
+    "pytanie": "Jak projektuje się i implementuje usługi sieciowe (REST oraz SOAP) w języku Java?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jakie paradygmaty (obiektowy, funkcyjny, zdarzeniowy), elementy składni (klasy, właściwości, wyrażenia lambda) oraz mechanizm zapytań LINQ wyróżniają język C# na tle innych języków?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jak zbudowana jest platforma .NET (CLR, BCL, kompilacja JIT/AOT) i jakie rodzaje aplikacji (okienkowe, mobilne, wbudowane, internetowe) można na niej tworzyć?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Z jakich składników składa się architektura aplikacji internetowych na platformie ASP.NET i jak realizowany jest w niej wzorzec Model-Widok-Kontroler (MVC)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jak działa generowanie widoków w silniku Razor oraz jaką rolę pełnią modele pośrednie (ViewModel) i obiekty transferu danych (DTO)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Na czym polega tworzenie aplikacji internetowych z wykorzystaniem silnika Razor Pages w ASP.NET Core?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jak działa wstrzykiwanie zależności (DI), mapowanie obiektowo-relacyjne (Entity Framework Core) oraz mechanizm sekretów (User Secrets) do ochrony danych konfiguracyjnych na platformie .NET?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jak buduje się usługi sieciowe REST API w ASP.NET Core oraz jak realizuje się w nich uwierzytelnianie, pamięć podręczną (caching) i własne generowanie odpowiedzi?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Jak projektuje się i uruchamia testy jednostkowe oraz testy integracyjne aplikacji internetowych na platformie ASP.NET?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Architektura i programowanie w .NET",
+    "pytanie": "Na czym polega wdrażanie aplikacji platformy .NET z wykorzystaniem konteneryzacji (Docker, obrazy wieloetapowe)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Czym są systemy kontroli wersji (VCS), jakie pełnią funkcje w zespole programistycznym i czym różnią się systemy scentralizowane od rozproszonych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Jak działają rozproszone systemy kontroli wersji na przykładzie Git (architektura repozytorium, gałęzie, scalanie, strategie pracy zespołowej)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Jakie są najważniejsze dobre praktyki i zasady czystego kodu w programowaniu obiektowym (m.in. SOLID, DRY, KISS, YAGNI)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Czym jest refaktoryzacja kodu oprogramowania, kiedy się ją przeprowadza i jakie są jej najczęstsze techniki?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Na czym polega metodyka Test-Driven Development (TDD), jak przebiega cykl Red-Green-Refactor oraz jakie są jej zalety i ograniczenia?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Czym są testy jednostkowe, jakie cechy powinien mieć dobry test jednostkowy oraz na czym polega izolacja zależności (mocki, stuby)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Jaki jest cel testów integracyjnych, jakie wyróżniamy podejścia do integracji komponentów i co weryfikują one w systemie?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Czym są testy funkcjonalne oprogramowania i jak weryfikują zgodność systemu ze specyfikacją wymagań biznesowych?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Procesy wytwarzania oprogramowania",
+    "pytanie": "Na czym polega proces zapewniania jakości oprogramowania (QA) oraz ciągła integracja (Continuous Integration – CI)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Na czym polega konstrukcja oprogramowania komponentowego, jakie są jej zalety i wady, jak wygląda architektura wielowarstwowa i jakie znamy środowiska komponentowe (CCM, EJB, COM+, .NET)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Czym jest platforma Salesforce, jaka jest jej architektura wielodostępna (multi-tenant) i jakie są jej główne produkty?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak przebiega praca na platformie Force.com (model przetwarzania MVC, środowiska Sandboxes, typy aplikacji, cykl życia, uwierzytelnianie, platforma Trailhead)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak projektuje się bazę danych w Force.com (obiekty standardowe i niestandardowe, typy pól oraz relacje Lookup i Master-Detail)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jakie są podstawowe konstrukcje języka Apex, zapytania SOQL/SOSL, wyzwalacze (Triggers), przetwarzanie wsadowe/asynchroniczne, ograniczenia (Governor Limits) oraz kolejność wykonywania zadań?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jakie typy interfejsu użytkownika występują w Salesforce (klasyczny Classic i błyskawiczny Lightning) oraz do czego służą narzędzia Visualforce?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak implementuje się logikę biznesową w Salesforce za pomocą reguł poprawności (Validation Rules), pól formuł, wzorców i narzędzi automatyzacji procesów pracy?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak przebiega zarządzanie danymi w Salesforce (struktura identyfikatora rekordu, operacje bazodanowe DML, ładowanie danych, integracja z serwerem)?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak realizuje się raportowanie (tabele, wykresy, pulpity) oraz zaawansowaną analitykę danych z wykorzystaniem Einstein Analytics i Einstein Discovery w Salesforce?",
+    "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Komponentowe podejście do wytwarzania aplikacji",
+    "pytanie": "Jak zbudowany jest model bezpieczeństwa i administracji w Salesforce (kontrola dostępu na poziomie obiektów, pól i rekordów, licencjonowanie oraz lokalizacja)?",
+    "odpowiedz": ""
+  }
+]
