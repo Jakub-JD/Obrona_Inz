@@ -80,8 +80,49 @@
     "odpowiedz": "**Modularne** – podział programu na niezależne moduły komunikujące się przez określone interfejsy.\n\n**Komponentowe** – budowanie aplikacji z gotowych, wymiennych, samodzielnych komponentów wielokrotnego użytku (np. React).\n\n**Aspektowe (AOP)** – kod pomocniczy (np. logowanie, autoryzacja) trafia do osobnych modułów (aspektów).\n\n**Agentowe** – system składa się z autonomicznych agentów obserwujących otoczenie, podejmujących decyzje i komunikujących się ze sobą.\n\n**Kontraktowe** – definiowanie formalnych umów (kontraktów) dla metod/klas: warunków wstępnych, końcowych i niezmienników.\n\n**Zdarzeniowe** – pętla zdarzeń, która nasłuchuje sygnałów i wywołuje do nich funkcje obsługi.\n\n**Generyczne** – duża reużywalność kodu poprzez używanie typów generycznych.\n\n**Refleksyjne** – program analizuje i modyfikuje własne struktury i zachowania w runtime (np. framework DI).\n\n**Reaktywne** – asynchroniczny strumień danych zmieniający się w czasie; opisujemy, co ma się stać, jak pojawią się nowe dane.\n\n**Przepływu danych** – program działa jak powiązana sieć komórek, zmiana w jednej automatycznie wyzwala przeliczanie innych (Excel).\n\n**Współbieżne** – wiele zadań realizowanych w tym samym przedziale czasu (np. przeplatanie wątków na jednym rdzeniu).\n\n**Równoległe** – fizycznie jednoczesne wykonywanie wielu obliczeń w tej samej chwili na wielu rdzeniach/procesorach.\n\n**Rozproszone** – jeden system realizuje wiele komputerów połączonych siecią."
   },
   {
-    "przedmiot": "Podstawy sztucznej inteligencji w języku Python",
-    "pytanie": "Czym jest uczenie maszynowe i jakie są jego główne rodzaje (uczenie nadzorowane, nienadzorowane, ze wzmocnieniem; podział zbioru danych i problem przeuczenia)?",
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Funkcja polimorficzna Haskell (+ budowa)",
+    "odpowiedz": "Polimorfizm parametryczny – funkcja działa identycznie dla dowolnego typu; może też być polimorfizm ad-hoc – działa wtedy dla dowolnego typu z danej klasy.\n\n```haskell\ndlugosc :: [a] -> Int\ndlugosc []     = 0\ndlugosc (_:xs) = 1 + dlugosc xs\n\nczyJest :: Eq a => a -> [a] -> Bool\nczyJest _ [] = False\nczyJest szukana (x:xs)\n    | szukana == x = True\n    | otherwise    = czyJest szukana xs\n```"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Prolog zapytania elementarne i nieelementarne",
+    "odpowiedz": "Zapytania elementarne – z pojedynczym zapytaniem (predykatem)\nZapytania nieelementarne – z wieloma predykatami i spójnikami logicznymi:\n, - AND\n; - OR\n\\+ - NOT\n\nDodatkowo:\n- zamknięte – bez zmiennych (zwraca true/false)\n- otwarte – ze zmiennymi (wyszukuje pasujące)"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Haskell funkcje prefiksowe, infiksowe, postfiksowe",
+    "odpowiedz": "Prefiksowe – domyślny zapis (nazwaFunkcji arg1 arg2 ...)\nInfiksowe – operator stoi pomiędzy 2 argumentami (arg1 Funkcja arg2)\nPostfiksowe – operator stoi po argumentach (niewspierane w Haskellu)"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Klasy typów Haskell",
+    "odpowiedz": "Klasy typów – rodzaj interfejsu, który definiuje zachowania, jakie typ musi obsługiwać.\n\nEq – operacje ==, /=\nOrd – operacje <, >, <=, >=\nShow – zmiana wartości na napis String\nNum – operacje arytmetyczne"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Operatory Prolog: łączność, priorytet, przeciążenie",
     "odpowiedz": ""
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Operatory Prolog: łączność, priorytet, przeciążenie",
+    "odpowiedz": "Priorytet – im mniejsza liczba, tym wyższy priorytet podczas wykonywania operacji (np. + ma wyższą wartość liczbową niż *).\nŁączność – określa pozycję operatora względem argumentów i innych operatorów:\n- xfx – żaden sąsiad nie może być tym samym operatorem,\n- yfx – lewostronny (Prolog zagnieżdża nawiasy po lewej stronie),\n- xfy – prawostronny.\nPrzeciążenie – używanie tego samego symbolu w różnych rolach w zależności od liczby argumentów.\n\n:- op(PRIORYTET, ŁĄCZNOŚĆ, NAZWA)."
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Rezolucja jak działa i gdzie się ją stosuje",
+    "odpowiedz": "Rezolucja – zastępowanie głównego celu mniejszymi, aby rozbić je do wiadomych faktów, które pozwolą nam rozwiązać główny problem."
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Typy danych Haskell",
+    "odpowiedz": "W Haskellu typy danych są statyczne, silnie typowane oraz wyposażone we wnioskowanie.\n\nPodstawowe:\n- Int\n- Double\n- Bool\n- Char\n\nZłożone:\n- Listy – wszystkie elementy mają ten sam typ\n- Krotki – elementy mogą mieć różny typ, ale nadany odgórnie"
+  },
+  {
+    "przedmiot": "Podstawy paradygmatów programowania",
+    "pytanie": "Czym jest lista list. Rodzaje i przykłady. Różnica w stosunku do tablic",
+    "odpowiedz": "Lista list to zagnieżdżona struktura danych, w której elementami listy zewnętrznej są inne listy wewnętrzne.\n\nPrzykłady:\n- Macierze\n- Nieregularne\n\nTablica – ciągły blok w pamięci, elementy leżą bezpośrednio obok siebie (stała), wolne wstawianie i usuwanie elementów.\n\nLista – elementy rozrzucone w różnych miejscach pamięci połączone referencją (dynamiczna), szybkie wstawianie i usuwanie elementów."
   }
+
 ]
