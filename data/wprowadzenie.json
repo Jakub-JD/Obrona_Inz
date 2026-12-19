@@ -1,0 +1,35 @@
+{
+  "subject": "Wprowadzenie do informatyki",
+  "cards": [
+    {
+      "id": "wdi-01",
+      "q": "ASCII, Unicode, UTF-8, Internacjonalizacja (kodowanie znaków)",
+      "a": "• **ASCII:** 7-bitowe kodowanie (128 znaków: litery angielskie, cyfry, znaki sterujące). Brak polskich znaków.\n• **Unicode:** Uniwersalny standard przypisujący unikalny numer (code point, np. `U+0105` dla `ą`) każdemu znakowi na świecie.\n• **UTF-8:** Najpopularniejszy sposób zapisu Unicode w bajtach (zmienna długość 1–4 bajty). W pełni wstecznie kompatybilny z ASCII (znaki ASCII zajmują 1 bajt, polskie 2 bajty).\n• **Internacjonalizacja (i18n):** Projektowanie oprogramowania tak, by łatwo wspierało różne języki, kodowania (UTF-8), formaty dat, walut i kierunki tekstu bez zmian w kodzie."
+    },
+    {
+      "id": "wdi-02",
+      "q": "Funkcja rekurencyja, opisac jak działa, podać przykład",
+      "a": "• **Definicja:** Funkcja, która w swoim ciele wywołuje samą siebie, sprowadzając problem do mniejszego podproblemu.\n• **Kluczowe elementy:** 1) **Warunek bazowy (stopu)** – kończy wywołania, zapobiegając nieskończonej pętli i przepełnieniu stosu (*Stack Overflow*); 2) **Krok rekurencyjny** – wywołanie z mniejszym argumentem.\n• **Działanie w pamięci:** Każde wywołanie odkłada na stosie wywołań nową ramkę (argumenty, zmienne lokalne, adres powrotu).\n• **Przykład (silnia):** `silnia(0) = 1`, a dla `n > 0`: `silnia(n) = n * silnia(n - 1)`."
+    },
+    {
+      "id": "wdi-03",
+      "q": "Zmiana z systemu binarnego na heksadecymalny, dziesiętny",
+      "a": "• **Binarny → Dziesiętny:** Mnożymy każdą cyfrę przez kolejne potęgi dwójki (od prawej: 2⁰, 2¹, 2²...) i sumujemy. Np. `1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = 11₁₀`.\n• **Binarny → Heksadecymalny (szesnastkowy):** Ponieważ `16 = 2⁴`, grupujemy bity po **4 od prawej strony** (w razie potrzeby dopisujemy zera z lewej) i każdą czwórkę zamieniamy na jedną cyfrę `0–9, A–F`.\n• **Przykład:** `11010110₂` → `1101 | 0110` → `13 | 6` → `D6₁₆`."
+    },
+    {
+      "id": "wdi-04",
+      "q": "Maszyna Turinga",
+      "a": "• **Definicja:** Abstrakcyjny model matematyczny komputera (Alan Turing, 1936), formalizujący pojęcie algorytmu i obliczalności.\n• **Budowa:** Nieskończona taśma podzielona na komórki z symbolami, głowica (czyta, zapisuje i przesuwa się w lewo/prawo), rejestr stanu oraz funkcja przejścia (tablica reguł).\n• **Znaczenie:** Teza Churcha-Turinga mówi, że każdy problem rozwiązywalny algorytmicznie da się rozwiązać na maszynie Turinga. Służy m.in. do definiowania klas złożoności (P, NP) i dowodzenia nierozstrzygalności (np. problem stopu)."
+    },
+    {
+      "id": "wdi-05",
+      "q": "Co to jest język programowania?",
+      "a": "• **Definicja:** Formalny język służący do zapisu algorytmów i instrukcji, które mogą zostać wykonane przez komputer.\n• **Dwa filary:** **Składnia (syntaktyka)** – reguły poprawnego zapisu (gramatyka) oraz **Semantyka** – znaczenie poszczególnych konstrukcji (co program faktycznie robi).\n• **Podział:** Niskopoziomowe (asembler, kod maszynowy) vs wysokopoziomowe (C, Java, Python); kompilowane vs interpretowane; oraz ze względu na paradygmat (imperatywne, obiektowe, funkcyjne, logiczne)."
+    },
+    {
+      "id": "wdi-06",
+      "q": "Reprezentacja stało- i zmiennopozycyjna oraz IEEE 754",
+      "a": "• **Stałopozycyjna:** Położenie przecinka jest z góry ustalone (np. liczby całkowite w kodzie **U2** – uzupełnieniowym do dwóch, gdzie najstarszy bit określa znak). Szybka i dokładna, ale ma ograniczony zakres.\n• **Zmiennopozycyjna:** Liczba zapisana w postaci naukowej: `(-1)^s · M · 2^e` (znak, mantysa, wykładnik). Pozwala zapisać bardzo małe i bardzo duże liczby, ale kosztem błędów zaokrągleń.\n• **Standard IEEE 754:** Powszechny format liczb zmiennoprzecinkowych. Dla `float` (32 bity): **1 bit znaku + 8 bitów wykładnika (z biasem 127) + 23 bity mantysy** (z ukrytą jedynką). Dla `double` (64 bity): 1 + 11 (bias 1023) + 52 bity. Definiuje też wartości specjalne: `±∞` oraz `NaN`."
+    }
+  ]
+}

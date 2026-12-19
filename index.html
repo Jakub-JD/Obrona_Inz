@@ -1,60 +1,105 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fiszki na Obronę</title>
+  <title>Fiszki na Obronę — Informatyka</title>
   <style>
     :root {
       --bg: #0f1117;
-      --surface: #181b24;
-      --surface-2: #222634;
-      --border: #2e3446;
-      --text: #eef1f7;
-      --muted: #9aa3b8;
-      --primary: #6366f1;
-      --primary-hover: #5254e8;
-      --secondary: #334155;
-      --secondary-hover: #475569;
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --warn: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
+      --surface: #171b24;
+      --surface-2: #1f2533;
+      --border: #2c3446;
+      --text: #e8ecf4;
+      --muted: #94a0b8;
+      --accent: #5b8cff;
+      --accent-hover: #4678f5;
+
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+
+      --yellow: #f59e0b;
+      --yellow-bg: rgba(245, 158, 11, 0.14);
+      --yellow-border: rgba(245, 158, 11, 0.45);
+
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.45);
+
+      --gray: #64748b;
+      --gray-bg: rgba(100, 116, 139, 0.16);
+      --gray-border: rgba(100, 116, 139, 0.4);
+
       --radius: 14px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d8e0ec;
+      --text: #141923;
+      --muted: #5a657a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding-bottom: 48px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 16px;
     }
 
+    /* Header */
     header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
 
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .global-stats {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .global-stats strong { color: var(--text); }
 
     .header-actions {
       display: flex;
@@ -62,395 +107,611 @@
       flex-wrap: wrap;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
 
-    .stat-card {
+    button:hover { border-color: var(--accent); }
+    button:active { transform: scale(0.98); }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+
+    button.small {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 11px 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      line-height: 1.2;
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
-    .stat-label {
-      font-size: 0.82rem;
+    .tab-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .tab-btn:not(.active) .tab-badge {
+      background: var(--surface-2);
       color: var(--muted);
-      margin-top: 2px;
     }
 
+    /* Panels */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
 
     .panel-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-2);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s, opacity 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn:active:not(:disabled) { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-      border-color: var(--border);
-    }
-
-    .btn-sm:hover:not(:disabled) { background: var(--border); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: var(--secondary);
-      border-color: #475569;
-    }
-    .btn-secondary:hover:not(:disabled) { background: var(--secondary-hover); }
-
-    .btn-danger-outline {
-      background: transparent;
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
-    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
-
-    .mode-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 16px 18px;
-      text-align: left;
-      gap: 4px;
-    }
-
-    .mode-btn-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .mode-btn-sub {
-      font-size: 0.83rem;
-      font-weight: 400;
-      opacity: 0.85;
-    }
-
-    .options-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .options-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .subjects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 440px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .subject-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid transparent;
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .subject-item:hover {
-      border-color: var(--border);
-    }
-
-    .subject-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .subject-left input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .subject-name {
-      font-size: 0.93rem;
-      font-weight: 500;
-      overflow-wrap: anywhere;
-    }
-
-    .subject-badges {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .badge {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.15);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .badge-due {
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
-    }
-
-    .badge-done {
-      background: var(--ok-bg);
-      color: #86efac;
-    }
-
-    /* Study View */
-    .hidden { display: none !important; }
-
-    .study-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       margin-bottom: 12px;
     }
 
-    .study-mode-pill {
-      font-size: 0.8rem;
+    .panel-title {
+      font-size: 0.96rem;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+    }
+
+    /* Subject selector */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .subject-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 11px 13px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      user-select: none;
+    }
+
+    .subject-chip.selected {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .subject-chip-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .subject-chip-top input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .subject-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .progress-bar-wrap {
+    .progress-bar {
       height: 6px;
-      background: var(--surface-2);
       border-radius: 999px;
+      background: var(--bg);
       overflow: hidden;
-      margin-bottom: 18px;
+      display: flex;
     }
 
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.25s ease;
+    .pb-green { background: var(--green); }
+    .pb-yellow { background: var(--yellow); }
+    .pb-red { background: var(--red); }
+
+    /* Controls row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .flashcard {
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Flashcard */
+    .study-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px 24px;
-      min-height: 290px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      min-height: 260px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 18px;
+      position: relative;
+      border-top: 4px solid var(--gray);
     }
 
-    .card-subject {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #a5b4fc;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
+    .card.status-red { border-top-color: var(--red); }
+    .card.status-yellow { border-top-color: var(--yellow); }
+    .card.status-green { border-top-color: var(--green); }
+    .card.status-new { border-top-color: var(--gray); }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
+
+    .subject-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(91, 140, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-red { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
+    .pill-yellow { color: var(--yellow); background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .pill-green { color: var(--green); background: var(--green-bg); border-color: var(--green-border); }
+    .pill-new { color: var(--muted); background: var(--gray-bg); border-color: var(--gray-border); }
+    .pill-repeat { color: #c084fc; background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.4); }
 
     .card-question {
-      font-size: 1.24rem;
-      font-weight: 650;
-      line-height: 1.45;
-    }
-
-    .card-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 18px 0;
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
     }
 
     .card-answer {
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
       font-size: 0.98rem;
-      color: #dce3f0;
-      white-space: pre-wrap;
       line-height: 1.65;
+      color: var(--text);
     }
+
+    .card-answer.hidden { display: none; }
 
     .card-answer code {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
+      padding: 2px 6px;
       border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88em;
-      color: #c7d2fe;
+      border: 1px solid var(--border);
     }
 
-    .card-controls {
-      margin-top: 18px;
+    .card-answer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-answer li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .card-answer li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Rating buttons */
+    .action-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .reveal-btn {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       font-size: 1rem;
+      font-weight: 600;
     }
 
-    .rate-grid-3 {
+    .rating-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .rate-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
     .rate-btn {
-      flex-direction: column;
       padding: 13px 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 3px;
+      font-weight: 700;
+      font-size: 0.94rem;
     }
 
-    .rate-btn small {
+    .rate-btn span.sub {
       font-size: 0.76rem;
       font-weight: 500;
       opacity: 0.85;
     }
 
-    .rate-bad {
-      background: var(--danger-bg);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+    .rate-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
     }
-    .rate-bad:hover { background: rgba(239, 68, 68, 0.25); }
+    .rate-red:hover { background: rgba(239, 68, 68, 0.24); border-color: var(--red); }
 
-    .rate-mid {
-      background: var(--warn-bg);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fde68a;
+    .rate-yellow {
+      background: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow);
     }
-    .rate-mid:hover { background: rgba(245, 158, 11, 0.25); }
+    .rate-yellow:hover { background: rgba(245, 158, 11, 0.24); border-color: var(--yellow); }
 
-    .rate-good {
-      background: var(--ok-bg);
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #bbf7d0;
+    .rate-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
     }
-    .rate-good:hover { background: rgba(34, 197, 94, 0.25); }
+    .rate-green:hover { background: rgba(34, 197, 94, 0.24); border-color: var(--green); }
+
+    .nav-secondary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .kbd-hint {
-      text-align: center;
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 12px;
     }
 
-    .empty-box {
-      text-align: center;
-      padding: 36px 20px;
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 0.75rem;
+      font-family: inherit;
+    }
+
+    /* Simulation mode */
+    .sim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gray);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sim-card.status-red { border-left-color: var(--red); }
+    .sim-card.status-yellow { border-left-color: var(--yellow); }
+    .sim-card.status-green { border-left-color: var(--green); }
+
+    /* Search / Browse mode */
+    .search-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-toolbar input[type="text"] {
+      flex: 1 1 240px;
+    }
+
+    .status-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--muted);
     }
 
-    .empty-box h2 {
+    .filter-pill.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .filter-pill[data-status="red"].active { background: var(--red); border-color: var(--red); }
+    .filter-pill[data-status="yellow"].active { background: var(--yellow); border-color: var(--yellow); color: #111; }
+    .filter-pill[data-status="green"].active { background: var(--green); border-color: var(--green); color: #052e16; }
+    .filter-pill[data-status="new"].active { background: var(--gray); border-color: var(--gray); }
+
+    .browse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .browse-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--gray);
+      border-radius: 12px;
+      padding: 13px 16px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .browse-item.status-red {
+      border-left-color: var(--red);
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.08) 0%, var(--surface) 28%);
+    }
+    .browse-item.status-yellow {
+      border-left-color: var(--yellow);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, var(--surface) 28%);
+    }
+    .browse-item.status-green {
+      border-left-color: var(--green);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.08) 0%, var(--surface) 28%);
+    }
+    .browse-item.status-new {
+      border-left-color: var(--gray);
+    }
+
+    .browse-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .browse-q {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .browse-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .browse-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+
+    .browse-item.open .browse-body { display: block; }
+
+    .quick-rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Empty / Error state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    .empty-state h2 {
       color: var(--text);
-      font-size: 1.2rem;
       margin-bottom: 8px;
+      font-size: 1.2rem;
     }
 
-    .alert {
-      background: var(--danger-bg);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
     }
 
-    @media (max-width: 640px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .mode-actions { grid-template-columns: 1fr; }
-      .rate-grid-3 { grid-template-columns: 1fr; }
-      .flashcard { padding: 20px 18px; }
-      .card-question { font-size: 1.12rem; }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal textarea {
+      width: 100%;
+      min-height: 130px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 18px; }
+      .card-question { font-size: 1.15rem; }
+      .rating-grid { gap: 7px; }
+      .rate-btn { padding: 12px 6px; font-size: 0.86rem; }
       .kbd-hint { display: none; }
     }
   </style>
@@ -458,228 +719,266 @@
 <body>
   <div class="container">
     <header>
-      <h1>Fiszki na Obronę</h1>
+      <div class="brand">
+        <h1>Fiszki na Obronę</h1>
+        <div class="global-stats" id="globalStats">Ładowanie bazy pytań...</div>
+      </div>
       <div class="header-actions">
-        <button class="btn btn-sm" id="btnExportProgress" title="Zapisz swój postęp do pliku">Eksportuj postęp</button>
-        <button class="btn btn-sm" id="btnImportProgress" title="Wczytaj postęp z innego urządzenia">Importuj postęp</button>
-        <button class="btn btn-sm btn-danger-outline" id="btnResetProgress">Resetuj</button>
-        <input type="file" id="inputImportProgress" accept=".json" class="hidden" />
-        <input type="file" id="inputLocalQuestions" accept=".json" class="hidden" />
+        <button id="btnSync" title="Kopiuj lub wklej postęp między urządzeniami">Sync postępu</button>
+        <button id="btnTheme" title="Zmień motyw">Motyw</button>
       </div>
     </header>
 
-    <div id="errorBox" class="alert hidden"></div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="srs">
+        Powtórka (SRS) <span class="tab-badge" id="badgeSrs">0</span>
+      </button>
+      <button class="tab-btn" data-tab="normal">
+        Tryb zwykły <span class="tab-badge" id="badgeNormal">0</span>
+      </button>
+      <button class="tab-btn" data-tab="sim">
+        Symulacja (3)
+      </button>
+      <button class="tab-btn" data-tab="browse">
+        Szukaj / Baza <span class="tab-badge" id="badgeTotal">0</span>
+      </button>
+    </nav>
 
-    <!-- DASHBOARD -->
-    <main id="dashboardView">
-      <section class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value" id="statReady">0</div>
-          <div class="stat-label">Opracowanych pytań (z odpowiedzią)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statDue">0</div>
-          <div class="stat-label">Do powtórki dziś (zaznaczone)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statMastered">0</div>
-          <div class="stat-label">Utrwalonych (interwał ≥ 3 dni)</div>
-        </div>
-      </section>
+    <!-- Error banner (e.g. file:// CORS) -->
+    <div id="loadError" class="empty-state hidden">
+      <h2>Nie udało się wczytać plików z folderu <code>data/</code></h2>
+      <p id="loadErrorText" style="margin-bottom:14px;"></p>
+      <p style="font-size:0.86rem;">
+        Otwórz stronę przez <strong>GitHub Pages</strong> albo lokalny serwer (np. <strong>Live Server</strong> w VS Code lub <code>python3 -m http.server</code>).
+      </p>
+    </div>
 
-      <section class="panel">
-        <div class="mode-actions">
-          <button class="btn btn-primary mode-btn" id="btnStartSrs" disabled>
-            <span class="mode-btn-title">Powtórki interwałowe</span>
-            <span class="mode-btn-sub" id="lblSrsCount">0 pytań na dziś</span>
-          </button>
-          <button class="btn btn-secondary mode-btn" id="btnStartAll" disabled>
-            <span class="mode-btn-title">Powtórz wszystkie zaznaczone</span>
-            <span class="mode-btn-sub" id="lblAllCount">0 pytań z wybranych przedmiotów</span>
-          </button>
+    <!-- Subject filter panel (shared for SRS, Normal, Sim) -->
+    <section class="panel" id="subjectPanel">
+      <div class="panel-header">
+        <span class="panel-title">Przedmioty w sesji</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="small" id="btnSelectAll">Zaznacz wszystkie</button>
+          <button class="small" id="btnSelectNone">Odznacz</button>
+          <button class="small" id="btnToggleSubjects">Zwiń</button>
         </div>
+      </div>
+      <div id="subjectsBody">
+        <div class="subjects-grid" id="subjectsGrid"></div>
 
-        <div class="options-row">
-          <label>
-            <input type="checkbox" id="chkShuffle" checked />
-            Losowa kolejność pytań
+        <!-- SRS options -->
+        <div class="controls-row" id="srsControls">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkSrsIncludeNew" checked />
+            Uwzględnij nowe karty (jeszcze nieprzerobione)
           </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkSrsShuffle" checked />
+            Losowa kolejność
+          </label>
+          <button class="small primary" id="btnRebuildSrs">Odśwież kolejkę na dziś</button>
         </div>
-      </section>
 
-      <section class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Wybierz przedmioty</div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm" id="btnSelectAll">Zaznacz wszystkie</button>
-            <button class="btn btn-sm" id="btnDeselectAll">Odznacz wszystkie</button>
-          </div>
+        <!-- Normal mode options -->
+        <div class="controls-row hidden" id="normalControls">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkNormalShuffle" checked />
+            Losowa kolejność
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkNormalHideGreen" />
+            Ukryj zielone (opanowane)
+          </label>
+          <select id="selNormalStatus">
+            <option value="all">Wszystkie statusy</option>
+            <option value="new">Tylko nowe</option>
+            <option value="red">Tylko czerwone</option>
+            <option value="yellow">Tylko żółte</option>
+            <option value="green">Tylko zielone</option>
+          </select>
+          <button class="small primary" id="btnRebuildNormal">Start / Przetasuj</button>
         </div>
-        <div id="subjectsContainer" class="subjects-list">
-          <div class="empty-box">Ładowanie bazy pytań...</div>
-        </div>
-      </section>
-    </main>
 
-    <!-- STUDY VIEW -->
-    <section id="studyView" class="hidden">
-      <div class="study-topbar">
-        <button class="btn btn-sm" id="btnBack">← Wróć</button>
-        <span class="study-mode-pill" id="studyModeLabel">Tryb</span>
-        <span class="study-mode-pill" id="studyCounter">0 / 0</span>
+        <!-- Sim mode options -->
+        <div class="controls-row hidden" id="simControls">
+          <button class="primary" id="btnDrawSim">Losuj nowy zestaw 3 pytań</button>
+          <button id="btnRevealAllSim">Pokaż / Ukryj wszystkie odpowiedzi</button>
+        </div>
       </div>
+    </section>
 
-      <div class="progress-bar-wrap">
-        <div class="progress-bar-fill" id="progressBar"></div>
-      </div>
-
-      <div id="cardContainer" class="flashcard">
-        <div>
-          <div class="card-subject" id="cardSubject"></div>
-          <div class="card-question" id="cardQuestion"></div>
-          <div id="answerBlock" class="hidden">
-            <hr class="card-divider" />
-            <div class="card-answer" id="cardAnswer"></div>
-          </div>
-        </div>
-
-        <div class="card-controls">
-          <button class="btn btn-primary reveal-btn" id="btnReveal">Pokaż odpowiedź</button>
-
-          <!-- SRS Buttons -->
-          <div id="srsButtons" class="rate-grid-3 hidden">
-            <button class="btn rate-btn rate-bad" data-rate="0">
-              <span>Nie umiem</span>
-              <small id="hintBad">wróci w sesji + jutro</small>
-            </button>
-            <button class="btn rate-btn rate-mid" data-rate="1">
-              <span>Średnio</span>
-              <small id="hintMid">za 2 dni</small>
-            </button>
-            <button class="btn rate-btn rate-good" data-rate="2">
-              <span>Umiem</span>
-              <small id="hintGood">za 3 dni</small>
-            </button>
-          </div>
-
-          <!-- All-Review Buttons -->
-          <div id="allButtons" class="rate-grid-2 hidden">
-            <button class="btn rate-btn rate-bad" id="btnAllRepeat">
-              <span>Jeszcze raz</span>
-              <small>wróci na koniec sesji</small>
-            </button>
-            <button class="btn rate-btn rate-good" id="btnAllNext">
-              <span>Umiem / Dalej</span>
-              <small>zalicz w tej sesji</small>
-            </button>
-          </div>
+    <!-- VIEW: STUDY (SRS & NORMAL) -->
+    <section id="viewStudy">
+      <div class="study-status-bar">
+        <span id="studyCounter">Karta 0 / 0</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="small" id="btnUndo" disabled>Cofnij (Z)</button>
         </div>
       </div>
 
-      <div id="sessionDoneBox" class="panel empty-box hidden">
-        <h2>Sesja zakończona</h2>
-        <p id="sessionDoneMsg" style="margin-bottom: 18px;"></p>
-        <button class="btn btn-primary" id="btnDoneBack">Wróć do panelu</button>
-      </div>
+      <div id="studyCardWrap"></div>
+    </section>
 
-      <div class="kbd-hint" id="kbdHint">
-        Skróty: Spacja – pokaż odpowiedź | 1, 2, 3 – ocena | Esc – powrót
+    <!-- VIEW: SIMULATION -->
+    <section id="viewSim" class="hidden">
+      <div class="sim-list" id="simList"></div>
+    </section>
+
+    <!-- VIEW: BROWSE / SEARCH -->
+    <section id="viewBrowse" class="hidden">
+      <div class="panel">
+        <div class="search-toolbar">
+          <input type="text" id="searchInput" placeholder="Szukaj po pytaniu, odpowiedzi lub przedmiocie..." />
+          <select id="browseSubjectSelect">
+            <option value="all">Wszystkie przedmioty</option>
+          </select>
+          <button class="small" id="btnExpandAllBrowse">Rozwiń / Zwiń wszystkie</button>
+        </div>
+        <div class="status-filters" id="browseStatusFilters">
+          <button class="filter-pill active" data-status="all">Wszystkie</button>
+          <button class="filter-pill" data-status="red">Czarna magia (Czerwone)</button>
+          <button class="filter-pill" data-status="yellow">Do powtórki (Żółte)</button>
+          <button class="filter-pill" data-status="green">Znam (Zielone)</button>
+          <button class="filter-pill" data-status="new">Nowe</button>
+        </div>
+        <div style="font-size:0.84rem; color:var(--muted);" id="browseCount"></div>
       </div>
+      <div class="browse-list" id="browseList"></div>
     </section>
   </div>
 
+  <!-- SYNC MODAL -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.05rem;">Synchronizacja i backup postępów</h2>
+        <button class="small" id="btnCloseSync">Zamknij</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted);">
+        Skopiuj kod postępu z jednego urządzenia i wklej go na drugim (np. laptop ↔ telefon).
+      </p>
+      <textarea id="syncTextarea" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button class="small" id="btnResetProgress" style="margin-right:auto; color:var(--red); border-color:var(--red-border);">Resetuj postęp</button>
+        <button id="btnCopySync">Kopiuj do schowka</button>
+        <button class="primary" id="btnImportSync">Wczytaj wklejony postęp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    const STORAGE_SRS = 'obrona_srs_v1';
-    const STORAGE_DESELECTED = 'obrona_deselected_v1';
+    const STORAGE_KEY = "fiszki_obrona_progress_v1";
+    const THEME_KEY = "fiszki_obrona_theme_v1";
 
-    let readyQuestions = []; // wyłącznie pytania z niepustą odpowiedzią
-    let progress = loadJson(STORAGE_SRS, {});
-    let deselectedSubjects = new Set(loadJson(STORAGE_DESELECTED, []));
-
-    let session = {
-      mode: null, // 'srs' | 'all'
-      queue: [],
-      initialTotal: 0,
-      completed: 0,
-      revealed: false
+    const state = {
+      cards: [],           // { id, subject, q, a }
+      subjects: [],        // list of subject names
+      selectedSubjects: new Set(),
+      progress: {},        // { [id]: { status: 'red'|'yellow'|'green', interval: number, nextReview: 'YYYY-MM-DD' } }
+      activeTab: "srs",    // 'srs' | 'normal' | 'sim' | 'browse'
+      srsQueue: [],        // [{ id, repeatedInSession?: boolean }]
+      srsIndex: 0,
+      normalQueue: [],     // [{ id }]
+      normalIndex: 0,
+      answerRevealed: false,
+      undoStack: [],       // { mode, cardId, prevProgress, queue, index }
+      simCards: [],
+      simAllRevealed: false,
+      browseStatus: "all",
+      browseAllExpanded: false,
+      subjectsCollapsed: false
     };
 
-    // --- Narzędzia pomocnicze ---
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveProgress() {
-      localStorage.setItem(STORAGE_SRS, JSON.stringify(progress));
-    }
-
-    function saveDeselected() {
-      localStorage.setItem(STORAGE_DESELECTED, JSON.stringify([...deselectedSubjects]));
-    }
-
+    // --- Date helpers (local timezone, avoids UTC midnight shift) ---
     function getTodayStr() {
       const d = new Date();
+      return formatDate(d);
+    }
+
+    function formatDate(d) {
       const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
       return `${y}-${m}-${day}`;
     }
 
     function addDays(dateStr, days) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
       dt.setDate(dt.getDate() + days);
-      const ny = dt.getFullYear();
-      const nm = String(dt.getMonth() + 1).padStart(2, '0');
-      const nd = String(dt.getDate()).padStart(2, '0');
-      return `${ny}-${nm}-${nd}`;
+      return formatDate(dt);
     }
 
-    function cardId(q) {
-      const str = `${q.przedmiot.trim()}||${q.pytanie.trim()}`;
-      let h1 = 0x811c9dc5;
-      let h2 = 0x9e3779b9;
-      for (let i = 0; i < str.length; i++) {
-        const c = str.charCodeAt(i);
-        h1 ^= c; h1 = Math.imul(h1, 0x01000193);
-        h2 ^= c; h2 = Math.imul(h2, 0x85ebca6b);
+    function isDueToday(prog) {
+      if (!prog) return false;
+      return prog.nextReview <= getTodayStr();
+    }
+
+    // --- Persistence ---
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state.progress = JSON.parse(raw) || {};
+      } catch (e) {
+        state.progress = {};
       }
-      return (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
     }
 
-    function isDue(id) {
-      const p = progress[id];
-      if (!p || !p.nextReview) return true;
-      return p.nextReview <= getTodayStr();
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     }
 
-    function isMastered(id) {
-      const p = progress[id];
-      return Boolean(p && p.interval >= 3);
+    function getStatus(id) {
+      return state.progress[id]?.status || "new";
     }
 
-    function calcNextInterval(id, rating, failedInSession) {
-      if (rating === 0) return 1;
-      if (failedInSession) return 1;
-      const cur = (progress[id] && progress[id].interval) || 0;
-      if (rating === 1) {
-        return cur < 2 ? 2 : Math.round(cur * 1.5);
+    function statusLabel(status) {
+      if (status === "red") return "Czarna magia";
+      if (status === "yellow") return "Do powtórki";
+      if (status === "green") return "Znam";
+      return "Nowe";
+    }
+
+    function statusPillHtml(id) {
+      const prog = state.progress[id];
+      const st = prog?.status || "new";
+      const next = prog?.nextReview ? ` · ${prog.nextReview}` : "";
+      return `<span class="pill pill-${st}">${statusLabel(st)}${next}</span>`;
+    }
+
+    // --- Safe lightweight answer formatter ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return html;
+    }
+
+    function formatAnswer(raw) {
+      const lines = String(raw).split("\n").map(l => l.trim()).filter(Boolean);
+      const isBulleted = lines.some(l => l.startsWith("•") || l.startsWith("- "));
+      if (!isBulleted) {
+        return lines.map(l => `<p style="margin-bottom:8px;">${formatInline(l)}</p>`).join("");
       }
-      return cur < 2 ? 3 : Math.round(cur * 2);
+      const items = lines.map(l => {
+        const clean = l.replace(/^(•|-)\s*/, "");
+        return `<li>${formatInline(clean)}</li>`;
+      }).join("");
+      return `<ul>${items}</ul>`;
     }
 
-    function formatDays(n) {
-      if (n === 1) return 'jutro';
-      return `za ${n} dni`;
-    }
-
-    function shuffle(arr) {
+    function shuffleArray(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -688,399 +987,738 @@
       return a;
     }
 
-    function formatAnswer(text) {
-      const escaped = text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      return escaped
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    // --- Ładowanie danych ---
-
-    function processLoadedData(rawArray) {
-      if (!Array.isArray(rawArray)) {
-        throw new Error('Plik pytania.json musi zawierać tablicę JSON [ ... ].');
-      }
-      // Filtrujemy wyłącznie pytania z niepustą odpowiedzią
-      readyQuestions = rawArray
-        .filter(item =>
-          item &&
-          typeof item.przedmiot === 'string' &&
-          typeof item.pytanie === 'string' &&
-          typeof item.odpowiedz === 'string' &&
-          item.odpowiedz.trim().length > 0
-        )
-        .map(item => ({
-          id: cardId(item),
-          przedmiot: item.przedmiot.trim(),
-          pytanie: item.pytanie.trim(),
-          odpowiedz: item.odpowiedz.trim()
-        }));
-
-      document.getElementById('errorBox').classList.add('hidden');
-      renderDashboard();
-    }
-
-    async function loadQuestions() {
+    // --- Data loading ---
+    async function loadData() {
       try {
-        const res = await fetch(`./pytania.json?v=${Date.now()}`);
-        if (!res.ok) {
-          throw new Error(`Nie znaleziono pliku pytania.json (HTTP ${res.status}).`);
+        const bust = `?v=${Date.now()}`;
+        const mRes = await fetch(`data/manifest.json${bust}`, { cache: "no-store" });
+        if (!mRes.ok) throw new Error(`manifest.json zwrócił status ${mRes.status}`);
+        const manifest = await mRes.json();
+
+        const loadedCards = [];
+        const subjectSet = new Set();
+
+        for (const file of manifest.files || []) {
+          const res = await fetch(`data/${file}${bust}`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`Nie udało się wczytać data/${file} (${res.status})`);
+          const data = await res.json();
+          const subj = data.subject || file.replace(".json", "");
+          subjectSet.add(subj);
+          for (const c of data.cards || []) {
+            loadedCards.push({
+              id: c.id,
+              subject: c.subject || subj,
+              q: c.q,
+              a: c.a
+            });
+          }
         }
-        const data = await res.json();
-        processLoadedData(data);
+
+        state.cards = loadedCards;
+        state.subjects = Array.from(subjectSet);
+        state.selectedSubjects = new Set(state.subjects);
+
+        populateBrowseSubjects();
+        rebuildSrsQueue();
+        rebuildNormalQueue();
+        drawSimCards();
+        renderAll();
       } catch (err) {
-        const box = document.getElementById('errorBox');
-        box.innerHTML = `
-          <div style="margin-bottom:10px;">
-            <strong>Nie udało się automatycznie wczytać pliku <code>pytania.json</code>.</strong><br>
-            ${err.message} Jeśli otwierasz plik lokalnie (bez serwera / GitHub Pages), wybierz plik ręcznie:
-          </div>
-          <button class="btn btn-sm" id="btnPickLocalJson">Wybierz pytania.json z dysku</button>
-        `;
-        box.classList.remove('hidden');
-        document.getElementById('btnPickLocalJson').addEventListener('click', () => {
-          document.getElementById('inputLocalQuestions').click();
-        });
-        renderDashboard();
+        document.getElementById("loadError").classList.remove("hidden");
+        document.getElementById("loadErrorText").textContent = err.message;
+        document.getElementById("subjectPanel").classList.add("hidden");
+        document.getElementById("viewStudy").classList.add("hidden");
+        document.getElementById("globalStats").textContent = "Błąd ładowania bazy";
       }
     }
 
-    // --- Renderowanie panelu ---
+    function getCardById(id) {
+      return state.cards.find(c => c.id === id);
+    }
 
-    function getSubjectsSummary() {
-      const map = new Map();
-      for (const q of readyQuestions) {
-        if (!map.has(q.przedmiot)) {
-          map.set(q.przedmiot, { name: q.przedmiot, total: 0, due: 0 });
+    // --- Queue builders ---
+    function rebuildSrsQueue() {
+      const includeNew = document.getElementById("chkSrsIncludeNew").checked;
+      const doShuffle = document.getElementById("chkSrsShuffle").checked;
+
+      let due = [];
+      let fresh = [];
+
+      for (const c of state.cards) {
+        if (!state.selectedSubjects.has(c.subject)) continue;
+        const prog = state.progress[c.id];
+        if (!prog) {
+          if (includeNew) fresh.push({ id: c.id, repeatedInSession: false });
+        } else if (isDueToday(prog)) {
+          due.push({ id: c.id, repeatedInSession: false });
         }
-        const entry = map.get(q.przedmiot);
-        entry.total++;
-        if (isDue(q.id)) entry.due++;
-      }
-      return [...map.values()];
-    }
-
-    function getSelectedQuestions() {
-      return readyQuestions.filter(q => !deselectedSubjects.has(q.przedmiot));
-    }
-
-    function renderDashboard() {
-      const subjects = getSubjectsSummary();
-      const selected = getSelectedQuestions();
-      const selectedDue = selected.filter(q => isDue(q.id));
-      const masteredCount = readyQuestions.filter(q => isMastered(q.id)).length;
-
-      document.getElementById('statReady').textContent = readyQuestions.length;
-      document.getElementById('statDue').textContent = selectedDue.length;
-      document.getElementById('statMastered').textContent = masteredCount;
-
-      const btnSrs = document.getElementById('btnStartSrs');
-      const btnAll = document.getElementById('btnStartAll');
-      btnSrs.disabled = selectedDue.length === 0;
-      btnAll.disabled = selected.length === 0;
-
-      document.getElementById('lblSrsCount').textContent =
-        selectedDue.length === 0
-          ? 'Wszystko na dziś powtórzone'
-          : `${selectedDue.length} ${pluralPytania(selectedDue.length)} na dziś`;
-
-      document.getElementById('lblAllCount').textContent =
-        `${selected.length} ${pluralPytania(selected.length)} z wybranych przedmiotów`;
-
-      const container = document.getElementById('subjectsContainer');
-      if (subjects.length === 0) {
-        container.innerHTML = `
-          <div class="empty-box">
-            <h2>Brak pytań z uzupełnioną odpowiedzią</h2>
-            <p>Uzupełnij pole <code>"odpowiedz"</code> w pliku <code>pytania.json</code> – gotowe zagadnienia pojawią się tutaj automatycznie.</p>
-          </div>
-        `;
-        return;
       }
 
-      container.innerHTML = '';
-      for (const s of subjects) {
-        const checked = !deselectedSubjects.has(s.name);
-        const label = document.createElement('label');
-        label.className = 'subject-item';
-        label.innerHTML = `
-          <span class="subject-left">
-            <input type="checkbox" ${checked ? 'checked' : ''} />
-            <span class="subject-name"></span>
-          </span>
-          <span class="subject-badges">
-            <span class="badge ${s.due > 0 ? 'badge-due' : 'badge-done'}">
-              ${s.due > 0 ? `dziś: ${s.due}` : 'zrobione'}
-            </span>
-            <span class="badge">gotowe: ${s.total}</span>
-          </span>
-        `;
-        label.querySelector('.subject-name').textContent = s.name;
-        label.querySelector('input').addEventListener('change', (e) => {
-          if (e.target.checked) {
-            deselectedSubjects.delete(s.name);
-          } else {
-            deselectedSubjects.add(s.name);
-          }
-          saveDeselected();
-          renderDashboard();
-        });
-        container.appendChild(label);
-      }
-    }
-
-    function pluralPytania(n) {
-      if (n === 1) return 'pytanie';
-      const mod10 = n % 10;
-      const mod100 = n % 100;
-      if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return 'pytania';
-      return 'pytań';
-    }
-
-    // --- Sesja nauki ---
-
-    function startSession(mode) {
-      const selected = getSelectedQuestions();
-      let list = mode === 'srs' ? selected.filter(q => isDue(q.id)) : selected;
-      if (list.length === 0) return;
-
-      if (document.getElementById('chkShuffle').checked) {
-        list = shuffle(list);
+      if (doShuffle) {
+        due = shuffleArray(due);
+        fresh = shuffleArray(fresh);
       }
 
-      session = {
-        mode,
-        queue: list.map(q => ({ card: q, failedInSession: false })),
-        initialTotal: list.length,
-        completed: 0,
-        revealed: false
-      };
-
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('studyView').classList.remove('hidden');
-      document.getElementById('cardContainer').classList.remove('hidden');
-      document.getElementById('sessionDoneBox').classList.add('hidden');
-      document.getElementById('studyModeLabel').textContent =
-        mode === 'srs' ? 'Powtórki interwałowe' : 'Powtórka wszystkich zaznaczonych';
-
-      renderCurrentCard();
+      // Due cards first, then new cards
+      state.srsQueue = [...due, ...fresh];
+      state.srsIndex = 0;
+      state.answerRevealed = false;
     }
 
-    function renderCurrentCard() {
-      const pct = session.initialTotal > 0
-        ? Math.round((session.completed / session.initialTotal) * 100)
-        : 100;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('studyCounter').textContent =
-        `${session.completed} / ${session.initialTotal} (zostało: ${session.queue.length})`;
+    function rebuildNormalQueue() {
+      const doShuffle = document.getElementById("chkNormalShuffle").checked;
+      const hideGreen = document.getElementById("chkNormalHideGreen").checked;
+      const statusFilter = document.getElementById("selNormalStatus").value;
 
-      if (session.queue.length === 0) {
-        document.getElementById('cardContainer').classList.add('hidden');
-        document.getElementById('sessionDoneBox').classList.remove('hidden');
-        document.getElementById('sessionDoneMsg').textContent =
-          `Przerobiono ${session.initialTotal} ${pluralPytania(session.initialTotal)}.`;
-        return;
-      }
+      let list = state.cards.filter(c => {
+        if (!state.selectedSubjects.has(c.subject)) return false;
+        const st = getStatus(c.id);
+        if (hideGreen && st === "green") return false;
+        if (statusFilter !== "all" && st !== statusFilter) return false;
+        return true;
+      }).map(c => ({ id: c.id }));
 
-      const current = session.queue[0];
-      session.revealed = false;
-
-      document.getElementById('cardSubject').textContent = current.card.przedmiot;
-      document.getElementById('cardQuestion').textContent = current.card.pytanie;
-      document.getElementById('cardAnswer').innerHTML = formatAnswer(current.card.odpowiedz);
-
-      document.getElementById('answerBlock').classList.add('hidden');
-      document.getElementById('btnReveal').classList.remove('hidden');
-      document.getElementById('srsButtons').classList.add('hidden');
-      document.getElementById('allButtons').classList.add('hidden');
-
-      if (session.mode === 'srs') {
-        const midDays = calcNextInterval(current.card.id, 1, current.failedInSession);
-        const goodDays = calcNextInterval(current.card.id, 2, current.failedInSession);
-        document.getElementById('hintMid').textContent = formatDays(midDays);
-        document.getElementById('hintGood').textContent = formatDays(goodDays);
-      }
+      if (doShuffle) list = shuffleArray(list);
+      state.normalQueue = list;
+      state.normalIndex = 0;
+      state.answerRevealed = false;
     }
 
-    function revealAnswer() {
-      if (session.revealed || session.queue.length === 0) return;
-      session.revealed = true;
-      document.getElementById('answerBlock').classList.remove('hidden');
-      document.getElementById('btnReveal').classList.add('hidden');
-      if (session.mode === 'srs') {
-        document.getElementById('srsButtons').classList.remove('hidden');
-      } else {
-        document.getElementById('allButtons').classList.remove('hidden');
-      }
+    function drawSimCards() {
+      const pool = state.cards.filter(c => state.selectedSubjects.has(c.subject));
+      const shuffled = shuffleArray(pool);
+      state.simCards = shuffled.slice(0, 3);
+      state.simAllRevealed = false;
     }
 
-    function rateSrs(rating) {
-      if (!session.revealed || session.queue.length === 0) return;
-      const item = session.queue.shift();
+    // --- Rating & SRS algorithm ---
+    function computeNextProgress(prevProg, rating) {
       const today = getTodayStr();
-      const nextDays = calcNextInterval(item.card.id, rating, item.failedInSession);
-
-      if (rating === 0) {
-        progress[item.card.id] = {
-          interval: 0,
-          reps: 0,
-          nextReview: addDays(today, 1)
-        };
-        item.failedInSession = true;
-        session.queue.push(item); // wraca na koniec tej samej sesji
-      } else {
-        const prevReps = (progress[item.card.id] && progress[item.card.id].reps) || 0;
-        progress[item.card.id] = {
-          interval: nextDays,
-          reps: prevReps + 1,
-          nextReview: addDays(today, nextDays)
-        };
-        session.completed++;
+      if (rating === "red") {
+        return { status: "red", interval: 1, nextReview: addDays(today, 1) };
       }
+      if (rating === "yellow") {
+        return { status: "yellow", interval: 2, nextReview: addDays(today, 2) };
+      }
+      // green: 3 -> 6 -> 12 -> 24
+      let nextInterval = 3;
+      if (prevProg && prevProg.status === "green") {
+        nextInterval = Math.min((prevProg.interval || 3) * 2, 24);
+      }
+      return { status: "green", interval: nextInterval, nextReview: addDays(today, nextInterval) };
+    }
 
+    function previewIntervalText(id, rating) {
+      const next = computeNextProgress(state.progress[id], rating);
+      if (rating === "red") return "dziś + jutro (1 dzień)";
+      if (rating === "yellow") return "za 2 dni";
+      return `za ${next.interval} dni`;
+    }
+
+    function rateCurrentCard(rating) {
+      const isSrs = state.activeTab === "srs";
+      const queue = isSrs ? state.srsQueue : state.normalQueue;
+      const idx = isSrs ? state.srsIndex : state.normalIndex;
+      if (idx >= queue.length) return;
+
+      const item = queue[idx];
+      const prevProg = state.progress[item.id] ? { ...state.progress[item.id] } : null;
+
+      // Save undo snapshot
+      state.undoStack.push({
+        mode: state.activeTab,
+        cardId: item.id,
+        prevProgress: prevProg,
+        queue: queue.map(x => ({ ...x })),
+        index: idx
+      });
+      if (state.undoStack.length > 30) state.undoStack.shift();
+
+      // Update progress
+      state.progress[item.id] = computeNextProgress(prevProg, rating);
       saveProgress();
-      renderCurrentCard();
-    }
 
-    function handleAllMode(repeat) {
-      if (!session.revealed || session.queue.length === 0) return;
-      const item = session.queue.shift();
-      if (repeat) {
-        session.queue.push(item);
+      // Advance queue
+      if (isSrs) {
+        if (rating === "red") {
+          // Re-insert 3–5 cards later in the same session
+          const offset = 3 + Math.floor(Math.random() * 3);
+          const insertPos = Math.min(state.srsIndex + 1 + offset, state.srsQueue.length);
+          state.srsQueue.splice(insertPos, 0, { id: item.id, repeatedInSession: true });
+        }
+        state.srsIndex++;
       } else {
-        session.completed++;
+        state.normalIndex++;
       }
-      renderCurrentCard();
+
+      state.answerRevealed = false;
+      renderAll();
     }
 
-    function exitStudy() {
-      session.mode = null;
-      document.getElementById('studyView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.remove('hidden');
-      renderDashboard();
+    function undoLast() {
+      const snap = state.undoStack.pop();
+      if (!snap) return;
+
+      if (snap.prevProgress) {
+        state.progress[snap.cardId] = snap.prevProgress;
+      } else {
+        delete state.progress[snap.cardId];
+      }
+      saveProgress();
+
+      if (snap.mode === "srs") {
+        state.srsQueue = snap.queue;
+        state.srsIndex = snap.index;
+      } else if (snap.mode === "normal") {
+        state.normalQueue = snap.queue;
+        state.normalIndex = snap.index;
+      }
+
+      state.activeTab = snap.mode;
+      state.answerRevealed = false;
+      showToast("Cofnięto ostatnią ocenę");
+      renderAll();
     }
 
-    // --- Zdarzenia UI ---
+    // --- Rendering ---
+    function renderAll() {
+      renderHeaderStats();
+      renderTabs();
+      renderSubjects();
+      renderActiveView();
+      document.getElementById("btnUndo").disabled = state.undoStack.length === 0;
+    }
 
-    document.getElementById('btnStartSrs').addEventListener('click', () => startSession('srs'));
-    document.getElementById('btnStartAll').addEventListener('click', () => startSession('all'));
-    document.getElementById('btnBack').addEventListener('click', exitStudy);
-    document.getElementById('btnDoneBack').addEventListener('click', exitStudy);
-    document.getElementById('btnReveal').addEventListener('click', revealAnswer);
+    function renderHeaderStats() {
+      const total = state.cards.length;
+      let green = 0, yellow = 0, red = 0, due = 0;
+      for (const c of state.cards) {
+        const p = state.progress[c.id];
+        if (!p) continue;
+        if (p.status === "green") green++;
+        else if (p.status === "yellow") yellow++;
+        else if (p.status === "red") red++;
+        if (isDueToday(p)) due++;
+      }
+      const pct = total ? Math.round((green / total) * 100) : 0;
+      document.getElementById("globalStats").innerHTML = `
+        <span>Opanowane: <strong>${green}/${total} (${pct}%)</strong></span>
+        <span>Na dziś (powtórki): <strong>${due}</strong></span>
+        <span style="color:var(--red)">Czerwone: <strong>${red}</strong></span>
+        <span style="color:var(--yellow)">Żółte: <strong>${yellow}</strong></span>
+      `;
+      document.getElementById("badgeSrs").textContent = Math.max(0, state.srsQueue.length - state.srsIndex);
+      document.getElementById("badgeNormal").textContent = Math.max(0, state.normalQueue.length - state.normalIndex);
+      document.getElementById("badgeTotal").textContent = total;
+    }
 
-    document.querySelectorAll('#srsButtons [data-rate]').forEach(btn => {
-      btn.addEventListener('click', () => rateSrs(Number(btn.dataset.rate)));
-    });
+    function renderTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
 
-    document.getElementById('btnAllRepeat').addEventListener('click', () => handleAllMode(true));
-    document.getElementById('btnAllNext').addEventListener('click', () => handleAllMode(false));
+      const showSubjects = state.activeTab !== "browse";
+      document.getElementById("subjectPanel").classList.toggle("hidden", !showSubjects);
+      document.getElementById("srsControls").classList.toggle("hidden", state.activeTab !== "srs");
+      document.getElementById("normalControls").classList.toggle("hidden", state.activeTab !== "normal");
+      document.getElementById("simControls").classList.toggle("hidden", state.activeTab !== "sim");
 
-    document.getElementById('btnSelectAll').addEventListener('click', () => {
-      deselectedSubjects.clear();
-      saveDeselected();
-      renderDashboard();
-    });
+      document.getElementById("viewStudy").classList.toggle("hidden", !(state.activeTab === "srs" || state.activeTab === "normal"));
+      document.getElementById("viewSim").classList.toggle("hidden", state.activeTab !== "sim");
+      document.getElementById("viewBrowse").classList.toggle("hidden", state.activeTab !== "browse");
+    }
 
-    document.getElementById('btnDeselectAll').addEventListener('click', () => {
-      for (const q of readyQuestions) deselectedSubjects.add(q.przedmiot);
-      saveDeselected();
-      renderDashboard();
-    });
+    function renderSubjects() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = state.subjects.map(subj => {
+        const cards = state.cards.filter(c => c.subject === subj);
+        const total = cards.length;
+        let g = 0, y = 0, r = 0, n = 0, due = 0;
+        for (const c of cards) {
+          const p = state.progress[c.id];
+          if (!p) { n++; continue; }
+          if (p.status === "green") g++;
+          else if (p.status === "yellow") y++;
+          else if (p.status === "red") r++;
+          if (isDueToday(p)) due++;
+        }
+        const selected = state.selectedSubjects.has(subj);
+        return `
+          <label class="subject-chip ${selected ? "selected" : ""}">
+            <div class="subject-chip-top">
+              <input type="checkbox" data-subj="${escapeHtml(subj)}" ${selected ? "checked" : ""} />
+              <span>${escapeHtml(subj)}</span>
+            </div>
+            <div class="subject-meta">
+              <span>Do powtórki: <strong>${due}</strong></span>
+              <span>Nowe: <strong>${n}</strong></span>
+              <span>Znam: <strong>${g}/${total}</strong></span>
+            </div>
+            <div class="progress-bar">
+              <div class="pb-green" style="width:${(g/total)*100}%"></div>
+              <div class="pb-yellow" style="width:${(y/total)*100}%"></div>
+              <div class="pb-red" style="width:${(r/total)*100}%"></div>
+            </div>
+          </label>
+        `;
+      }).join("");
 
-    // Eksport / Import / Reset postępu
-    document.getElementById('btnExportProgress').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `postep-obrona-${getTodayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+      grid.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener("change", () => {
+          const subj = chk.dataset.subj;
+          if (chk.checked) state.selectedSubjects.add(subj);
+          else state.selectedSubjects.delete(subj);
+          rebuildSrsQueue();
+          rebuildNormalQueue();
+          drawSimCards();
+          renderAll();
+        });
+      });
+    }
 
-    document.getElementById('btnImportProgress').addEventListener('click', () => {
-      document.getElementById('inputImportProgress').click();
-    });
+    function renderActiveView() {
+      if (state.activeTab === "srs" || state.activeTab === "normal") {
+        renderStudyCard();
+      } else if (state.activeTab === "sim") {
+        renderSimView();
+      } else if (state.activeTab === "browse") {
+        renderBrowseView();
+      }
+    }
 
-    document.getElementById('inputImportProgress').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (typeof parsed !== 'object' || Array.isArray(parsed) || !parsed) {
-            throw new Error('Nieprawidłowy format pliku postępu.');
+    function renderStudyCard() {
+      const isSrs = state.activeTab === "srs";
+      const queue = isSrs ? state.srsQueue : state.normalQueue;
+      const idx = isSrs ? state.srsIndex : state.normalIndex;
+      const wrap = document.getElementById("studyCardWrap");
+
+      if (queue.length === 0 || idx >= queue.length) {
+        document.getElementById("studyCounter").textContent = `Ukończono (${queue.length} / ${queue.length})`;
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <h2>${isSrs ? "Wszystko na dziś zrobione!" : "Koniec kart w tej sesji"}</h2>
+            <p style="margin-bottom:16px;">
+              ${isSrs
+                ? "Nie masz już zaległych powtórek ani nowych kart w wybranych przedmiotach. Możesz przejść do Trybu zwykłego lub Symulacji obrony."
+                : "Przerobiłeś wszystkie karty spełniające wybrane filtry."}
+            </p>
+            <button class="primary" onclick="${isSrs ? "rebuildSrsQueue(); renderAll();" : "rebuildNormalQueue(); renderAll();"}">
+              ${isSrs ? "Sprawdź ponownie" : "Przetasuj i zacznij od nowa"}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = queue[idx];
+      const card = getCardById(item.id);
+      const st = getStatus(card.id);
+      const remaining = queue.length - idx;
+      document.getElementById("studyCounter").textContent = `Karta ${idx + 1} / ${queue.length} (pozostało: ${remaining})`;
+
+      const repeatBadge = item.repeatedInSession
+        ? `<span class="pill pill-repeat">Powtórka w tej sesji</span>`
+        : "";
+
+      wrap.innerHTML = `
+        <div class="card status-${st}">
+          <div>
+            <div class="card-meta">
+              <span class="subject-tag">${escapeHtml(card.subject)}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${repeatBadge}
+                ${statusPillHtml(card.id)}
+              </div>
+            </div>
+            <div class="card-question" style="margin-top:16px;">${escapeHtml(card.q)}</div>
+          </div>
+
+          <div class="card-answer ${state.answerRevealed ? "" : "hidden"}" id="answerBox">
+            ${formatAnswer(card.a)}
+          </div>
+        </div>
+
+        <div class="action-bar">
+          ${!state.answerRevealed ? `
+            <button class="primary reveal-btn" id="btnReveal">Pokaż odpowiedź (Spacja)</button>
+          ` : `
+            <div class="rating-grid">
+              <button class="rate-btn rate-red" data-rate="red">
+                1 · Czarna magia
+                <span class="sub">${previewIntervalText(card.id, "red")}</span>
+              </button>
+              <button class="rate-btn rate-yellow" data-rate="yellow">
+                2 · Do powtórki
+                <span class="sub">${previewIntervalText(card.id, "yellow")}</span>
+              </button>
+              <button class="rate-btn rate-green" data-rate="green">
+                3 · Znam
+                <span class="sub">${previewIntervalText(card.id, "green")}</span>
+              </button>
+            </div>
+          `}
+
+          <div class="nav-secondary">
+            <span class="kbd-hint">
+              Skróty: <kbd>Spacja</kbd> odkryj · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> oceń · <kbd>Z</kbd> cofnij
+            </span>
+            ${!isSrs ? `
+              <div style="display:flex; gap:6px;">
+                <button class="small" id="btnPrevCard" ${idx === 0 ? "disabled" : ""}>← Poprzednia</button>
+                <button class="small" id="btnNextCard">Pomiń →</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      const btnReveal = document.getElementById("btnReveal");
+      if (btnReveal) {
+        btnReveal.addEventListener("click", () => {
+          state.answerRevealed = true;
+          renderStudyCard();
+        });
+      }
+
+      wrap.querySelectorAll(".rate-btn").forEach(btn => {
+        btn.addEventListener("click", () => rateCurrentCard(btn.dataset.rate));
+      });
+
+      const btnPrev = document.getElementById("btnPrevCard");
+      if (btnPrev) {
+        btnPrev.addEventListener("click", () => {
+          if (state.normalIndex > 0) {
+            state.normalIndex--;
+            state.answerRevealed = false;
+            renderAll();
           }
-          progress = parsed;
+        });
+      }
+
+      const btnNext = document.getElementById("btnNextCard");
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          state.normalIndex++;
+          state.answerRevealed = false;
+          renderAll();
+        });
+      }
+    }
+
+    function renderSimView() {
+      const list = document.getElementById("simList");
+      if (state.simCards.length === 0) {
+        list.innerHTML = `<div class="empty-state"><h2>Brak wybranych przedmiotów</h2><p>Zaznacz przynajmniej jeden przedmiot powyżej.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = state.simCards.map((card, i) => {
+        const st = getStatus(card.id);
+        return `
+          <div class="sim-card status-${st}">
+            <div class="card-meta" style="margin-bottom:10px;">
+              <span class="subject-tag">Pytanie ${i + 1} · ${escapeHtml(card.subject)}</span>
+              ${statusPillHtml(card.id)}
+            </div>
+            <div style="font-size:1.12rem; font-weight:700; margin-bottom:12px;">${escapeHtml(card.q)}</div>
+            <button class="small" data-sim-toggle="${i}">Pokaż / Ukryj odpowiedź</button>
+            <div class="card-answer ${state.simAllRevealed ? "" : "hidden"}" id="simAns-${i}" style="margin-top:12px;">
+              ${formatAnswer(card.a)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-sim-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const box = document.getElementById(`simAns-${btn.dataset.simToggle}`);
+          box.classList.toggle("hidden");
+        });
+      });
+    }
+
+    function populateBrowseSubjects() {
+      const sel = document.getElementById("browseSubjectSelect");
+      sel.innerHTML = `<option value="all">Wszystkie przedmioty</option>` +
+        state.subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    }
+
+    function renderBrowseView() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const subj = document.getElementById("browseSubjectSelect").value;
+      const stFilter = state.browseStatus;
+
+      const filtered = state.cards.filter(c => {
+        if (subj !== "all" && c.subject !== subj) return false;
+        const st = getStatus(c.id);
+        if (stFilter !== "all" && st !== stFilter) return false;
+        if (query) {
+          const hay = `${c.q} ${c.a} ${c.subject}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("browseCount").textContent = `Znaleziono: ${filtered.length} z ${state.cards.length} pytań`;
+
+      const list = document.getElementById("browseList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state"><h2>Brak wyników</h2><p>Zmień frazę wyszukiwania lub filtry koloru.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(card => {
+        const st = getStatus(card.id);
+        return `
+          <div class="browse-item status-${st} ${state.browseAllExpanded ? "open" : ""}" data-card-id="${card.id}">
+            <div class="browse-head">
+              <div>
+                <div class="browse-q">${escapeHtml(card.q)}</div>
+                <div class="browse-tags">
+                  <span class="subject-tag">${escapeHtml(card.subject)}</span>
+                  ${statusPillHtml(card.id)}
+                </div>
+              </div>
+              <span style="color:var(--muted); font-size:0.85rem;">▾</span>
+            </div>
+            <div class="browse-body">
+              <div class="card-answer" style="border-top:none; padding-top:0;">
+                ${formatAnswer(card.a)}
+              </div>
+              <div class="quick-rate-row">
+                <span>Zmień oznaczenie:</span>
+                <button class="small rate-red" data-quick-rate="red" data-id="${card.id}">Czerwone</button>
+                <button class="small rate-yellow" data-quick-rate="yellow" data-id="${card.id}">Żółte</button>
+                <button class="small rate-green" data-quick-rate="green" data-id="${card.id}">Zielone</button>
+                <button class="small" data-quick-rate="new" data-id="${card.id}">Nowe</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".browse-head").forEach(head => {
+        head.addEventListener("click", () => {
+          head.parentElement.classList.toggle("open");
+        });
+      });
+
+      list.querySelectorAll("[data-quick-rate]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          const r = btn.dataset.quickRate;
+          if (r === "new") {
+            delete state.progress[id];
+          } else {
+            state.progress[id] = computeNextProgress(state.progress[id], r);
+          }
           saveProgress();
-          renderDashboard();
-          alert('Postęp został zaimportowany.');
-        } catch (err) {
-          alert('Błąd importu: ' + err.message);
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
+          rebuildSrsQueue();
+          renderHeaderStats();
+          renderSubjects();
+          renderBrowseView();
+          showToast("Zaktualizowano status pytania");
+        });
+      });
+    }
+
+    // --- Event wiring ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        state.answerRevealed = false;
+        renderAll();
+      });
     });
 
-    document.getElementById('btnResetProgress').addEventListener('click', () => {
-      if (!confirm('Na pewno wyzerować cały zapisany postęp nauki?')) return;
-      progress = {};
+    document.getElementById("btnSelectAll").addEventListener("click", () => {
+      state.selectedSubjects = new Set(state.subjects);
+      rebuildSrsQueue();
+      rebuildNormalQueue();
+      drawSimCards();
+      renderAll();
+    });
+
+    document.getElementById("btnSelectNone").addEventListener("click", () => {
+      state.selectedSubjects.clear();
+      rebuildSrsQueue();
+      rebuildNormalQueue();
+      drawSimCards();
+      renderAll();
+    });
+
+    document.getElementById("btnToggleSubjects").addEventListener("click", () => {
+      state.subjectsCollapsed = !state.subjectsCollapsed;
+      document.getElementById("subjectsBody").classList.toggle("hidden", state.subjectsCollapsed);
+      document.getElementById("btnToggleSubjects").textContent = state.subjectsCollapsed ? "Rozwiń" : "Zwiń";
+    });
+
+    document.getElementById("btnRebuildSrs").addEventListener("click", () => {
+      rebuildSrsQueue();
+      renderAll();
+      showToast("Odświeżono kolejkę SRS");
+    });
+
+    document.getElementById("chkSrsIncludeNew").addEventListener("change", () => {
+      rebuildSrsQueue();
+      renderAll();
+    });
+
+    document.getElementById("chkSrsShuffle").addEventListener("change", () => {
+      rebuildSrsQueue();
+      renderAll();
+    });
+
+    document.getElementById("btnRebuildNormal").addEventListener("click", () => {
+      rebuildNormalQueue();
+      renderAll();
+      showToast("Przetasowano talię");
+    });
+
+    ["chkNormalShuffle", "chkNormalHideGreen", "selNormalStatus"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        rebuildNormalQueue();
+        renderAll();
+      });
+    });
+
+    document.getElementById("btnDrawSim").addEventListener("click", () => {
+      drawSimCards();
+      renderSimView();
+    });
+
+    document.getElementById("btnRevealAllSim").addEventListener("click", () => {
+      state.simAllRevealed = !state.simAllRevealed;
+      renderSimView();
+    });
+
+    document.getElementById("btnUndo").addEventListener("click", undoLast);
+
+    // Search events
+    document.getElementById("searchInput").addEventListener("input", renderBrowseView);
+    document.getElementById("browseSubjectSelect").addEventListener("change", renderBrowseView);
+    document.getElementById("btnExpandAllBrowse").addEventListener("click", () => {
+      state.browseAllExpanded = !state.browseAllExpanded;
+      renderBrowseView();
+    });
+
+    document.querySelectorAll("#browseStatusFilters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#browseStatusFilters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.browseStatus = btn.dataset.status;
+        renderBrowseView();
+      });
+    });
+
+    // Sync modal
+    const syncModal = document.getElementById("syncModal");
+    const syncTextarea = document.getElementById("syncTextarea");
+
+    document.getElementById("btnSync").addEventListener("click", () => {
+      syncTextarea.value = JSON.stringify(state.progress);
+      syncModal.classList.add("open");
+    });
+
+    document.getElementById("btnCloseSync").addEventListener("click", () => {
+      syncModal.classList.remove("open");
+    });
+
+    syncModal.addEventListener("click", (e) => {
+      if (e.target === syncModal) syncModal.classList.remove("open");
+    });
+
+    document.getElementById("btnCopySync").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(syncTextarea.value);
+        showToast("Skopiowano postęp do schowka");
+      } catch {
+        syncTextarea.select();
+        document.execCommand("copy");
+        showToast("Skopiowano postęp");
+      }
+    });
+
+    document.getElementById("btnImportSync").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(syncTextarea.value.trim());
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+          throw new Error("Nieprawidłowy format JSON");
+        }
+        state.progress = parsed;
+        saveProgress();
+        rebuildSrsQueue();
+        rebuildNormalQueue();
+        renderAll();
+        syncModal.classList.remove("open");
+        showToast("Wczytano postęp!");
+      } catch (e) {
+        alert("Błąd wklejonego kodu: " + e.message);
+      }
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (!confirm("Na pewno wyzerować cały zapisany postęp?")) return;
+      state.progress = {};
+      state.undoStack = [];
       saveProgress();
-      renderDashboard();
+      rebuildSrsQueue();
+      rebuildNormalQueue();
+      renderAll();
+      syncModal.classList.remove("open");
+      showToast("Zresetowano postęp");
     });
 
-    document.getElementById('inputLocalQuestions').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          processLoadedData(JSON.parse(reader.result));
-        } catch (err) {
-          alert('Błąd parsowania JSON: ' + err.message);
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
+    // Theme toggle
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
     });
 
-    // Skróty klawiszowe
-    document.addEventListener('keydown', (e) => {
-      if (!session.mode) return;
-      if (e.key === 'Escape') {
-        exitStudy();
-        return;
-      }
-      if (session.queue.length === 0) return;
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (syncModal.classList.contains("open")) return;
+      if (state.activeTab !== "srs" && state.activeTab !== "normal") return;
 
-      if (!session.revealed) {
-        if (e.code === 'Space' || e.key === 'Enter') {
+      if (e.code === "Space" || e.code === "Enter") {
+        if (!state.answerRevealed) {
           e.preventDefault();
-          revealAnswer();
+          state.answerRevealed = true;
+          renderStudyCard();
         }
-        return;
-      }
-
-      if (session.mode === 'srs') {
-        if (e.key === '1') rateSrs(0);
-        if (e.key === '2') rateSrs(1);
-        if (e.key === '3') rateSrs(2);
-      } else {
-        if (e.key === '1') handleAllMode(true);
-        if (e.key === '2' || e.code === 'Space' || e.key === 'Enter') {
+      } else if (state.answerRevealed && (e.key === "1" || e.key === "2" || e.key === "3")) {
+        e.preventDefault();
+        const map = { "1": "red", "2": "yellow", "3": "green" };
+        rateCurrentCard(map[e.key]);
+      } else if (e.key.toLowerCase() === "z") {
+        if (state.undoStack.length > 0) {
           e.preventDefault();
-          handleAllMode(false);
+          undoLast();
         }
       }
     });
 
-    loadQuestions();
+    // Boot
+    initTheme();
+    loadProgress();
+    loadData();
   </script>
 </body>
 </html>
