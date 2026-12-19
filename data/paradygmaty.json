@@ -4,157 +4,157 @@
     {
       "id": "pp-01",
       "q": "Paradygmat funkcyjny",
-      "a": "• **Istota:** Programowanie deklaratywne oparte na **rachunku lambda** – obliczenia traktowane są jako ewaluacja funkcji matematycznych.\n• **Kluczowe cechy:** Brak efektów ubocznych (czyste funkcje – ten sam argument zawsze daje ten sam wynik), **niemutowalność danych**, funkcje jako obywatele pierwszej kategorii (można je przekazywać jako argumenty i zwracać), rekurencja zamiast pętli, często leniwa ewaluacja.\n• **Przykłady:** Haskell (czysto funkcyjny), Erlang, F#, elementy w Python/JS/Java."
+      "a": "• Deklaratywny sposób programowania (Haskell, elementy w Pythonie).\n• **Czyste funkcje** – dla tych samych argumentów zawsze ten sam wynik.\n• **Brak skutków ubocznych** – nie zmienia zmiennych globalnych ani stanu zewnętrznego.\n• **Niezmienność danych** – tworzy nową wersję danych zamiast modyfikować stare.\n• **Rekurencja** zamiast pętli, **funkcje wyższego rzędu** i **leniwa ewaluacja**.\n• **DODATKOWO:** Wywodzi się z rachunku lambda; ułatwia testowanie i bezpieczną współbieżność."
     },
     {
       "id": "pp-02",
       "q": "Prolog zapytania elementarne i nieelementarne",
-      "a": "• **Zapytanie (cel) w Prologu:** Pytanie zadawane bazie wiedzy (faktów i reguł), na które interpreter próbuje odpowiedzieć prawdą/fałszem lub znaleźć podstawienia zmiennych.\n• **Zapytanie elementarne (proste):** Składa się z jednego predykatu (jednego celu), np. `?- lubi(jan, X).`\n• **Zapytanie nieelementarne (złożone):** Składa się z wielu celów połączonych operatorami logicznymi: koniunkcją `,` (ORAZ) lub alternatywą `;` (LUB), np. `?- lubi(jan, X), lubi(anna, X).`"
+      "a": "• Zapytanie (`?-`) zadajemy bazie faktów i reguł.\n• **Elementarne:** pojedynczy cel (jeden predykat, np. `?- lubi(jan, X).`).\n• **Nieelementarne:** złożone z wielu celów połączonych `,` (AND) lub `;` (OR), np. `?- lubi(jan, X), lubi(anna, X).`"
     },
     {
       "id": "pp-03",
       "q": "Najważniejsze cechy Haskella",
-      "a": "• **Czysto funkcyjny:** Brak efektów ubocznych w zwykłych funkcjach (operacje I/O izolowane przez **monady**, np. `IO`).\n• **Niemutowalność:** Raz związanej wartości nie można zmienić.\n• **Leniwa ewaluacja (lazy evaluation):** Wyrażenia obliczane są dopiero wtedy, gdy ich wynik jest potrzebny – umożliwia to pracę z nieskończonymi listami (np. `[1..]`).\n• **Silne, statyczne typowanie z inferencją typów** (system Hindleya-Milnera) oraz **klasy typów** (polimorfizm ad-hoc)."
+      "a": "• Deklaratywny, **czysto funkcyjny** (czyste funkcje, brak efektów ubocznych, niezmienność danych).\n• **Leniwa ewaluacja** (oblicza dopiero, gdy wynik jest potrzebny).\n• **Statyczne i silne typowanie** z automatyczną **inferencją typów**.\n• **Klasy typów** (np. `Eq`, `Ord`).\n• **DODATKOWO:** Efekty uboczne (np. I/O) izoluje się za pomocą **monad**."
     },
     {
       "id": "pp-04",
-      "q": "Haskell funckje prefiksowe, infiksowe, postfiksowe",
-      "a": "• **Prefiksowe:** Nazwa funkcji stoi przed argumentami (domyślny styl w Haskellu), np. `div 10 2` lub `(+) 2 3`.\n• **Infiksowe:** Operator stoi między argumentami (domyślne dla operatorów jak `+`, `*`). Zwykłą funkcję można wywołać infiksowo za pomocą grawisów: ``10 `div` 2``.\n• **Postfiksowe:** Operator stoi po argumencie – w standardowym Haskellu **nie ma** wbudowanych operatorów postfiksowych (choć można je symulować np. sekcją lub operatorem aplikacji odwrotnej `&` z `Data.Function`: `x & f`)."
+      "q": "Haskell funkcje prefiksowe, infiksowe, postfiksowe",
+      "a": "• **Prefiksowe:** nazwa funkcji stoi przed argumentami (domyślne w Haskellu, np. `div 10 2`).\n• **Infiksowe:** operator stoi między dwoma argumentami (np. `2 + 3`; zwykłą funkcję można wywołać infiksowo w grawisach: ``10 `div` 2``).\n• **Postfiksowe:** w standardowym Haskellu nie istnieją."
     },
     {
       "id": "pp-05",
       "q": "Unifikacja Prolog",
-      "a": "• **Definicja:** Dwukierunkowy mechanizm uzgadniania (dopasowywania) dwóch termów przez znalezienie takich podstawień zmiennych, aby oba termy stały się identyczne.\n• **Zasady:** Dwie stałe unifikują się, jeśli są identyczne; zmienna niezwiązana unifikuje się z dowolnym termem (wiążąc się z nim); struktury złożone unifikują się, jeśli mają tę samą nazwę (funktor), liczbę argumentów (arność) i ich argumenty dają się zunifikować.\n• **Przykład:** `punkt(X, 2) = punkt(5, Y)` → unifikacja udana dla `X = 5, Y = 2`."
+      "a": "• Dopasowanie do siebie dwóch zapisów (termów) poprzez takie podstawienie zmiennych, aby oba wyrażenia stały się identyczne.\n• **DODATKOWO:** Działa dwukierunkowo, np. `punkt(X, 2) = punkt(5, Y)` daje `X = 5, Y = 2`."
     },
     {
       "id": "pp-06",
       "q": "Klasy typów Haskell",
-      "a": "• **Definicja:** Mechanizm polimorfizmu *ad-hoc* w Haskellu – zbiór funkcji (operacji), które musi wspierać dany typ, aby należeć do klasy (podobne do interfejsów w Javie, ale oddzielone od definicji typu).\n• **Przykłady wbudowane:** `Eq` (porównywanie `==`), `Ord` (porządek `<`, `>`), `Show` (konwersja na tekst), `Num` (operacje liczbowe).\n• **Zapis:** `elem :: Eq a => a -> [a] -> Bool` (ograniczenie kontekstu `Eq a =>` wymusza, by typ `a` należał do klasy `Eq`)."
+      "a": "• Zbiory operacji, które musi wspierać dany typ (określają, co można z tym typem zrobić).\n• Przykłady: `Eq` (porównywanie `==`), `Ord` (porządek `<`, `>`), `Show` (wypisywanie), `Num` (liczby).\n• **DODATKOWO:** Jest to mechanizm **polimorfizmu ad-hoc** (podobny do interfejsów w Javie)."
     },
     {
       "id": "pp-07",
-      "q": "Operatory Prolog: łącznosć, priorytet, przeciążenie",
-      "a": "• **Priorytet:** Liczba od 1 do 1200 (im **mniejsza** liczba, tym wyższy priorytet / silniejsze wiązanie, np. `*` ma 400, a `+` ma 500).\n• **Łączność i typ:** Określane przez wzorce z `f` (operator) i `x`/`y` (argumenty o priorytecie ostro mniejszym / mniejszym lub równym): infiksowe `yfx` (lewostronnie łączny, np. `+`), `xfy` (prawostronnie łączny), `xfx` (niełączny); prefiksowe `fx`/`fy`; postfiksowe `xf`/`yf`.\n• **Przeciążenie / definicja:** Za pomocą dyrektywy `:- op(Priorytet, Typ, Nazwa).` Ten sam symbol może pełnić różne role przy innej arności (np. `-` unarny i binarny)."
+      "q": "Operatory Prolog: łączność, priorytet, przeciążenie",
+      "a": "• **Priorytet:** im mniejsza liczba, tym wyższy priorytet (np. `*` ma niższą liczbę niż `+`).\n• **Łączność:** określa pozycję operatora i grupowanie: `xfx` (niełączny), `yfx` (lewostronny), `xfy` (prawostronny).\n• **Przeciążenie:** używanie tego samego symbolu w różnych rolach w zależności od liczby argumentów.\n• Definicja: `:- op(PRIORYTET, ŁĄCZNOŚĆ, NAZWA).`"
     },
     {
       "id": "pp-08",
       "q": "Jak zadeklarować funkcje polimorficzne w Haskell (na kartce)",
-      "a": "• **Polimorfizm parametryczny** (działa dla każdego typu – używamy zmiennych typowych z małej litery, np. `a`, `b`):\n  `dlugosc :: [a] -> Int`\n  `dlugosc [] = 0`\n  `dlugosc (_:xs) = 1 + dlugosc xs`\n• **Polimorfizm ad-hoc (ograniczony klasą typów)** – dodajemy ograniczenie przed `=>`:\n  `podwoj :: Num a => a -> a`\n  `podwoj x = x + x`"
+      "a": "• **Polimorfizm parametryczny** (dla dowolnego typu – używamy małej litery, np. `a`):\n  `dlugosc :: [a] -> Int`\n  `dlugosc [] = 0`\n  `dlugosc (_:xs) = 1 + dlugosc xs`\n• **Polimorfizm ograniczony klasą typów** (dodajemy kontekst przed `=>`):\n  `podwoj :: Num a => a -> a`\n  `podwoj x = x + x`"
     },
     {
       "id": "pp-09",
-      "q": "Rezolucja w prologu jak działa i gdzie się ją stosuje",
-      "a": "• **Definicja:** Reguła wnioskowania logicznego (szczególny przypadek: **SLD-rezolucja** dla klauzul Horna), na której opiera się silnik wnioskujący Prologa.\n• **Jak działa:** Aby udowodnić zapytanie (cel), Prolog neguje je i próbuje doprowadzić do sprzeczności (klauzuli pustej). Szuka w bazie faktu lub głowy reguły, którą da się **zunifikować** z bieżącym celem, i zastępuje cel ciałem tej reguły, aż lista celów będzie pusta.\n• **Zastosowanie:** Automatyczne dowodzenie twierdzeń, systemy ekspertowe, przetwarzanie języka naturalnego, rozwiązywanie problemów z ograniczeniami."
+      "q": "Rezolucja w Prologu - jak działa i gdzie się ją stosuje",
+      "a": "• **Jak działa:** Zastępowanie celu głównego mniejszymi podcelami (SLD-rezolucja na klauzulach Horna). Silnik unifikuje cel z głową reguły i rozbija go na jej ciało, aż dojdzie do prostych faktów (pustej listy celów).\n• **Gdzie się stosuje:** Systemy ekspertowe, automatyczne dowodzenie twierdzeń, przetwarzanie języka naturalnego (NLP) i problemy z ograniczeniami."
     },
     {
       "id": "pp-10",
       "q": "Typy danych Haskell",
-      "a": "• **Podstawowe:** `Int` (całkowite o stałym rozmiarze), `Integer` (dowolna precyzja), `Float`/`Double`, `Bool`, `Char`.\n• **Złożone:** Listy `[a]` (jednorodne, np. `String` to `[Char]`), krotki `(a, b)` (różnorodne typy, stała długość), funkcje `a -> b`.\n• **Własne typy:** Aliasy (`type`), typy algebraiczne (`data Kolor = Czerwony | Zielony` lub `data Maybe a = Nothing | Just a`) oraz `newtype` (wrapper z jednym konstruktorem bez narzutu wydajnościowego)."
+      "a": "• Statyczne i silnie typowane.\n• Podstawowe: `Int`, `Float`, `Double`, `Bool`, `Char`.\n• Złożone: listy `[a]` (jednorodne) i krotki `(a, b)` (różnorodne).\n• **DODATKOWO:** `Integer` (dowolna precyzja) oraz własne typy algebraiczne definiowane przez `data` (np. `Maybe a`)."
     },
     {
       "id": "pp-11",
       "q": "Czym jest lista list. Rodzaje i przykłady. Różnica w stosunku do tablic",
-      "a": "• **Definicja:** Lista, której elementami są inne listy (np. `[[1,2], [3,4,5]]` – w Haskellu typ `[[Int]]`).\n• **Rodzaje:** **Regularna (prostokątna)** – wszystkie podlisty mają tę samą długość (reprezentacja macierzy); **Nieregularna (poszarpana)** – podlisty mają różne długości (np. lista sąsiedztwa grafu, lista słów `[[Char]]`).\n• **Różnica vs tablice:** Lista to struktura rekurencyjna (głowa + ogon) o dynamicznym rozmiarze – dostęp do elementu ma złożoność `O(n)`, a dodanie na początek `O(1)`. Tablica leży w ciągłym bloku pamięci – dostęp po indeksie to `O(1)`, ale ma stały rozmiar (lub kosztowną realokację)."
+      "a": "• **Definicja:** Lista, której elementami są inne listy, np. `[[1,2], [3,4,5]]`.\n• **Rodzaje:** **regularna** (wszystkie podlisty tej samej długości – np. macierz) oraz **nieregularna** (różne długości – np. lista sąsiedztwa grafu, lista słów).\n• **Różnica vs tablice:** Lista ma dynamiczny rozmiar (struktura głowa + ogon), dostęp do elementu to `O(n)`, dodanie na początek `O(1)`. Tablica leży w ciągłym bloku pamięci – dostęp po indeksie `O(1)`, ale stały rozmiar."
     },
     {
       "id": "pp-12",
-      "q": "Generecje języków",
-      "a": "• **1GL (1. generacja):** Język maszynowy (ciągi zer i jedynek wykonywane bezpośrednio przez CPU).\n• **2GL:** Asemblery (mnemoniki typu `MOV`, `ADD` tłumaczone 1:1 na kod maszynowy).\n• **3GL:** Języki wysokiego poziomu, proceduralne i obiektowe (C, C++, Java, Python, Pascal).\n• **4GL:** Języki dziedzinowe, bardzo wysokiego poziomu, bliskie językowi naturalnemu (SQL, MATLAB, języki raportowania).\n• **5GL:** Języki oparte na logice i ograniczeniach, gdzie podajemy warunki problemu, a nie algorytm (Prolog, OPS5)."
+      "q": "Generacje języków",
+      "a": "• **1GL:** język maszynowy (0 i 1 wykonywane bezpośrednio przez procesor).\n• **2GL:** asembler (niskiego poziomu).\n• **3GL:** języki wysokiego poziomu (np. C, Java, Python).\n• **4GL:** bardzo wysokiego poziomu pod konkretną dziedzinę (np. SQL).\n• **5GL:** oparte na logice i ograniczeniach (np. Prolog)."
     },
     {
       "id": "pp-13",
       "q": "Filtrowanie danych w SWI-Prolog",
-      "a": "• **Rekurencyjne (własny predykat):** Przechodzimy przez listę `[H|T]`; jeśli głowa `H` spełnia warunek, dokładamy ją do listy wynikowej, w przeciwnym razie pomijamy i schodzimy do `T`.\n• **Wbudowane `include/3` i `exclude/3`:** `include(Predykat, ListaWej, ListaWyj)` zachowuje elementy spełniające predykat (np. `include(>(5), [1,6,3,8], Wynik)`).\n• **Predykat `findall/3`:** Zbiera wszystkie rozwiązania spełniające warunek do listy, np. `findall(X, (member(X, [1,2,3,4]), X > 2), Wynik)`."
+      "a": "• **1. Wbudowane (`include/3`, `exclude/3`):**\n  – `include(<(0), [-2, 5, ...], Wynik)` – zostawia elementy spełniające warunek,\n  – `exclude(<(0), [-2, 5, ...], Wynik)` – odrzuca elementy spełniające warunek.\n• **2. Predykat `findall/3`:** `findall(Imie, (osoba(Imie, Wiek), Wiek >= 18), ListaWyniku)` – zbiera wszystkie elementy z bazy wiedzy (lub listy) spełniające warunek.\n• **3. Własny predykat rekurencyjny na liście `[H|T]`:**\n  – warunek stopu: pusta lista `[]`,\n  – jeśli warunek jest spełniony dla `H`, dokładamy go do wyniku i schodzimy rekurencyjnie do ogona `T`,\n  – jeśli nie, pomijamy `H` i wykonujemy rekurencję dla ogona `T`."
     },
     {
       "id": "pp-14",
       "q": "Operatory lewo i prawo wiążące w Haskellu",
-      "a": "• **Cel:** Rozstrzygają kolejność obliczeń, gdy ten sam operator (lub operatory o tym samym priorytecie) występuje wielokrotnie bez nawiasów.\n• **Lewostronnie wiążące (`infixl`):** Grupowane od lewej, np. `-` (`10 - 3 - 2` = `(10 - 3) - 2 = 5`).\n• **Prawostronnie wiążące (`infixr`):** Grupowane od prawej, np. `:` (konstruktor listy: `1:2:[]` = `1:(2:[])`), `^` (potęgowanie), `->` (typy funkcji) czy `$`.\n• **Niewiążące (`infix`):** Wymagają nawiasów, np. `==`, `<`."
+      "a": "• Określają kolejność grupowania przy wielokrotnym użyciu operatora bez nawiasów.\n• **Lewostronnie wiążące (`infixl`):** grupują od lewej, np. `-` (`10 - 3 - 2` to `(10 - 3) - 2`).\n• **Prawostronnie wiążące (`infixr`):** grupują od prawej, np. `:` (budowanie listy: `1:2:[]` to `1:(2:[])`), `^` (potęgowanie), `->` (typy funkcji).\n• **Niewiążące (`infix`):** wymagają nawiasów (np. `==`, `<`)."
     },
     {
       "id": "pp-15",
-      "q": "Nawroty w prologu",
-      "a": "• **Definicja (Backtracking):** Mechanizm przeszukiwania drzewa rozwiązań w głąb (DFS). Gdy Prolog napotka niepowodzenie (cel nie może być spełniony) lub użytkownik poprosi o kolejne rozwiązanie (`;`), cofa się do ostatniego **punktu wyboru**.\n• **Działanie:** Przy cofaniu Prolog **odwiązuje** (kasuje) zmienne przypisane w nieudanej gałęzi i próbuje kolejnej pasującej reguły lub faktu z bazy.\n• **Sterowanie:** Operator odcięcia `!` (*cut*) blokuje nawroty przed sobą, co poprawia wydajność i eliminuje niechciane alternatywy."
+      "q": "Nawroty w Prologu",
+      "a": "• Mechanizm przeszukiwania rozwiązań (*backtracking*): gdy Prolog trafi na ślepą uliczkę (lub prosimy o kolejne rozwiązanie), cofa się do ostatniego punktu wyboru i sprawdza kolejną regułę lub fakt.\n• **DODATKOWO:** Podczas cofania odwiązuje przypisane zmienne; nawroty można zablokować operatorem odcięcia `!` (*cut*)."
     },
     {
       "id": "pp-16",
       "q": "Programowanie imperatywne",
-      "a": "• **Istota:** Paradygmat, w którym programista opisuje **JAK** krok po kroku rozwiązać problem (sekwencja instrukcji zmieniających stan programu).\n• **Kluczowe mechanizmy:** Zmienne (komórki pamięci), instrukcja przypisania (mutowanie stanu), instrukcje sterujące (warunki `if`, pętle `for`/`while`), procedury/funkcje.\n• **Odmiany i przykłady:** Programowanie strukturalne (C, Pascal) oraz obiektowe (Java, C++, C#)."
+      "a": "• Opisujemy krok po kroku **JAK** rozwiązać problem (instrukcje zmieniające stan pamięci).\n• Główne odmiany: **strukturalne/proceduralne** (podział na funkcje i bloki `if`/pętle zamiast `goto`) oraz **obiektowe**."
     },
     {
       "id": "pp-17",
       "q": "Opisz na czym polega paradygmat deklaratywny?",
-      "a": "• **Istota:** Programista opisuje **CO** chce osiągnąć (własności wyniku, zależności logiczne lub reguły), a nie **JAK** (krok po kroku) komputer ma to policzyć – szczegółami wykonania zajmuje się kompilator/silnik.\n• **Cechy:** Brak jawnego zarządzania stanem i pętlami, zwięzły kod bliski matematyce.\n• **Główne nurty:** Programowanie funkcyjne (Haskell), logiczne (Prolog), języki zapytań (SQL) i opisu interfejsu (HTML/CSS)."
+      "a": "• Opisujemy **CO** chcemy uzyskać, a nie **JAK** komputer ma to krok po kroku policzyć.\n• Główne nurty: **funkcyjny** (Haskell), **logiczny** (Prolog) i **zapytaniowy** (SQL)."
     },
     {
       "id": "pp-18",
       "q": "Opisz na czym polega paradygmat logiczny?",
-      "a": "• **Istota:** Odmiana programowania deklaratywnego oparta na **logice formalnej (rachunku predykatów pierwszego rzędu)**.\n• **Budowa programu:** Program to baza wiedzy złożona z **faktów** (stwierdzenia prawdziwe) oraz **reguł** (wnioskowanie: *głowa :- ciało*).\n• **Wykonanie:** Polega na zadawaniu zapytań, a silnik (np. Prolog) szuka dowodu, wykorzystując **unifikację, rezolucję i nawroty (backtracking)**."
+      "a": "• Deklaratywny sposób programowania oparty na **rachunku predykatów**.\n• Tworzymy bazę wiedzy z **faktów** (prawd) i **reguł** (`Głowa :- Ciało`, gdzie `,` to AND, `;` to OR), a następnie zadajemy pytania, na które silnik sam wnioskuje odpowiedź.\n• **DODATKOWO:** Główny język to **Prolog**, a silnik wykorzystuje unifikację, rezolucję i nawroty."
     },
     {
       "id": "pp-19",
       "q": "Wymień i krótko omów atrybuty zmiennej: nazwa, adres, wartość, typ, okres życia, zakres widoczności?",
-      "a": "• **Nazwa:** Identyfikator nadany zmiennej w kodzie źródłowym.\n• **Adres (l-wartość):** Miejsce w pamięci operacyjnej przypisane zmiennej.\n• **Wartość (r-wartość):** Zawartość komórki pamięci zinterpretowana zgodnie z typem.\n• **Typ:** Określa zbiór dozwolonych wartości oraz operacji możliwych do wykonania na zmiennej.\n• **Okres życia (czas trwania):** Czas od zaalokowania pamięci dla zmiennej do jej zwolnienia (statyczny, na stosie, na stercie).\n• **Zakres widoczności (scope):** Obszar kodu, w którym nazwa zmiennej jest dostępna (statyczny/leksykalny vs dynamiczny)."
+      "a": "• **Nazwa:** identyfikator zmiennej w kodzie źródłowym.\n• **Adres (l-wartość):** lokalizacja komórki w pamięci operacyjnej przypisanej do zmiennej.\n• **Wartość (r-wartość):** dane przechowywane w tej komórce pamięci, zinterpretowane zgodnie z typem.\n• **Typ:** określa zbiór dozwolonych wartości oraz operacji, jakie można wykonać na zmiennej.\n• **Okres życia (czas trwania):** czas od zaalokowania pamięci dla zmiennej do jej zwolnienia (statyczny, na stosie lub na stercie).\n• **Zakres widoczności (scope):** obszar kodu, w którym nazwa zmiennej jest widoczna i dostępna (statyczny/leksykalny vs dynamiczny)."
     },
     {
       "id": "pp-20",
-      "q": "Podział wiązań Typu?",
-      "a": "• **Wiązanie (binding):** Powiązanie atrybutu (np. typu) z obiektem (zmienną). Ze względu na moment powiązania dzielimy je na:\n• **Wiązanie statyczne:** Typ zmiennej ustalany jest przed uruchomieniem programu (w czasie kompilacji) i nie zmienia się w trakcie działania. Może być **jawne** (np. `int x;` w C/Java) lub **niejawne / wnioskowane** (np. `auto` w C++, `var` w C#, Haskell).\n• **Wiązanie dynamiczne:** Typ przypisywany jest wartości w czasie wykonania programu (runtime) i ta sama zmienna może przyjmować wartości różnych typów (np. Python, JavaScript)."
+      "q": "Podział wiązań typu",
+      "a": "• **Wiązanie statyczne:** typ ustalany podczas kompilacji (może być **jawne**, np. `int x`, lub **wnioskowane**, np. `var`/`auto`, Haskell).\n• **Wiązanie dynamiczne:** typ ustalany dopiero podczas działania programu (*runtime*), np. Python, JavaScript."
     },
     {
       "id": "pp-21",
       "q": "Jak określamy typ zmiennej?",
-      "a": "• **Deklaracja jawna:** Programista wprost podaje typ w kodzie (np. `int x = 5;` w C/Java).\n• **Inferencja (wnioskowanie) typów:** Kompilator sam wyznacza statyczny typ na podstawie kontekstu lub wartości inicjalizującej (np. `var` w C#/Java, `auto` w C++, system Hindleya-Milnera w Haskellu).\n• **Typowanie dynamiczne:** Typ nie jest przywiązany do zmiennej, lecz do samej wartości w czasie wykonania (Python, JS, PHP).\n• **Konwencje nazewnicze (historycznie):** Np. w starym Fortranie pierwsza litera nazwy decydowała o typie (`I–N` → całkowite)."
+      "a": "• **Jawnie:** programista wpisuje typ w kodzie (np. `int x = 5;`).\n• **Przez wnioskowanie (inferencję):** kompilator sam dedukuje statyczny typ z kontekstu (np. `var`, `auto`, Haskell).\n• **Dynamicznie:** typ wynika z przypisanej wartości dopiero w czasie wykonania (Python, JS)."
     },
     {
       "id": "pp-22",
       "q": "Wymień najważniejsze cechy języka Prolog?",
-      "a": "• **Deklaratywność i logika:** Program to zbiór faktów i reguł (klauzule Horna), a nie lista instrukcji krok po kroku.\n• **Wbudowane wnioskowanie:** Mechanizm SLD-rezolucji, dwukierunkowej **unifikacji** i automatycznych **nawrotów (backtracking)**.\n• **Wielokierunkowość predykatów:** Ten sam predykat może służyć do sprawdzania, obliczania wyniku lub generowania argumentów (np. `append(A, B, [1,2])`).\n• **Brak klasycznych typów zmiennych:** Operuje na termach (atomy, liczby, zmienne, struktury, listy)."
+      "a": "• Deklaratywny i logiczny – program to baza **faktów i reguł** (rachunek predykatów).\n• Wbudowany mechanizm **wnioskowania (rezolucji)**, **unifikacji** i **nawrotów**.\n• Podstawowa struktura danych to listy `[H|T]` oraz zmienna anonimowa `_`.\n• **DODATKOWO:** Wielokierunkowość predykatów (ten sam predykat może sprawdzać, obliczać lub generować wyniki)."
     },
     {
       "id": "pp-23",
       "q": "Inferencja typów w Haskellu",
-      "a": "• **Definicja:** Automatyczne wyznaczanie najbardziej ogólnego typu każdego wyrażenia i funkcji przez kompilator w czasie kompilacji, bez konieczności pisania ręcznych sygnatur.\n• **Mechanizm:** Opiera się na **algorytmie Hindleya-Milnera** (rozwiązuje układ równań typowych za pomocą unifikacji).\n• **Przykład:** Dla `f x = x + 1` kompilator sam wywnioskuje `f :: Num a => a -> a`. Dzięki temu mamy pełne bezpieczeństwo statycznego typowania przy zwięzłości języków skryptowych."
+      "a": "• Automatyczne dedukowanie (wnioskowanie) typów wyrażeń i funkcji przez kompilator bez konieczności ręcznego ich wpisywania.\n• **DODATKOWO:** Oparta na algorytmie **Hindleya-Milnera** – daje bezpieczeństwo statycznego typowania przy zwięzłości kodu."
     },
     {
       "id": "pp-24",
       "q": "Paradygmat obiektowy",
-      "a": "• **Istota:** Modelowanie programu jako zbioru współpracujących **obiektów**, które łączą w sobie dane (pola/stan) i operacje na nich (metody/zachowanie).\n• **4 filary OOP:** **Abstrakcja** (ukrycie zbędnych szczegółów), **Hermetyzacja/Enkapsulacja** (ochrona stanu przez modyfikatory dostępu), **Dziedziczenie** (tworzenie hierarchii klas i reużycie kodu), **Polimorfizm** (różne zachowanie obiektów pod wspólnym interfejsem).\n• **Przykłady:** Java, C++, C#, Swift."
+      "a": "• Łączenie danych (pól) i metod operujących na nich w **obiekt**.\n• 4 filary: **Abstrakcja** (opis cech/zachowań bez implementacji), **Hermetyzacja** (zamknięcie danych: `public`, `protected`, `private`), **Dziedziczenie** (przejmowanie pól i metod od rodzica), **Polimorfizm** (wielopostaciowość – jednolite traktowanie różnych obiektów z różnym efektem)."
     },
     {
       "id": "pp-25",
       "q": "Funkcje rekurencyjne w Haskellu",
-      "a": "• **Rola:** W czysto funkcyjnym Haskellu nie ma klasycznych pętli (`for`/`while`), więc **rekurencja** (oraz funkcje wyższego rzędu jak `map`/`fold`) jest podstawowym sposobem iteracji.\n• **Zapis:** Wykorzystuje **dopasowanie wzorców (pattern matching)** do oddzielenia przypadku bazowego od kroku rekurencyjnego.\n• **Przykład (suma listy):**\n  `suma [] = 0`\n  `suma (x:xs) = x + suma xs`\n• **Uwaga:** Przy dużych danych stosuje się rekurencję ogonową (z akumulatorem) lub `foldl'`, by uniknąć przepełnienia stosu przez leniwe „thunki”."
+      "a": "• W Haskellu nie ma pętli (`for`/`while`), więc rekurencja jest podstawowym sposobem powtarzania operacji.\n• Wykorzystuje **dopasowanie wzorców (pattern matching)** – osobne równanie dla warunku stopu i kroku rekurencyjnego.\n• Przykład: `suma [] = 0` oraz `suma (x:xs) = x + suma xs`.\n• **DODATKOWO:** Dla wydajności stosuje się rekurencję ogonową (ostatnia operacja to wywołanie samej siebie)."
     },
     {
       "id": "pp-26",
       "q": "Przykłady przekrojów (sections) w Haskellu",
-      "a": "• **Definicja:** Częściowa aplikacja operatora infiksowego w nawiasach – podajemy tylko lewy albo prawy argument, otrzymując w wyniku nową funkcję jednoargumentową.\n• **Przykłady:**\n  – `(+ 5)` → funkcja dodająca 5 (`map (+ 5) [1,2,3]` da `[6,7,8]`),\n  – `(2 ^)` → funkcja podnosząca 2 do potęgi `x` (`(2 ^) 3 == 8`),\n  – `(/ 2)` → funkcja dzieląca argument przez 2 (`(/ 2) 10 == 5`),\n  – `(> 0)` → predykat sprawdzający, czy liczba jest dodatnia (`filter (> 0) [-1, 2, -3, 4]`)."
+      "a": "• **Definicja:** Stworzenie z dwuargumentowego operatora infiksowego (np. `a + b`, ``a `dodaj` b``) funkcji jednoargumentowej poprzez podanie jednego z argumentów w nawiasie – prostszy zapis funkcji anonimowej (lambdy).\n• **Przykłady:**\n  – `(+ 5)` – dodaje 5 do argumentu,\n  – `(/ 2)` – dzieli argument przez 2,\n  – `(2 /)` – dzieli 2 przez argument.\n• **Zastosowanie:** Działa dla dowolnego operatora infiksowego (w tym porównań `>`, `<`, `==`) i często jest przekazywane jako argument do **funkcji wyższego rzędu** (np. `map (+ 5) [1,2,3]`, `filter (> 0) lista`).\n• **DODATKOWO:** Wyjątek to `(- 5)` – Haskell traktuje to jako liczbę ujemną `-5`; do odejmowania używa się `subtract 5`."
     },
     {
       "id": "pp-27",
       "q": "Operatory porównania w paradygmatach programowania",
-      "a": "• **Imperatywne/Obiektowe (C, Java, JS):** `==`, `!=`, `<`, `>`. Ważne rozróżnienie: równość **wartości** vs **referencji** (np. w Javie `==` porównuje referencje obiektów, a `.equals()` treść; w JS `==` robi konwersję typów, a `===` porównuje ściśle z typem).\n• **Funkcyjne (Haskell):** `==`, `/=` (wymagają klasy `Eq`), `<`, `<=`, `>`, `>=` (klasa `Ord`). Porównują wartości strukturalnie.\n• **Logiczne (Prolog):** `=` to **unifikacja** (nie porównanie arytmetyczne!), `==` sprawdza identyczność termów bez unifikacji, natomiast `=:=` i `=\\=` porównują **wartości wyrażeń arytmetycznych** (np. `2+2 =:= 4` jest prawdziwe, a `2+2 == 4` fałszywe)."
+      "a": "• **Imperatywne / obiektowe:** `==`, `!=`, `<`, `>`. Ważna różnica: równość wartości vs referencji (np. Java `==` vs `.equals()`, JS `==` vs `===`).\n• **Funkcyjne (Haskell):** `==`, `/=` (wymagają klasy `Eq`) oraz `<`, `<=`, `>`, `>=` (klasa `Ord`) – porównują wartości strukturalnie.\n• **Logiczne (Prolog):** `=` to **unifikacja**, `==` to identyczność termów bez unifikacji, a `=:=` i `=\\=` porównują **wartości arytmetyczne** (np. `2+2 =:= 4`)."
     },
     {
       "id": "pp-28",
-      "q": "wnioskowanie w prologu",
-      "a": "• **Kierunek:** Prolog stosuje **wnioskowanie w tył (backward chaining / sterowane celem)** – zaczyna od zadanego zapytania i próbuje rozbić je na podcele, aż dotrze do znanych faktów.\n• **Strategia przeszukiwania:** Przeszukiwanie drzewa celów **w głąb (DFS)**, sprawdzając reguły z bazy od góry do dołu, a podcele w regule od lewej do prawej.\n• **Założenie zamkniętego świata (CWA):** Wszystko, czego nie da się udowodnić na podstawie bazy wiedzy, traktowane jest jako fałsz (*negation as failure*)."
+      "q": "Wnioskowanie w Prologu",
+      "a": "• Automatyczne wyprowadzanie nowych wniosków/odpowiedzi na podstawie bazy faktów i reguł.\n• **DODATKOWO:** Jest to **wnioskowanie w tył** (*backward chaining* – od celu do faktów) z przeszukiwaniem w głąb (**DFS**) i założeniem zamkniętego świata (czego nie da się udowodnić, jest fałszem)."
     },
     {
       "id": "pp-29",
       "q": "Jak definiuje się funkcje w Haskellu",
-      "a": "• **Sygnatura typu (opcjonalna, ale dobra praktyka):** `nazwa :: TypArg1 -> TypArg2 -> TypWyniku`.\n• **Ciało funkcji:** Równanie (lub wiele równań) z użyciem **dopasowania wzorców (pattern matching)**, **strażników (`|`)** lub wyrażeń `where`/`let`.\n• **Przykład:**\n  `absVal :: Int -> Int`\n  `absVal x | x < 0 = -x`\n  `         | otherwise = x`\n• **Funkcje anonimowe (lambda):** `\\x y -> x + y`."
+      "a": "• Opcjonalna **sygnatura typu**: `nazwa :: TypArg -> TypWyniku`.\n• **Ciało funkcji** jako równanie (lub kilka równań) z użyciem dopasowania wzorców (*pattern matching*), strażników (`|`) lub `where`/`let`.\n• Przykład: `absVal x | x < 0 = -x | otherwise = x`.\n• Funkcje anonimowe (lambda): `\\x y -> x + y`."
     },
     {
       "id": "pp-30",
-      "q": "Zmienna polimorficzna w haskellu - do czego sie stosuje",
-      "a": "• **Definicja:** Zmienna typowa (pisana małą literą, np. `a`, `b`) w sygnaturze typu, reprezentująca **dowolny typ** (polimorfizm parametryczny).\n• **Zastosowanie:** Pozwala pisać uniwersalne, wielokrotnego użytku funkcje i struktury danych, które działają identycznie niezależnie od konkretnego typu elementów – bez duplikowania kodu.\n• **Przykład:** `head :: [a] -> a` (działa dla listy liczb, znaków, obiektów) lub `map :: (a -> b) -> [a] -> [b]`."
+      "q": "Zmienna polimorficzna w Haskellu - do czego się stosuje",
+      "a": "• **Definicja:** Zmienna typowa (pisana małą literą, np. `a`, `b`) w sygnaturze typu, reprezentująca **dowolny typ** (polimorfizm parametryczny).\n• **Do czego się stosuje:** Pozwala pisać uniwersalne, wielokrotnego użytku funkcje i struktury danych, które działają tak samo niezależnie od konkretnego typu elementów – bez duplikowania kodu.\n• **Przykłady:** `head :: [a] -> a` (zwraca pierwszy element dowolnej listy), `length :: [a] -> Int` lub `map :: (a -> b) -> [a] -> [b]`."
     },
     {
       "id": "pp-31",
       "q": "Programowanie współbieżne",
-      "a": "• **Definicja:** Paradygmat projektowania programów jako zbioru wielu niezależnych zadań (procesów lub wątków), których wykonanie przeplata się w czasie (współbieżność) lub zachodzi jednocześnie na wielu rdzeniach (równoległość).\n• **Główne wyzwania:** Wyścigi (*race conditions*), **zakleszczenia (deadlock)**, głodzenie, spójność pamięci.\n• **Mechanizmy synchronizacji:** Muteksy, semafory, monitory, zmienne warunkowe, operacje atomowe lub przekazywanie komunikatów (model aktorów / kanały)."
+      "a": "• Wykonywanie wielu niezależnych zadań (procesów/wątków) w tym samym czasie (w odróżnieniu od równoległego – jednoczesne obliczenia na wielu rdzeniach).\n• **DODATKOWO:** Wymaga synchronizacji (muteksy, semafory), by uniknąć wyścigów danych i zakleszczeń."
     }
   ]
 }
