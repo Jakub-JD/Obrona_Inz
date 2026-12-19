@@ -1,0 +1,95 @@
+{
+  "subject": "Ogólne",
+  "cards": [
+    {
+        "id": "ogolne-01",
+        "q": "Hermetyzacja w OOP",
+        "a": "• **Definicja:** Zgrupowanie pól i metod w jedną całość (klasę/obiekt) oraz ukrycie wewnętrznej implementacji i stanu przed światem zewnętrznym.\n• **Realizacja:**\n  – **Modyfikatory dostępu:** `private`, `protected`, `public`.\n  – **Kontrola dostępu przez metody:** np. metody domenowe (jak `wyplac()` z walidacją) lub gettery/settery zamiast bezpośredniej modyfikacji pól.\n• **Cel:** Ochrona spójności danych (walidacja w jednym miejscu) i możliwość zmiany wewnętrznej implementacji bez psucia reszty kodu."
+    },
+    {
+        "id": "ogolne-02",
+        "q": "Interfejs a klasa abstrakcyjna (różnica w C++ i Javie)",
+        "a": "• **Klasa abstrakcyjna:** Wspólna baza dla spokrewnionych klas – relacja dziedziczenia „jest” (*is-a*, dziecko jest rodzicem). Nie można z niej bezpośrednio utworzyć obiektu. **Może mieć implementację metod**, pola (stan) i konstruktor.\n• **Interfejs:** Kontrakt opisujący zdolności („co potrafi” / *can-do*), implementowany przez klasy. Nie można utworzyć jego obiektu, **nie ma pól stanu ani konstruktora**, a klasycznie nie ma implementacji metod (w Javie 8+ wyjątkiem są metody `default` i `static`).\n• **Java (dwa osobne mechanizmy języka):**\n  – **`abstract class`:** dziedziczenie przez `extends` **tylko po 1 klasie**, dowolne pola i modyfikatory, może mieć konstruktor oraz zwykłe i abstrakcyjne metody.\n  – **`interface`:** implementacja przez `implements` (**wiele interfejsów** naraz), brak konstruktora, pola wyłącznie jako stałe (`public static final`).\n• **C++ (brak słów kluczowych `abstract` i `interface` – wszystko opiera się na metodach czysto wirtualnych):**\n  – **Klasa abstrakcyjna:** dowolna klasa z co najmniej 1 metodą czysto wirtualną (`virtual void f() = 0;`). Może mieć pola, konstruktor i zwykłe metody z implementacją; C++ wspiera **wielodziedziczenie klas**.\n  – **Interfejs (konwencja):** klasa abstrakcyjna zawierająca **wyłącznie metody czysto wirtualne (`= 0`)**, bez pól (stanu), oraz **wirtualny destruktor** (`virtual ~Nazwa() = default;`)."
+    },
+    {
+        "id": "ogolne-03",
+        "q": "Klasy abstrakcyjne",
+        "a": "• **Definicja:** Wspólna klasa bazowa dla spokrewnionych klas (relacja dziedziczenia „jest” / *is-a* – dziecko jest rodzicem). Służy do dziedziczenia i budowania hierarchii klas; **nie można z niej bezpośrednio utworzyć obiektu**.\n• **Metody:** Może zawierać zarówno **metody abstrakcyjne** (bez ciała – podklasy muszą je zaimplementować, o ile same nie są abstrakcyjne), jak i **zwykłe metody z gotową implementacją**.\n• **Stan i konstruktor:** Może posiadać pola oraz konstruktor, który jest wywoływany przez konstruktory podklas (np. `super()` / `base()`) do inicjalizacji odziedziczonych pól.\n• **Polimorfizm:** Typ klasy bazowej może być używany do operowania na różnych obiektach klas pochodnych (zgodnie z zasadą podstawienia Liskov – LSP)."
+    },
+    {
+        "id": "ogolne-04",
+        "q": "Przesłanianie i przeciążanie metod",
+        "a": "• **Przeciążanie metod (*Overloading*):** Kilka metod o tej samej nazwie (zazwyczaj w jednej klasie) z różną implementacją, rozróżnianych na podstawie listy parametrów (inna liczba, typy lub kolejność typów – sam typ zwracany nie wystarczy). Wybór zachodzi w czasie kompilacji (**polimorfizm statyczny**).\n• **Przesłanianie metod (*Overriding*):** Nadpisanie metody z klasy bazowej w klasie pochodnej – inna implementacja przy zachowaniu tej samej nazwy i listy parametrów. O tym, która wersja się wykona, decyduje rzeczywisty typ obiektu w czasie działania programu (**polimorfizm dynamiczny**).\n• **Java vs C++:** W Javie metody niestatyczne są domyślnie wirtualne (stosuje się `@Override`), natomiast w C++ metoda bazowa musi mieć słowo `virtual` (w podklasie zalecane `override`)."
+    },
+    {
+        "id": "ogolne-05",
+        "q": "Modyfikatory dostępu do klas i (klasa statyczna)",
+        "a": "• **Modyfikatory dostępu:** Służą do hermetyzacji – określają poziom widoczności klas oraz ich pól i metod. Trzy główne to:\n  – `private` – dostęp wyłącznie wewnątrz danej klasy.\n  – `protected` – dostęp w klasie i klasach dziedziczących (w Javie także w tym samym pakiecie).\n  – `public` – dostęp wszędzie.\n  – **Dodatkowe:** `internal` w C# (w obrębie tego samego projektu/*assembly*) oraz domyślny pakietowy w Javie (brak słowa kluczowego – ten sam pakiet).\n• **Modyfikatory dla samych klas (zewnętrznych):** Nie mogą być `private`/`protected` – w Javie tylko `public` lub pakietowy, a w C# `public`, `internal` (domyślny) lub `file`.\n• **Klasa statyczna:** Klasa narzędziowa na funkcje i stałe pomocnicze (np. `Math`). Nie tworzy się jej obiektów – ze składowych korzysta się bezpośrednio przez nazwę klasy.\n  – **C#:** jawne `static class`, tylko składowe `static`, brak możliwości dziedziczenia.\n  – **Java:** `static` dotyczy tylko klas zagnieżdżonych; odpowiednik klasy narzędziowej robi się jako `final class` z prywatnym konstruktorem."
+    },
+    {
+        "id": "ogolne-06",
+        "q": "Czym jest obiekt a czym klasa, przykład",
+        "a": "• **Klasa:** Szablon (definicja typu) określający wspólne cechy (pola) i zachowania (metody) dla grupy obiektów.\n• **Obiekt:** Konkretna instancja klasy utworzona w pamięci na podstawie szablonu (np. przez `new`), posiadająca:\n  – **Stan** – konkretne wartości pól.\n  – **Zachowanie** – zestaw metod, które można na nim wywołać.\n  – **Tożsamość** – unikalność w pamięci (dwa obiekty mogą mieć identyczny stan, ale nadal są dwoma osobnymi bytami pod różnymi adresami).\n• **Przykład:** Klasa `Samochod` definiuje pola `marka`, `predkosc` i metodę `przyspiesz()`. Obiekty to `auto1 = new Samochod(\"Audi\", 50)` oraz `auto2 = new Samochod(\"BMW\", 80)` – każdy przechowuje własny, niezależny stan."
+    },
+    {
+        "id": "ogolne-07",
+        "q": "Zmienne polimorficzne",
+        "a": "• **Definicja:** Zmienna (referencja lub wskaźnik), która w czasie działania programu może wskazywać na obiekty różnych podtypów (klas pochodnych lub implementujących dany interfejs) zgodnych z jej zadeklarowanym typem bazowym.\n• **Typ statyczny a dynamiczny (przykład):** Mając klasę `Zwierze` oraz podklasy `Pies` i `Kot`, zmienną typu `Zwierze` można obsłużyć obiekty obu podklas:\n  – **Typ statyczny (`Zwierze`)** określa, jakie metody wolno wywołać – dostępne są **wyłącznie metody zadeklarowane w `Zwierze`** (do specyficznych metod podklasy potrzebne jest rzutowanie w dół / *downcasting*).\n  – **Typ dynamiczny (`Pies` / `Kot`)** decyduje w czasie wykonania, która nadpisana wersja metody się uruchomi (późne wiązanie).\n• **Zasada podstawienia Liskov (LSP z SOLID):** Obiekt podklasy podstawiony pod zmienną typu bazowego musi w pełni spełniać jego kontrakt – taka podmiana nie może psuć poprawności działania programu.\n• **C++:** Wymaga użycia **wskaźnika lub referencji na typ bazowy** (`Zwierze*` / `Zwierze&`) wskazujących na obiekt klasy pochodnej oraz metod `virtual` w klasie bazowej (przypisanie przez wartość powoduje obcięcie obiektu – *object slicing*)."
+    },
+    {
+        "id": "ogolne-08",
+        "q": "Składowe statyczne – wady i zalety",
+        "a": "• **Definicja:** Pola i metody oznaczone jako `static`, które należą bezpośrednio do samej klasy, a nie do jej obiektów. W pamięci istnieje tylko jedna ich kopia współdzielona przez wszystkie instancje (również w dziedziczeniu); dostęp odbywa się przez nazwę klasy (`Klasa.skladowa`). Metody statyczne nie mają dostępu do `this` ani pól niestatycznych.\n• **Zalety:**\n  – **Oszczędność pamięci** – jedna wspólna kopia zamiast powielania danych w każdym obiekcie (np. stałe, liczniki).\n  – **Brak narzutu tworzenia obiektu** – wywołanie funkcji pomocniczych od razu przez klasę (np. `Math`).\n  – **Współdzielenie danych** między wszystkimi obiektami klasy (np. licznik instancji, cache, Singleton).\n• **Wady:**\n  – **Brak polimorfizmu** – metod `static` nie można nadpisywać (`override`), co najwyżej ukryć w podklasie.\n  – **Ciasne powiązanie i trudniejsze testowanie** – trudniej wstrzykiwać zależności (DI) i mockować w testach jednostkowych.\n  – **Ukryty stan globalny i wielowątkowość** – modyfikowalne pola `static` mogą być zmieniane z dowolnego miejsca programu (ryzyko wyścigów wątków / *race conditions*) i długo zajmują pamięć."
+    },
+    {
+        "id": "ogolne-09",
+        "q": "Mechanizmy wykorzystania kodu ponownie",
+        "a": "• **Cel (zasada DRY):** Unikanie duplikacji kodu przez ponowne użycie sprawdzonych elementów, co ułatwia utrzymanie i ogranicza liczbę błędów.\n• **Funkcje i metody:** Wydzielenie powtarzalnej logiki do osobnych funkcji/metod wywoływanych z różnymi parametrami.\n• **Dziedziczenie (relacja „jest” / *is-a*):** Klasa pochodna przejmuje pola i metody klasy bazowej, dopisując lub nadpisując tylko różnice (silne powiązanie).\n• **Kompozycja i agregacja (relacja „ma” / *has-a*):** Klasa zawiera w sobie obiekt innej klasy i deleguje mu zadania:\n  – **Agregacja (słaba):** obiekt zawierany ma niezależny cykl życia i może istnieć samodzielnie (np. `Zespol` – `Pracownik`).\n  – **Kompozycja (silna):** obiekt istnieje wyłącznie jako część klasy nadrzędnej i ginie razem z nią (np. `Dom` – `Pokoj`).\n  – *Dobra praktyka:* **preferuj kompozycję nad dziedziczeniem** (luźniejsze powiązanie, łatwiejsze testowanie i zmiana zachowania w runtime).\n• **Pozostałe mechanizmy:** Polimorfizm i interfejsy (jeden algorytm dla wielu typów), typy generyczne / szablony (`List<T>`, *templates* w C++), biblioteki, pakiety, frameworki oraz wzorce projektowe."
+    },
+    {
+        "id": "ogolne-10",
+        "q": "Jakie korzyści płyną ze stosowania obliczeń równoległych",
+        "a": "• **Skrócenie czasu obliczeń (*speedup*):** Podział dużego zadania na podzadania wykonywane jednocześnie na wielu rdzeniach CPU, GPU lub węzłach pozwala znacznie szybciej uzyskać wynik.\n• **Zwiększenie przepustowości (*throughput*) i responsywności:** Systemy mogą obsłużyć więcej zapytań jednocześnie, a w aplikacjach przeniesienie ciężkich zadań do osobnych wątków nie blokuje interfejsu użytkownika (UI).\n• **Pełne wykorzystanie nowoczesnego sprzętu:** Kod wykorzystuje wiele rdzeni zamiast marnować dostępną moc obliczeniową w trybie jednowątkowym.\n• **Rozwiązywanie większych problemów i skalowalność:** Możliwość przetwarzania dużych zbiorów danych (Big Data, AI, symulacje) oraz tańsze skalowanie poziome.\n• **Haczyki na obronę:**\n  – **Równoległość vs współbieżność:** Równoległość to fizyczne wykonywanie instrukcji w tej samej chwili (wymaga wielu rdzeni), a współbieżność to zarządzanie wieloma zadaniami w nakładającym się czasie (możliwe nawet na 1 rdzeniu).\n  – **Prawo Amdahla:** Maksymalne przyspieszenie jest ograniczone przez część sekwencyjną programu, której nie da się zrównoleglić (dodatkowo dochodzi narzut synchronizacji i ryzyko *race conditions* / *deadlocków*)."
+    },
+    {
+        "id": "ogolne-11",
+        "q": "Co to są wyrażenia algebraiczne i do czego służą?",
+        "a": "• **Definicja:** Zapis z liczb, zmiennych, znaków działań i nawiasów (np. `2x + 3y`). **Bez znaku `=`** (tym różni się od równania).\n• **Do czego służą:** Zapis ogólnych wzorów, upraszczanie obliczeń i budowanie równań/funkcji (w IT: drzewa AST, ONP)."
+    },
+    {
+        "id": "ogolne-12",
+        "q": "Obiektowy typ danych",
+        "a": "• **Definicja:** Złożony typ danych (klasa/interfejs) łączący stan (pola z przypisanymi wartościami) oraz zachowania (metody).\n• **W praktyce (Java/C#):** Typ referencyjny (obiekt na stercie, zmienna trzyma adres), może być `null`, porównywanie treści przez `.equals()`, typy opakowujące (`Integer` vs prosty `int`)."
+    },
+    {
+        "id": "ogolne-13",
+        "q": "Różnice między C++ a Java",
+        "a": "• **C++:** Kompilowany do kodu maszynowego, ręczne zarządzanie pamięcią (`new`/`delete`, destruktory), wskaźniki i referencje, wielodziedziczenie klas, wieloparadygmatowy (obiektowy + proceduralny).\n• **Java:** Kompilowana do kodu bajtowego (*bytecode*) na JVM, automatyczne zwalnianie pamięci (Garbage Collector, brak destruktorów), brak wskaźników (tylko bezpieczne referencje), dziedziczenie po 1 klasie (+ wiele interfejsów), zorientowana obiektowo.\n• **Referencja (C++ vs Java):** W C++ to stały alias (nie może być pusta, nie da się jej przepiąć); w Javie może być `null` i można ją przepiąć, ale bez dostępu do adresów."
+    },
+    {
+        "id": "ogolne-14",
+        "q": "Wielowątkowość w programowaniu",
+        "a": "• **Definicja:** Wykonywanie wielu niezależnych ścieżek (wątków) jednocześnie wewnątrz 1 procesu. Wątki dzielą pamięć procesu (stertę), ale mają własny stos.\n• **Korzyści:** Przyspieszenie obliczeń (wiele rdzeni), obsługa wielu zadań/zapytań naraz i responsywne UI (praca w tle).\n• **Zagrożenia i ochrona:** Wyścig (*race condition*), zakleszczenie (*deadlock*), zagłodzenie; synchronizacja sekcji krytycznej przez mutex/lock, semafor lub operacje atomowe."
+    },
+    {
+        "id": "ogolne-15",
+        "q": "Program – kompilacja a interpretacja",
+        "a": "• **Kompilacja:** Kompilator tłumaczy cały kod przed uruchomieniem na gotowy plik wykonywalny (kod maszynowy). Szybsze działanie, błędy łapane przed startem, kompilator nie jest już potrzebny przy uruchamianiu (C, C++).\n• **Interpretacja:** Interpreter tłumaczy i wykonuje kod źródłowy na bieżąco (instrukcja po instrukcji), bez osobnego pliku binarnego. Większa przenośność, wolniejsze działanie, wymaga interpretera przy każdym uruchomieniu (PHP, Ruby, Bash).\n• **Podejście hybrydowe (Java/C#):** Kompilacja do kodu bajtowego (*bytecode*), a potem wykonanie na maszynie wirtualnej (JVM/CLR) przez interpreter i kompilator w locie (**JIT**)."
+    },
+    {
+        "id": "ogolne-16",
+        "q": "Metadane",
+        "a": "• **Definicja:** „Dane o danych” – przechowują opis innych danych, ale same nie są główną treścią.\n• **Rodzaje:**\n  – **Opisowe:** tytuł, autor, tagi.\n  – **Strukturalne:** budowa i powiązania między elementami.\n  – **Administracyjne:** daty utworzenia/modyfikacji, rozmiar, format, dostęp.\n• **Przykłady:** EXIF w zdjęciach, tagi `<meta>`/nagłówki HTTP, adnotacje (`@Entity`) oraz Salesforce (uogólniona baza, gdzie strukturę i relacje danych definiują metadane)."
+    },
+    {
+        "id": "ogolne-17",
+        "q": "Serialization i deserialization",
+        "a": "• **Serializacja:** Przekształcenie obiektu lub struktury danych z pamięci RAM w format do zapisu lub przesłania (tekstowy: JSON, XML, YAML lub binarny: Protobuf).\n• **Deserializacja:** Odwrotny proces – odtworzenie obiektu w pamięci na podstawie tych danych.\n• **W praktyce (Java):** Realizowane przez biblioteki (np. Jackson, Gson) lub mechanizmy *marshalling / unmarshalling* (np. JAXB dla XML); pomijanie wrażliwych pól przez `@JsonIgnore` / `transient`."
+    },
+    {
+        "id": "ogolne-18",
+        "q": "Czym jest diagram w informatyce?",
+        "a": "• **Definicja:** Graficzna reprezentacja systemu, algorytmu, procesu lub struktury danych za pomocą ustandaryzowanych, połączonych symboli.\n• **Przykłady:**\n  – **Schemat blokowy / NS (Nassi-Shneidermana):** przebieg algorytmów.\n  – **ERD:** projektowanie relacyjnych baz danych (encje i relacje).\n  – **BPMN:** modelowanie procesów biznesowych.\n  – **UML:** język modelowania systemów – diagramy struktury (np. klas) i zachowania (np. przypadków użycia, sekwencji)."
+    }
+  ]
+}
