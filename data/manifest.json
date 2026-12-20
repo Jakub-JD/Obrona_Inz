@@ -2,6 +2,7 @@
   "files": [
     "wprowadzenie.json",
     "paradygmaty.json",
-    "ogolne.json"
+    "ogolne.json",
+    "wprowadzenieDoBaz.json"
   ]
 }
