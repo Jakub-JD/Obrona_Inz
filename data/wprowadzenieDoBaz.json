@@ -1,0 +1,181 @@
+{
+  "subject": "Wprowadzenie do informatyki",
+  "cards": [
+    {
+  "id": "sbd-01",
+  "q": "SZBD – opisać do czego służy i przykłady",
+  "a": "• **Definicja:** System Zarządzania Bazą Danych (*DBMS*) – oprogramowanie pośredniczące między użytkownikiem/aplikacją a bazą danych, służące do jej tworzenia i zarządzania nią.\n• **Główne funkcje:**\n  – Definiowanie struktur danych (DDL) i przetwarzanie danych (DML/CRUD).\n  – Pilnowanie poprawności i spójności danych (więzy integralności, transakcje ACID).\n  – Obsługa współbieżnego dostępu, bezpieczeństwo (role/uprawnienia) oraz backup i odtwarzanie po awarii.\n• **Przykłady:**\n  – **Relacyjne (RDBMS):** MySQL, PostgreSQL, MSSQL, Oracle, SQLite.\n  – **Nierelacyjne (NoSQL):** MongoDB (dokumentowa), Redis (klucz–wartość), Neo4j (grafowa)."
+},
+{
+  "id": "sbd-02",
+  "q": "ACID – co to i cechy",
+  "a": "• **Definicja:** Akronim 4 właściwości gwarantujących niezawodne i bezpieczne przetwarzanie **transakcji** w bazach danych (np. przelew bankowy).\n• **A – Atomicity (Atomowość / niepodzielność):** Zasada „wszystko albo nic” – wykonują się wszystkie operacje albo żadna (w razie błędu `ROLLBACK`).\n• **C – Consistency (Spójność):** Transakcja przeprowadza bazę z jednego poprawnego stanu w inny poprawny stan (zachowane reguły i więzy integralności).\n• **I – Isolation (Izolacja):** Współbieżne transakcje nie przeszkadzają sobie nawzajem – nie widzą niezatwierdzonych zmian innych transakcji.\n• **D – Durability (Trwałość):** Po zatwierdzeniu (`COMMIT`) zmiany są zapisane na stałe i przetrwają nawet awarię systemu."
+},
+{
+  "id": "sbd-03",
+  "q": "Filtrowanie SQL",
+  "a": "• **Cel:** Wybieranie z tabeli wyłącznie tych wierszy lub grup, które spełniają określone warunki logiczne.\n• **Główne klauzule:**\n  – **`WHERE`:** filtruje **pojedyncze wiersze** *przed* `GROUP BY` (nie można używać funkcji agregujących).\n  – **`HAVING`:** filtruje **całe grupy** *po* `GROUP BY` (można używać funkcji agregujących, np. `HAVING COUNT(*) > 5`).\n• **Kluczowe operatory:** porównania (`=`, `<>`, `>=`), logiczne (`AND`, `OR`, `NOT`), `BETWEEN`, `IN`, `LIKE` (`%`, `_`) oraz **`IS NULL` / `IS NOT NULL`** (nigdy `= NULL`, bo zwraca `UNKNOWN`)."
+},
+{
+  "id": "sbd-04",
+  "q": "ERD",
+  "a": "• **Definicja:** *Entity-Relationship Diagram* (Diagram Związków Encji) – graficzny model logicznej struktury bazy danych, pokazujący przechowywane dane i powiązania między nimi.\n• **Główne elementy:**\n  – **Encja:** obiekt, o którym przechowujemy dane (w bazie: **tabela**; dzieli się na silne i słabe).\n  – **Atrybut:** cecha opisująca encję (w bazie: **kolumna**, w tym klucze `PK`/`FK`; konkretny egzemplarz encji to **wiersz**).\n  – **Związki (relacje):** powiązania między encjami z określoną licznością: **`1:1`**, **`1:N`** oraz **`N:M`**.\n• **Haczyk na obronę:** Relację **`N:M`** przy przejściu na tabele zawsze rozbija się na dwie relacje `1:N` przez **tabelę pośrednią (łączącą)**. Popularne notacje: **kurza stopka (*Crow's Foot*)** i **Chena**."
+},
+{
+  "id": "sbd-05",
+  "q": "DML – przykłady, instrukcje",
+  "a": "• **Definicja:** *Data Manipulation Language* (język manipulacji danymi) – podzbiór SQL służący do operowania na samych danych (wierszach) bez zmieniania struktury tabeli.\n• **Główne instrukcje i przykłady (odpowiednik CRUD):**\n  – **`INSERT`:** `INSERT INTO Klienci (imie, miasto) VALUES ('Jan', 'Lublin');`\n  – **`UPDATE`:** `UPDATE Klienci SET miasto = 'Warszawa' WHERE id = 1;`\n  – **`DELETE`:** `DELETE FROM Klienci WHERE id = 1;`\n  – **`SELECT`** *(często wydzielane jako **DQL**)*: `SELECT imie, miasto FROM Klienci WHERE miasto = 'Lublin';`\n• **Haczyki na obronę:** Brak `WHERE` w `UPDATE`/`DELETE` modyfikuje/usuwa całą tabelę. `DELETE` (DML) usuwa wiersze pojedynczo i można go wycofać (`ROLLBACK`), w przeciwieństwie do `TRUNCATE` (DDL)."
+},
+{
+  "id": "sbd-06",
+  "q": "DDL",
+  "a": "• **Definicja:** *Data Definition Language* (język definicji danych) – podzbiór SQL służący do tworzenia, modyfikowania i usuwania struktury bazy danych (tabel, widoków, indeksów, więzów integralności).\n• **Główne instrukcje i przykłady:**\n  – **`CREATE`:** `CREATE TABLE Klienci (id INT PRIMARY KEY, imie VARCHAR(50) NOT NULL);`\n  – **`ALTER`:** `ALTER TABLE Klienci ADD COLUMN email VARCHAR(100);`\n  – **`DROP`:** `DROP TABLE Klienci;` (usuwa całą tabelę wraz ze strukturą i danymi).\n  – **`TRUNCATE`:** `TRUNCATE TABLE Klienci;` (szybko usuwa wszystkie wiersze, zachowując strukturę tabeli).\n• **Haczyki na obronę:** `DROP` usuwa tabelę, `TRUNCATE` czyści wszystkie dane (DDL), a `DELETE` usuwa wybrane wiersze z `WHERE` (DML). W wielu silnikach (np. MySQL, Oracle) DDL wykonuje niejawny `COMMIT` (bez możliwości `ROLLBACK`)."
+},
+{
+  "id": "sbd-07",
+  "q": "Więzy integralności w bazach relacyjnych (jak się tworzy i usuwa)",
+  "a": "• **Definicja:** Reguły (*constraints*) nakładane na kolumny lub tabele, które automatycznie pilnują poprawności i spójności danych (SZBD odrzuca operacje naruszające więzy).\n• **Główne rodzaje:** `PRIMARY KEY` (unikalny + `NOT NULL`), `FOREIGN KEY` (integralność referencyjna), `UNIQUE`, `NOT NULL`, `CHECK` (warunek logiczny), opcjonalnie `DEFAULT`.\n• **Tworzenie i usuwanie (DDL):**\n  – Przy tworzeniu tabeli (`CREATE TABLE`) jako definicja kolumny lub tabeli (z opcją `CONSTRAINT nazwa`).\n  – Dodawanie: `ALTER TABLE tabela ADD CONSTRAINT nazwa ...;`\n  – Usuwanie: `ALTER TABLE tabela DROP CONSTRAINT nazwa;` *(w MySQL dla klucza obcego: `DROP FOREIGN KEY nazwa`)*. \n• **Haczyk na obronę:** Warto nazwać więzy (`CONSTRAINT`), żeby łatwo je usunąć. Dla `FOREIGN KEY` można określić zachowanie przy usuwaniu rodzica: `ON DELETE RESTRICT`, `CASCADE` lub `SET NULL`."
+},
+{
+  "id": "sbd-08",
+  "q": "Indeksy w bazie danych – zastosowanie, jak są tworzone i usuwane",
+  "a": "• **Działanie:** Dodatkowa struktura danych (zwykle B-drzewo) przechowująca posortowane wartości indeksowanej kolumny wraz ze wskaźnikiem do wiersza w głównej tabeli.\n• **Zastosowanie:** Znacznie przyspiesza wyszukiwanie (`WHERE`), łączenie (`JOIN`), sortowanie (`ORDER BY`) i grupowanie – zamiast pełnego skanowania tabeli (`O(n)`), baza szuka w indeksie (`O(log n)`). Indeks `UNIQUE` wymusza też unikalność.\n• **Koszt (wady):** Zajmuje dodatkowe miejsce i spowalnia operacje zapisu (`INSERT`, `UPDATE`, `DELETE`), bo indeks trzeba na bieżąco aktualizować.\n• **Tworzenie i usuwanie (DDL):**\n  – Tworzenie: `CREATE [UNIQUE] INDEX nazwa ON tabela (kolumna);`\n  – Usuwanie: `DROP INDEX nazwa ON tabela;` *(MySQL/MSSQL)* lub `DROP INDEX nazwa;` *(PostgreSQL/Oracle/SQLite)*."
+},
+{
+  "id": "sbd-09",
+  "q": "Operacje na bazie danych",
+  "a": "• **Definicja:** Wszystkie czynności wykonywane na danych i strukturze bazy za pomocą SZBD.\n• **Podstawowy model CRUD:** Create (`INSERT`), Read (`SELECT`), Update (`UPDATE`), Delete (`DELETE`).\n• **Podział poleceń SQL:**\n  – **DDL:** struktura bazy (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`).\n  – **DML:** operacje na danych (`INSERT`, `UPDATE`, `DELETE`).\n  – **DQL:** odpytywanie (`SELECT`, często zaliczane do DML).\n  – **DCL:** zarządzanie uprawnieniami (`GRANT`, `REVOKE`).\n  – **TCL:** sterowanie transakcjami (`COMMIT`, `ROLLBACK`, `SAVEPOINT`)."
+},
+{
+  "id": "sbd-10",
+  "q": "Operacje na tabelach w bazie relacyjnej + przykłady",
+  "a": "• **Podział:** Operacje na tabelach dzielimy na operacje na **strukturze (DDL)**, na **danych (DML/DQL)** oraz **łączenie wielu tabel**.\n• **Struktura tabeli (DDL):**\n  – `CREATE TABLE Klienci (id INT PRIMARY KEY, imie VARCHAR(50) NOT NULL);`\n  – `ALTER TABLE Klienci ADD COLUMN email VARCHAR(100);` / `DROP COLUMN email;`\n  – `TRUNCATE TABLE Klienci;` (wyczyszczenie wszystkich wierszy z zachowaniem struktury).\n  – `DROP TABLE Klienci;` (usunięcie tabeli ze strukturą i danymi).\n• **Dane w tabeli (DML / DQL):**\n  – `INSERT INTO Klienci (id, imie) VALUES (1, 'Jan');`\n  – `SELECT imie FROM Klienci WHERE id > 1 ORDER BY imie ASC;`\n  – `UPDATE Klienci SET imie = 'Anna' WHERE id = 1;`\n  – `DELETE FROM Klienci WHERE id = 1;`\n• **Łączenie wielu tabel:**\n  – **`JOIN`** (poziomo po kluczu): `SELECT K.imie, Z.kwota FROM Klienci K INNER JOIN Zamowienia Z ON K.id = Z.klient_id;` *(Haczyk: `INNER JOIN` zwraca tylko dopasowane, `LEFT JOIN` wszystkie z lewej + `NULL` przy braku dopasowania)*.\n  – **`UNION` / `UNION ALL`** (pionowo): `SELECT imie FROM Klienci UNION SELECT imie FROM Pracownicy;` *(`UNION` usuwa duplikaty, `UNION ALL` zostawia wszystkie)*."
+},
+{
+  "id": "sbd-11",
+  "q": "Czym jest i do czego służy SQL + przykłady",
+  "a": "• **Definicja:** *Structured Query Language* (strukturalny język zapytań) – standardowy, **deklaratywny** język bardzo wysokiego poziomu (4GL) służący do zarządzania strukturą i danymi w relacyjnych bazach danych.\n• **Zastosowanie (główne grupy poleceń):**\n  – **DDL:** zarządzanie strukturą bazy (`CREATE`, `ALTER`, `DROP`).\n  – **DML / DQL:** zarządzanie i odczyt danych (`INSERT`, `SELECT`, `UPDATE`, `DELETE`).\n  – **DCL:** zarządzanie uprawnieniami (`GRANT`, `REVOKE`).\n  – **TCL:** sterowanie transakcjami (`COMMIT`, `ROLLBACK`).\n• **Przykłady:**\n  – `CREATE TABLE Produkty (id INT PRIMARY KEY, nazwa VARCHAR(100) NOT NULL, cena DECIMAL(10,2));`\n  – `INSERT INTO Produkty (id, nazwa, cena) VALUES (1, 'Klawiatura', 250.00);`\n  – `SELECT nazwa, cena FROM Produkty WHERE cena > 100 ORDER BY cena DESC;`\n  – `UPDATE Produkty SET cena = 220.00 WHERE id = 1;` / `DELETE FROM Produkty WHERE id = 1;`\n• **Haczyki na obronę:** SQL jest deklaratywny (mówisz *co* chcesz, a plan wykonania dobiera optymalizator SZBD). Choć jest standardem ANSI/ISO, silniki mają własne dialekty (np. **T-SQL**, **PL/SQL**, **PL/pgSQL**)."
+},
+{
+  "id": "sbd-12",
+  "q": "Rodzaje kluczy w bazach danych",
+  "a": "• **Cel:** Jednoznaczna identyfikacja wierszy w tabeli oraz tworzenie powiązań (relacji) między tabelami.\n• **Podstawowe rodzaje kluczy:**\n  – **Klucz główny (`PRIMARY KEY`, PK):** jednoznacznie identyfikuje każdy wiersz (`UNIQUE` + `NOT NULL`); tabela może mieć tylko jeden.\n  – **Klucz obcy (`FOREIGN KEY`, FK):** kolumna odwołująca się do klucza głównego (lub unikalnego) w innej tabeli; pilnuje integralności referencyjnej.\n  – **Klucz kandydujący:** minimalny zestaw kolumn jednoznacznie identyfikujący wiersz (jeden z nich staje się PK).\n  – **Klucz alternatywny:** klucz kandydujący niewybrany na PK (zwykle oznaczany jako `UNIQUE`).\n  – **Superklucz:** dowolny zestaw kolumn identyfikujący wiersz (może mieć nadmiarowe atrybuty).\n  – **Klucz złożony:** klucz składający się z więcej niż jednej kolumny (np. w tabeli łączącej `N:M`).\n• **Naturalny vs sztuczny (surogatowy):** Naturalny ma znaczenie biznesowe (np. `PESEL`, `NIP`), a sztuczny to techniczne `id` (`AUTO_INCREMENT`/`UUID`).\n• **Haczyk na obronę:** W praktyce preferuje się klucze sztuczne (`id`), bo dane naturalne (np. `email`) mogą się zmienić, co wymuszałoby aktualizację wszystkich kluczy obcych."
+},
+{
+  "id": "sbd-13",
+  "q": "Podzapytania w SQL – rodzaje i przykłady",
+  "a": "• **Definicja:** Zapytanie `SELECT` zagnieżdżone w nawiasach `(...)` wewnątrz innego zapytania, którego wynik jest wykorzystywany przez zapytanie zewnętrzne.\n• **Podział ze względu na wynik:**\n  – **Skalarne (jednowierszowe):** zwracają jedną wartość (używane z `=`, `>`, `<`), np. `WHERE cena > (SELECT AVG(cena) FROM Produkty)`.\n  – **Wielowierszowe:** zwracają wiele wartości (zwykle 1 kolumnę; operatory `IN`, `NOT IN`, `ANY`, `ALL`, `EXISTS`), np. `WHERE id IN (SELECT klient_id FROM Zamowienia)`.\n  – **Tabelaryczne (w `FROM`):** zwracają całą tabelę traktowaną jako tymczasowe źródło danych (wymagają aliasu), np. `FROM (SELECT ... ) AS podsumowanie`.\n• **Nieskorelowane vs skorelowane:** Nieskorelowane wykonuje się raz (niezależnie), a skorelowane odwołuje się do kolumny zapytania zewnętrznego i wykonuje się dla każdego jego wiersza (często z `EXISTS`).\n• **Haczyki na obronę:** `NOT IN` zwróci pusty wynik, jeśli podzapytanie zawiera choć jeden `NULL` (bezpieczniejsze jest `NOT EXISTS`). Wolne podzapytania skorelowane warto zastępować przez `JOIN` lub CTE (`WITH`)."
+},
+{
+  "id": "sbd-14",
+  "q": "Encje i rodzaje",
+  "a": "• **Definicja:** Dowolny obiekt ze świata rzeczywistego lub pojęcie, o którym przechowujemy informacje w bazie danych (w bazach relacyjnych typ encji odpowiada tabeli, a instancja – wierszowi).\n• **Encja silna:** Może istnieć samodzielnie i ma własny, pełny klucz główny.\n• **Encja słaba:** Nie może istnieć samodzielnie; jej klucz główny zawiera klucz obcy encji nadrzędnej oraz własny klucz częściowy (np. pozycja zamówienia).\n• **Encja pośrednicząca (asocjacyjna):** Tabela łącząca rozbijająca relację `N:M` na dwie relacje `1:N` (często z własnymi atrybutami, np. data zapisu lub ocena).\n• **Haczyk na obronie:** Encja słaba zwykle wiąże się z relacją identyfikującą i `ON DELETE CASCADE` – bez obiektu nadrzędnego jej rekordy tracą sens."
+},
+{
+  "id": "sbd-15",
+  "q": "Relacje w encjach",
+  "a": "• **Definicja:** Logiczne powiązanie między encjami; w bazie relacyjnej realizowane przez zapisanie klucza głównego jednej tabeli jako klucza obcego (`FOREIGN KEY`) w innej.\n• **Stopnie relacji:**\n  – **1:1:** rekordowi z A odpowiada co najwyżej jeden rekord z B (FK + `UNIQUE`).\n  – **1:N:** jednemu rekordowi z A odpowiada wiele rekordów z B (FK po stronie „N”).\n  – **N:M:** wiele do wielu; wymaga tabeli pośredniczącej z dwoma kluczami obcymi (często jako klucz złożony).\n• **Gdzie trafia FK:** Zawsze po stronie „wielu” (`1:N`), w tabeli łączącej (`N:M`), a w `1:1` zależy od zależności istnienia/opcjonalności lub kierunku odpytywania."
+},
+{
+  "id": "sbd-16",
+  "q": "Pojęcie bazy danych, jej charakterystyka i klasyfikacja",
+  "a": "• **Definicja:** Zbiór powiązanych ze sobą danych; do zarządzania nimi służy SZBD (System Zarządzania Bazą Danych).\n• **Charakterystyka:** Określony układ i powiązania, określone typy danych, współbieżna praca wielu użytkowników, trwałość (nie znikają po zamknięciu programu) oraz kontrola spójności i dostępu.\n• **Klasyfikacja:**\n  – **Model danych:** relacyjne (SQL), nierelacyjne / NoSQL (dokumentowe, klucz-wartość, kolumnowe, grafowe).\n  – **Architektura / lokalizacja:** centralne, rozproszone, chmurowe.\n• **Haczyk na obronie:** Baza to same dane i schemat, a SZBD to oprogramowanie, które nimi zarządza."
+},
+{
+  "id": "sbd-17",
+  "q": "Rodzaje modeli danych w bazach i ich charakterystyka",
+  "a": "• **Definicja:** Szablon struktury określający sposób uporządkowania, łączenia i przechowywania danych w bazie.\n• **Relacyjny:** Tabele (wiersze i kolumny) łączone kluczami (`PK`/`FK`), silna spójność (ACID), SQL.\n• **Dokumentowy:** Dokumenty (np. JSON/BSON) – głównie zagnieżdżenia i elastyczny schemat (choć referencje po ID też są możliwe).\n• **Klucz–wartość:** Proste pary `(klucz, wartość)` – bardzo szybki dostęp (np. cache, sesje).\n• **Grafowy:** Węzły i krawędzie (relacje) – bardzo szybkie przechodzenie głębokich powiązań.\n• **Haczyk na obronie:** W bazach dokumentowych brak sztywnych `JOIN`-ów nie oznacza zerowych relacji, tylko inne ich modelowanie."
+},
+{
+  "id": "sbd-18",
+  "q": "Relacyjny model danych – struktury, integralność, klucze i algebra relacji",
+  "a": "• **Modele danych:** Szablon struktury – relacyjny (tabele, `PK`/`FK`), dokumentowy (dokumenty, głównie zagnieżdżenia), klucz–wartość (proste pary, bardzo szybkie), grafowy (węzły i krawędzie).\n• **Relacyjny model danych:** Encje jako tabele (wiersze i kolumny) łączone relacjami.\n• **Integralność danych:** Zapewniana przez więzy i klucze – `PRIMARY KEY` (encja), `FOREIGN KEY` (referencyjna), `NOT NULL`, `UNIQUE`, `CHECK` (dziedzinowa).\n• **Klucze:** Główny (`PK`), obcy (`FK`), kandydujący, alternatywny (oraz złożony/sztuczny w praktyce).\n• **Algebra relacji:** Zestaw operacji na tabelach zwracających nową tabelę – selekcja (warunek), projekcja (wybór kolumn), złączenie (`JOIN`), suma (`UNION`), różnica (`EXCEPT`), iloczyn kartezjański (`CROSS JOIN`)."
+},
+{
+  "id": "sbd-19",
+  "q": "Silniki relacyjnych baz danych (RBD)",
+  "a": "• **RDB (relacyjna baza danych):** Sama baza – zbiór danych zorganizowanych w tabele, relacje i ograniczenia (zawartość wraz ze schematem).\n• **RDBMS / SZBD:** Oprogramowanie i silnik zarządzający bazą; odpowiada za przechowywanie danych, pamięć, wykonywanie zapytań, transakcje (ACID) i indeksowanie.\n• **Przykłady:** PostgreSQL, MySQL (np. silnik InnoDB), Oracle Database (oraz SQL Server / SQLite).\n• **Haczyk na obronie:** W części systemów (np. MySQL) rozróżnia się warstwę serwera SQL od silnika składowania (*storage engine*, np. InnoDB)."
+},
+{
+  "id": "sbd-20",
+  "q": "Optymalizacja zapytań w języku SQL",
+  "a": "• **Definicja:** Zapisywanie zapytań i dobór struktur tak, aby silnik wykonał je jak najmniejszym kosztem (I/O, CPU, pamięć), zwracając ten sam wynik.\n• **Indeksowanie:** Indeksuj kolumny używane do wyszukiwania, łączeń i sortowania (np. `WHERE`, `JOIN`, `ORDER BY`).\n• **Projekcja:** Pobieraj tylko potrzebne kolumny zamiast `SELECT *`.\n• **Wczesne filtrowanie:** Odsiewaj dane jak najwcześniej i filtruj przed grupowaniem (`WHERE` przed `GROUP BY` / `HAVING`).\n• **Haczyk na obronie:** Funkcja na indeksowanej kolumnie w `WHERE` (np. `YEAR(data)`) często blokuje indeks, a indeksy spowalniają zapis (`INSERT`/`UPDATE`/`DELETE`)."
+},
+{
+  "id": "sbd-21",
+  "q": "Perspektywy – definicja i zastosowanie",
+  "a": "• **Definicja:** Zapisane w bazie zapytanie SQL traktowane jak wirtualna tabela; przy każdym odpytaniu silnik wykonuje je na tabelach bazowych (chyba że to widok zmaterializowany).\n• **Zastosowania:** Ukrywanie kolumn i bezpieczeństwo (uprawnienia do widoku bez dostępu do tabel), upraszczanie złożonych zapytań, raportowanie.\n• **Składnia:** `CREATE VIEW nazwa AS SELECT ...`\n• **Haczyk na obronie:** Zwykły widok nie przyspiesza sam z siebie ciężkiego zapytania i nie zawsze da się go aktualizować (`INSERT`/`UPDATE`/`DELETE`)."
+},
+{
+  "id": "sbd-22",
+  "q": "Normalizacja baz danych – definicja, cechy, cel zastosowania",
+  "a": "• **Definicja:** Proces porządkowania struktur tabel i kolumn w bazie relacyjnej etapami (postaciami normalnymi – 1NF, 2NF, 3NF), gdzie każda kolejna zaostrza wymagania.\n• **Cel:** Eliminacja zbędnych powtórzeń, oszczędność miejsca oraz zapobieganie anomaliom.\n• **Anomalie:**\n  – **wstawiania:** nie można dodać rekordu bez innych danych,\n  – **aktualizacji:** zmiana jednej informacji wymaga edycji wielu wierszy,\n  – **usuwania:** skasowanie wiersza kasuje inne potrzebne informacje.\n• **Haczyk na obronie:** W analityce (OLAP) bywa świadomie łamana (denormalizacja) pod szybkie odczyty."
+},
+{
+  "id": "sbd-23",
+  "q": "Rodzaje tabel w relacyjnej bazie danych",
+  "a": "• **Główne:** Przechowują właściwe dane, na których operuje system (np. `Klienci`, `Zamowienia`).\n• **Słownikowe:** Zawierają predefiniowane wartości / kody i ich opisy (np. `Statusy`, `Kraje`), ograniczając błędy i duplikację.\n• **Łączące (pośredniczące):** Realizują relacje `N:M` przez klucze obce do encji łączonych (często mają też własne atrybuty, np. `ilosc`).\n• **Haczyk na obronie:** W praktyce SZBD rozróżnia się też m.in. tabele tymczasowe (na czas sesji) i partycjonowane."
+},
+{
+  "id": "sbd-24",
+  "q": "System baz danych (SBD) – definicja, elementy i zależności",
+  "a": "• **Definicja:** Kompletne środowisko do trwałego przechowywania, przetwarzania, współdzielenia i ochrony danych.\n• **Elementy:** Baza danych (dane + schemat), SZBD (silnik/oprogramowanie zarządzające), aplikacje korzystające z bazy, sprzęt (dyski, RAM, sieć) oraz ludzie (administratorzy, twórcy, użytkownicy końcowi) – w praktyce uzupełniane o procedury (backup, uprawnienia).\n• **Zależności:** Aplikacje komunikują się z SZBD (SQL/API), SZBD egzekwuje więzy i zapisuje dane na sprzęcie, a ludzie i procedury utrzymują schemat, wydajność i bezpieczeństwo.\n• **Haczyk na obronie:** SBD to całość środowiska, a SZBD (RDBMS) to tylko oprogramowanie/silnik."
+},
+{
+  "id": "sbd-25",
+  "q": "Architektura systemu baz danych – poziomy opisu danych",
+  "a": "• **Zewnętrzny (widoków):** Jak dane widzą użytkownicy lub aplikacje – wycinek potrzebnych danych (np. widoki `VIEW`).\n• **Logiczny (koncepcyjny):** Co dokładnie jest w bazie – encje, relacje, klucze i ograniczenia (projekt bazy).\n• **Wewnętrzny (fizyczny):** Jak dane są fizycznie zapisywane i odczytywane na nośniku (pliki, indeksy, partycje, logi).\n• **Cel / haczyk na obronie:** Zapewnia niezależność danych (logiczna i fizyczna) – zmiana jednej warstwy nie powinna wymuszać przepisywania pozostałych."
+},
+{
+  "id": "sbd-26",
+  "q": "Metody automatycznego wstawiania wartości klucza głównego",
+  "a": "• **Cel:** Odciąża aplikację z pilnowania unikalności i numeracji klucza głównego (`PRIMARY KEY`).\n• **AUTO_INCREMENT:** Automatyczny przyrost wartości w kolumnie (głównie MySQL / MariaDB).\n• **IDENTITY:** Standard SQL na automatyczny przyrost (m.in. nowszy PostgreSQL, SQL Server, Oracle).\n• **Sekwencje (`SEQUENCE`):** Niezależny obiekt generujący kolejne liczby; może być współdzielony między tabelami.\n• **UUID:** Unikalne 128-bitowe identyfikatory (np. przy rozproszeniu/migracjach), ale zwykle cięższe dla indeksów niż liczby.\n• **Haczyk na obronie:** `ROLLBACK` czy błąd wstawiania zostawiają luki w numeracji – gwarantowana jest unikalność, nie ciągłość."
+},
+{
+  "id": "sbd-27",
+  "q": "Zapytanie skorelowane i nieskorelowane",
+  "a": "• **Nieskorelowane:** Nie odwołuje się do kolumn zapytania zewnętrznego; można je uruchomić samodzielnie i zwykle wykonuje się raz, a jego wynik trafia do zapytania głównego.\n• **Skorelowane:** Odwołuje się do kolumn zapytania zewnętrznego; logicznie liczy się dla każdego wiersza z zewnątrz (np. z `EXISTS`).\n• **Haczyk na obronie:** Przy dużych tabelach skorelowane podzapytanie bywa kosztowne (choć optymalizator potrafi przepisać je na join), a przy `NOT IN` uważaj na `NULL`."
+},
+{
+  "id": "sbd-28",
+  "q": "Mapowanie encji na tabele w bazie danych",
+  "a": "• **Definicja:** Przeniesienie modelu koncepcyjnego (ERD) na schemat relacyjny – tabele, kolumny, klucze główne (`PK`) i obce (`FK`).\n• **Reguły:** Encja → tabela, atrybuty → kolumny, identyfikator → `PRIMARY KEY`, związki → klucze obce lub tabele łączące.\n• **Relacje:** `1:N` → `FK` po stronie `N`; `1:1` → `FK` + `UNIQUE`; `N:M` → tabela łącząca (z własnymi kolumnami, jeśli związek ma atrybuty).\n• **Haczyk na obronie:** Atrybuty wielowartościowe zwykle wynosisz do osobnej tabeli, a atrybuty pochodne często pomijasz lub liczysz w widoku."
+},
+{
+  "id": "sbd-29",
+  "q": "Unie i złączenia (JOIN) w SQL",
+  "a": "• **JOIN (poziomo):** Dokleja powiązane kolumny – `INNER JOIN` (część wspólna), `LEFT JOIN` (wszystkie z lewej + dopasowania z prawej / `NULL`), `RIGHT JOIN` (odwrotnie), `FULL JOIN` (wszystkie z obu), `CROSS JOIN` (iloczyn kartezjański).\n• **Unie (pionowo):** Łączą wyniki zapytań wiersz pod wierszem – `UNION` (bez duplikatów), `UNION ALL` (z duplikatami); pokrewne: `INTERSECT` (część wspólna), `EXCEPT` (różnica).\n• **Składnia:** `SELECT k.nazwa, z.id AS zamowienie_id FROM Klienci k LEFT JOIN Zamowienia z ON z.klient_id = k.id;` oraz `Zapytanie1 UNION Zapytanie2`.\n• **Haczyk na obronie:** W `UNION` musi zgadzać się liczba i typy kolumn; filtr w `WHERE` na prawej tabeli potrafi „zabić” `LEFT JOIN`."
+},
+{
+  "id": "sbd-30",
+  "q": "Łączenie zbiorów danych (pionowe i poziome)",
+  "a": "• **Definicja:** Zestawianie wyników zapytań pionowo (operatory zbiorowe) lub poziomo (`JOIN`).\n• **Pionowo (operatory zbiorowe):** `UNION` (bez duplikatów), `UNION ALL` (z duplikatami), `INTERSECT` (część wspólna), `EXCEPT` (różnica); składnia: `Zapytanie1 UNION Zapytanie2`.\n• **Poziomo (`JOIN`):** `INNER`, `LEFT`, `RIGHT`, `FULL`, `CROSS` (iloczyn kartezjański); przykład: `SELECT k.nazwa, z.id AS zamowienie_id FROM Klienci k LEFT JOIN Zamowienia z ON z.klient_id = k.id;`.\n• **Haczyk na obronie:** W `UNION` liczy się zgodność liczby i typów kolumn; `UNION ALL` jest zwykle szybsze od `UNION`."
+},
+{
+  "id": "sbd-31",
+  "q": "DCL (Data Control Language) w SQL",
+  "a": "• **Definicja:** Podjęzyk SQL do zarządzania uprawnieniami i dostępem do obiektów bazodanowych (tabel, widoków, procedur, schematów).\n• **Główne polecenia:** `GRANT` (nadawanie uprawnień) oraz `REVOKE` (odbieranie uprawnień).\n• **Przykłady:** `GRANT SELECT, INSERT ON Zamowienia TO rola_aplikacji;` oraz `REVOKE DELETE ON Zamowienia FROM rola_aplikacji;`.\n• **Haczyk na obronie:** Warto stosować zasadę najmniejszych uprawnień oraz przypinać dostępy do ról, a nie bezpośrednio do kont aplikacji/użytkowników."
+},
+{
+  "id": "sbd-32",
+  "q": "Tworzenie relacji w SQL",
+  "a": "• **Definicja:** Powiązanie tabel kluczem obcym (`FOREIGN KEY`) wskazującym na `PRIMARY KEY` lub `UNIQUE` innej tabeli.\n• **Kardynalności:** `1:N` → `FK` po stronie `N`; `1:1` → `FK` z `UNIQUE`; `N:M` → tabela łącząca z `FK` do obu tabel.\n• **Akcje (`ON DELETE` / `ON UPDATE`):** `CASCADE` (kaskadowe usunięcie/zmiana), `SET NULL` (ustawia `NULL`), `SET DEFAULT` (wartość domyślna), `RESTRICT` / `NO ACTION` (blokada operacji).\n• **Składnia:** `FOREIGN KEY (klient_id) REFERENCES klient(id) ON DELETE CASCADE ON UPDATE CASCADE;`."
+},
+{
+  "id": "sbd-33",
+  "q": "CRUD – podstawowe operacje na bazie danych",
+  "a": "• **Definicja:** Akronim czterech podstawowych operacji na danych w bazie i warstwie aplikacji.\n• **Operacje:** **C** – Create (`INSERT`), **R** – Read (`SELECT`), **U** – Update (`UPDATE`), **D** – Delete (`DELETE`).\n• **Mapowanie REST:** `POST` (Create), `GET` (Read), `PUT`/`PATCH` (Update), `DELETE` (Delete).\n• **Haczyk na obronie:** CRUD to nie cały SQL (brak m.in. DDL/DCL/TCL), a usuwanie w produkcji bywa realizowane jako *soft delete* (`UPDATE` flagi/`deleted_at`)."
+},
+{
+  "id": "sbd-34",
+  "q": "Architektury baz danych",
+  "a": "• **Jednowarstwowa (1-tier):** Baza i SZBD działają na jednym komputerze (np. lokalnie lub przez terminale).\n• **Dwuwarsstwowa (2-tier):** Klient łączy się bezpośrednio z serwerem SZBD (logika głównie po stronie klienta).\n• **Trójwarstwowa (3-tier):** Klient (prezentacja) ↔ serwer aplikacji (logika) ↔ serwer bazy danych.\n• **Rozproszona:** Dane na wielu serwerach wyglądają jak jedna baza (replikacja = kopie, sharding/partycjonowanie = podział); daje skalę i odporność na awarie.\n• **Chmurowa / równoległa:** Baza jako usługa (DBaaS) u dostawcy chmury; równoległa – jednoczesne przetwarzanie zapytań/fragmentów.\n• **Haczyk na obronie:** Trójwarstwowa architektura wdrożeniowa to nie to samo co trójpoziomowy opis ANSI/SPARC."
+},
+{
+  "id": "sbd-35",
+  "q": "Agregacje w SQL (COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING)",
+  "a": "• **Definicja:** Zwijanie wielu wierszy w jedną wartość podsumowującą (lub po jednej na grupę); fundamenty to funkcje agregujące (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), grupowanie i filtrowanie grup.\n• **Reguła `GROUP BY`:** Gdy obok funkcji agregującej występuje kolumna nieagregowana, należy uwzględnić ją w `GROUP BY` (przy agregacji całej tabeli `GROUP BY` nie jest konieczne).\n• **Przykład:** `SELECT klient_id, COUNT(*) AS liczba_zamowien, SUM(kwota) AS suma_kwot, AVG(kwota) AS srednia_kwota FROM Zamowienia WHERE status = 'OPLACONE' GROUP BY klient_id HAVING SUM(kwota) >= 1000 ORDER BY suma_kwot DESC;`.\n• **Haczyk na obronie:** `WHERE` filtruje wiersze przed grupowaniem, `HAVING` grupy po agregacji; funkcje agregujące (poza `COUNT(*)`) ignorują `NULL`."
+}
+
+  ]
+}
