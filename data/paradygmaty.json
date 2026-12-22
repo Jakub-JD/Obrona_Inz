@@ -9,7 +9,7 @@
     {
       "id": "pp-02",
       "q": "Prolog zapytania elementarne i nieelementarne",
-      "a": "• Zapytanie (`?-`) zadajemy bazie faktów i reguł.\n• **Elementarne:** pojedynczy cel (jeden predykat, np. `?- lubi(jan, X).`).\n• **Nieelementarne:** złożone z wielu celów połączonych `,` (AND) lub `;` (OR), np. `?- lubi(jan, X), lubi(anna, X).`"
+      "a": "• Zapytanie (`?-`) zadajemy bazie faktów i reguł.\n• **Elementarne:** bez zmiennej – zwraca `true` / `false` (np. `?- lubi(jan, pizza).`).\n• **Nieelementarne:** ze zmienną lub zmiennymi – szuka podstawień spełniających cel (np. `?- lubi(jan, X).` lub `?- lubi(X, Y).`)."
     },
     {
       "id": "pp-03",
