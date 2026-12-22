@@ -175,7 +175,13 @@
   "id": "sbd-35",
   "q": "Agregacje w SQL (COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING)",
   "a": "• **Definicja:** Zwijanie wielu wierszy w jedną wartość podsumowującą (lub po jednej na grupę); fundamenty to funkcje agregujące (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), grupowanie i filtrowanie grup.\n• **Reguła `GROUP BY`:** Gdy obok funkcji agregującej występuje kolumna nieagregowana, należy uwzględnić ją w `GROUP BY` (przy agregacji całej tabeli `GROUP BY` nie jest konieczne).\n• **Przykład:** `SELECT klient_id, COUNT(*) AS liczba_zamowien, SUM(kwota) AS suma_kwot, AVG(kwota) AS srednia_kwota FROM Zamowienia WHERE status = 'OPLACONE' GROUP BY klient_id HAVING SUM(kwota) >= 1000 ORDER BY suma_kwot DESC;`.\n• **Haczyk na obronie:** `WHERE` filtruje wiersze przed grupowaniem, `HAVING` grupy po agregacji; funkcje agregujące (poza `COUNT(*)`) ignorują `NULL`."
+},
+{
+  "id": "bi-35",
+  "q": "Operacje analityczne w SQL – agregacja danych vs. funkcje analityczne",
+  "a": "• **Agregacja (`GROUP BY` + funkcje agregujące):** łączy wiele wierszy w jeden wiersz podsumowujący grupę (np. `SUM`, `COUNT`, `AVG`); filtrowanie po grupie w `HAVING`.\n• **Funkcje analityczne (`OVER (...)`):** nie zwijają wierszy, tylko doklejają wynik obliczony dla zdefiniowanego okna danych; `PARTITION BY` dzieli dane na podzbiory bez zwijania.\n• **Haczyk na obronie:** okna liczą się po `WHERE` i `GROUP BY`/agregacji (przed `SELECT`/`ORDER BY`), więc aliasu funkcji okiennej nie użyjesz w `WHERE` tego samego zapytania (potrzebne CTE/podzapytanie)."
 }
+
 
   ]
 }
