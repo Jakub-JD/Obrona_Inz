@@ -1,0 +1,205 @@
+{
+  "subject": "Bezpieczeństwo informacji",
+  "cards": [
+    {
+      "id": "bi-01",
+      "q": "Co to VPN, zastosowania",
+      "a": "• **Definicja:** Wirtualna sieć prywatna (*Virtual Private Network*) – szyfrowanie danych i umieszczanie ich w pakietach przesyłanych przez serwer VPN (lub łańcuch serwerów), który odszyfrowuje ruch i kieruje go dalej; odbiorca widzi IP serwera VPN.\n• **Zastosowania:**\n  – dostęp do zasobów blokowanych po IP lub regionie,\n  – zdalny dostęp do firmy (zapytanie trafia na serwer VPN firmy i pozwala korzystać z lokalnych usług),\n  – bezpieczeństwo w niezaufanym Wi-Fi (szyfrowanie pakietów).\n• **Haczyk na obronie:** „Tunel” oznacza logiczne opakowanie i szyfrowanie pakietów, a nie osobny kabel – po drodze ruch nadal idzie przez zwykłe urządzenia sieciowe."
+    },
+    {
+    "id": "bi-02",
+    "q": "Infrastruktura klucza publicznego (PKI) oraz klucz publiczny i prywatny",
+    "a": "• **PKI:** Zestaw procedur, oprogramowania i sprzętu wiążący tożsamość (człowieka, serwera, aplikacji) z kluczem publicznym – daje pewność, że dany klucz należy do właściwego podmiotu.\n• **Elementy PKI:** **Certyfikat** (klucz, dane właściciela, ważność, podpis wystawcy), **CA** (wystawia i podpisuje certyfikaty), **RA** (weryfikuje tożsamość przed wydaniem), **unieważnianie** (cofnięcie certyfikatu np. po wycieku klucza).\n• **Klucz publiczny:** Udostępniany na zewnątrz; służy do szyfrowania wiadomości dla odbiorcy (oraz weryfikacji podpisu).\n• **Klucz prywatny:** Tajny; odszyfrowuje dane zaszyfrowane kluczem publicznym (oraz służy do podpisywania).\n• **Haczyk na obronie:** Operacje kluczy są powiązane (co jeden „zamknie”, drugi weryfikuje/odwraca w swojej roli), ale w podpisie cyfrowym podpisuje klucz prywatny, a weryfikuje publiczny."
+    },
+    {
+  "id": "bi-03",
+  "q": "Sieci VirtualBox (tryby sieciowe)",
+  "a": "• **Cel:** Decyduje, jak maszyna wirtualna (VM) komunikuje się z hostem, innymi VM oraz siecią zewnętrzną.\n• **NAT:** Własna podsieć za wirtualnym routerem; wyjście do internetu przez hosta, domyślnie słaba widoczność z zewnątrz.\n• **NAT Network:** Jak NAT, ale pozwala kilku VM być w jednej podsieci.\n• **Mostowy (Bridged Adapter):** Podpięcie do fizycznej karty hosta; VM działa jak pełnoprawny host w LAN (adres z routera, widoczna dla innych urządzeń).\n• **Host-only:** Prywatna sieć między hostem a VM w tym trybie; brak bezpośredniego dostępu do internetu z VM.\n• **Internal Network:** Całkowicie izolowana sieć tylko między VM; host nie bierze w niej udziału.\n• **Haczyk na obronie:** W NAT połączenia do VM wymagają przekierowania portów (*port forwarding*), a w trybie mostowym ruch VM podlega politykom sieci LAN."
+},
+{
+  "id": "bi-04",
+  "q": "Antywirusy – definicja i metody wykrywania",
+  "a": "• **Definicja:** Oprogramowanie ochronne służące do wykrywania, blokowania i usuwania złośliwego oprogramowania (malware).\n• **Metody wykrywania:**\n  – **sygnaturowa:** porównywanie plików/kodu z bazą znanych wzorców wirusów,\n  – **heurystyczna:** szukanie podejrzanych cech i struktur,\n  – **behawioralna:** obserwowanie zachowania programu w czasie działania.\n• **Przykłady:** Microsoft Defender, ESET, Bitdefender.\n• **Haczyk na obronie:** Antywirus nie zastępuje aktualizacji systemu, firewalla, MFA ani kopii zapasowych (szczególnie przy ransomware)."
+},
+{
+  "id": "bi-05",
+  "q": "Sposoby zabezpieczania infrastruktury informatycznej",
+  "a": "• **Definicja:** Wielowarstwowa ochrona sprzętu, sieci, systemów, aplikacji i danych – tak, aby awaria lub przełamanie jednego elementu nie zniszczyło reszty organizacji.\n• **Główne elementy:**\n  – ochrona sieci (np. firewall),\n  – regularne aktualizacje,\n  – antywirusy,\n  – kontrola dostępu (hasła, logowanie dwuetapowe, weryfikacja uprawnień),\n  – szyfrowanie danych,\n  – kopie zapasowe.\n• **Haczyk na obronie:** Żadna warstwa nie działa w próżni – liczy się ich połączenie (*defense in depth*) oraz możliwość odtworzenia danych po incydencie."
+},
+{
+  "id": "bi-06",
+  "q": "Sposoby odzyskiwania hasła",
+  "a": "• **Oficjalne metody przywracania dostępu:**\n  – link lub kod jednorazowy (np. e-mail, SMS),\n  – uwierzytelnianie wieloskładnikowe (MFA),\n  – pytania kontrolne (dzisiaj uznawane za słabsze),\n  – weryfikacja tożsamości przez wsparcie (support),\n  – kody zapasowe / klucze odzyskiwania (np. w menedżerze haseł).\n• **Haczyk na obronie:** W dobrze zaprojektowanych systemach nie odzyskuje się starego hasła, tylko robi jego **reset** (hasła są haszowane); dodatkowo odróżnia się to od metod łamania/odtwarzania haseł (słownik, brute-force)."
+},
+{
+  "id": "bi-07",
+  "q": "Sposoby zabezpieczania danych",
+  "a": "• **Szyfrowanie:** ochrona danych w spoczynku (dyski, bazy) oraz w przesyle (TLS, VPN).\n• **Kontrola dostępu i tożsamości:** uwierzytelnianie, autoryzacja oraz separacja ról (podział obowiązków i minimalne uprawnienia).\n• **Kopie zapasowe:** regularne backupy chroniące przed utratą danych, awarią lub ransomware.\n• **Haczyk na obronie:** Szyfrowanie nie zastępuje kopii zapasowych, a klucze szyfrujące nie powinny leżeć obok zaszyfrowanych danych."
+},
+{
+  "id": "bi-08",
+  "q": "Kopie zapasowe – rodzaje i która najlepsza",
+  "a": "• **Pełna:** kopiuje wszystkie dane – najprostsze i najszybsze odtwarzanie, ale najwięcej miejsca i czasu.\n• **Przyrostowa:** kopiuje to, co zmieniło się od ostatniej dowolnej kopii – mało miejsca, ale dłuższe/bardziej ryzykowne odtwarzanie (wymaga łańcucha kopii).\n• **Różnicowa:** kopiuje to, co zmieniło się od ostatniej kopii pełnej – kompromis (pełna + ostatnia różnicowa).\n• **Która najlepsza:** w praktyce **kombinacja** (np. pełna cyklicznie + przyrostowa lub różnicowa na co dzień), zależnie od priorytetu: miejsce vs szybkość odtwarzania.\n• **Haczyk na obronie:** Warto wspomnieć o zasadzie 3-2-1 i tym, że kopia musi być testowana oraz odporna na ransomware."
+},
+{
+  "id": "bi-09",
+  "q": "Firewall (zapora sieciowa) – zasada działania i reguły",
+  "a": "• **Definicja:** Zapora sieciowa kontrolująca i filtrująca ruch sieciowy na podstawie reguł – decyduje, co może wejść do sieci/hosta i co wyjść.\n• **Co sprawdza:** adresy IP (skąd/dokąd), porty/usługi oraz stan sesji (czy to odpowiedź na zainicjowane połączenie).\n• **Przykładowe reguły:** blokada połączeń przychodzących z internetu, zezwolenie na ruch wychodzący przeglądarki, SSH na serwerze tylko z IP firmy.\n• **Haczyk na obronie:** Firewall to **nie antywirus** i sam z siebie **nie chroni przed ruchem wewnętrznym** w tej samej podsieci (do tego potrzebna jest segmentacja)."
+},
+{
+  "id": "bi-10",
+  "q": "Urząd Certyfikacyjny (CA) i certyfikat cyfrowy w PKI",
+  "a": "• **Urząd Certyfikacyjny (CA):** zaufany podmiot w PKI, który wystawia, podpisuje cyfrowo i unieważnia certyfikaty, wiążąc tożsamość z kluczem publicznym.\n• **Certyfikat cyfrowy:** elektroniczny „dowód tożsamości” potwierdzający, że dany klucz publiczny należy do konkretnego podmiotu.\n• **Zawartość certyfikatu:** dane właściciela, klucz publiczny, nazwa wystawcy (CA), data ważności oraz podpis cyfrowy CA.\n• **Haczyk na obronie:** CA nie przechowuje klucza prywatnego właściciela; w razie kompromitacji certyfikat trzeba unieważnić (np. CRL/OCSP)."
+},
+{
+  "id": "bi-11",
+  "q": "Wirtualizacja – definicja, zalety i wady",
+  "a": "• **Definicja:** Uruchomienie wielu maszyn wirtualnych (VM) na jednym komputerze lub serwerze za pomocą warstwy pośredniczącej – hipernadzorcy (np. VirtualBox).\n• **Zalety:** lepsze wykorzystanie sprzętu, niższe koszty, szybkie wdrażanie oraz łatwe kopiowanie, odtwarzanie i przenoszenie migawek (snapshotów).\n• **Wady:** możliwy narzut wydajnościowy (wolniej niż na samym sprzęcie), pojedynczy punkt awarii (pad hosta kładzie wszystkie VM) oraz wysokie wymagania sprzętowe hosta.\n• **Haczyk na obronie:** Migawka (snapshot) na tym samym dysku nie zastępuje pełnego backupu."
+},
+{
+  "id": "bi-12",
+  "q": "Ataki DoS i DDoS – definicja, różnice i obrona",
+  "a": "• **Cel:** Przeciążenie serwera, łącza lub usługi tak, aby przestały odpowiadać prawowitym użytkownikom (atak na dostępność).\n• **DoS:** Atak z jednego źródła – łatwiejszy do zablokowania.\n• **DDoS:** Atak rozproszony z wielu źródeł naraz (np. botnet) – znacznie trudniejszy do odfiltrowania.\n• **Mechanizm:** Zalewanie łącza ogromną liczbą pakietów oraz wyczerpywanie zasobów serwera (CPU, RAM, połączenia).\n• **Obrona:** Rate limiting (zwracanie HTTP `429 Too Many Requests`) oraz usługi anty-DDoS (np. CDN/scrubber) przyjmujące i filtrujące ruch na brzegu sieci.\n• **Haczyk na obronie:** Zwykle celem nie jest kradzież danych, lecz odcięcie dostępu; blokowanie jednego IP przy DDoS zazwyczaj nie wystarcza."
+},
+{
+  "id": "bi-13",
+  "q": "Szyfrowanie – definicja, rodzaje i różnica względem haszowania",
+  "a": "• **Definicja:** Przekształcenie danych w postać nieczytelną za pomocą algorytmu i klucza tak, aby odczytała je tylko osoba z właściwym kluczem.\n• **Symetryczne:** ten sam klucz do szyfrowania i odszyfrowywania.\n• **Asymetryczne:** para kluczy – publiczny (dostępny dla każdego, np. do szyfrowania/weryfikacji) i prywatny (do odszyfrowywania/podpisu).\n• **Haczyk na obronie:** Haszowanie to **nie szyfrowanie** – jest jednokierunkowe (nie da się go odszyfrować)."
+},
+{
+  "id": "bi-14",
+  "q": "Cechy bezpiecznego systemu informatycznego",
+  "a": "• **Definicja:** System chroniący informacje i usługi przez cały cykl ich życia.\n• **Triada CIA:**\n  – **poufność:** dostęp tylko dla uprawnionych osób,\n  – **integralność:** danych nie da się niezauważenie zmienić (sumy kontrolne, podpisy cyfrowe),\n  – **dostępność:** systemy i dane są osiągalne wtedy, gdy są potrzebne.\n• **Tożsamość i dostęp:**\n  – **uwierzytelnianie:** kim jesteś,\n  – **autoryzacja:** czy masz dostęp do danego zasobu.\n• **Haczyk na obronie:** Komisja często pyta o różnicę między uwierzytelnianiem a autoryzacją oraz o kompromisy między poufnością a dostępnością."
+},
+{
+  "id": "bi-15",
+  "q": "Zabezpieczanie systemów operacyjnych (OS hardening)",
+  "a": "• **Zapora sieciowa:** filtrowanie ruchu na hoście (domyślne blokowanie zbędnych portów).\n• **Zarządzanie kontami i uprawnieniami:** zasada najmniejszych uprawnień, brak stałej pracy na koncie administratora/roota.\n• **Aktualizacje:** regularne łatanie podatności systemu i aplikacji.\n• **Antywirusy / EDR:** wykrywanie i blokowanie złośliwego oprogramowania.\n• **Haczyk na obronie:** Hardening to proces ciągły (po aktualizacjach i zmianach usług trzeba go weryfikować), a sam antywirus nie zastąpi aktualizacji ani segmentacji."
+},
+{
+  "id": "bi-16",
+  "q": "Session hijacking (przejęcie sesji) – definicja i ochrona",
+  "a": "• **Definicja:** Zdobycie lub odgadnięcie identyfikatora sesji (np. z ciasteczek) i podszycie się pod zalogowanego użytkownika bez ponownego podawania hasła.\n• **Ochrona:** szyfrowanie w przesyle (HTTPS/TLS), regeneracja ID po każdym zalogowaniu, wygaszanie sesji oraz bezpieczne flagi ciasteczek (np. `HttpOnly` – brak dostępu z JS).\n• **Haczyk na obronie:** Samo `HttpOnly` nie eliminuje XSS, a sesję warto też unieważniać przy wylogowaniu i zmianie hasła."
+},
+{
+  "id": "bi-17",
+  "q": "Najczęstsze zagrożenia bezpieczeństwa danych i podstawowe metody ochrony",
+  "a": "• **Zagrożenia:** malware (wirusy, trojany, spyware), phishing (wyłudzanie danych), wykorzystanie podatności (w tym **CSRF** – wymuszenie żądania z innej strony w kontekście aktywnej sesji; **XSS** – wstrzyknięcie JS wykonującego się u innych użytkowników), ataki sieciowe (np. DDoS), błędy ludzkie oraz awarie fizyczne.\n• **Ochrona:** kontrola dostępu, szyfrowanie, kopie zapasowe, aktualizacje oraz programy antywirusowe.\n• **Haczyk na obronie:** XSS uderza w zaufanie do treści strony (wykonanie JS w przeglądarce ofiary), a CSRF wykorzystuje automatyczne dołączanie poświadczeń/ciasteczek przez przeglądarkę."
+},
+{
+  "id": "bi-18",
+  "q": "Szkodliwe oprogramowanie (malware) – rodzaje i obrona",
+  "a": "• **Rodzaje malware:**\n  – **Wirus:** wpina się w inne pliki, wymaga uruchomienia przez użytkownika i zaraża kolejne pliki.\n  – **Trojan:** udaje legalny, przydatny plik lub program; nie replikuje się sam, ale otwiera drzwi dla innego oprogramowania lub pobiera złośliwe komponenty.\n  – **Spyware / keylogger:** działa po cichu w tle i wykrada dane (hasła, naciśnięcia klawiszy).\n• **Ochrona:** regularne aktualizacje, zasada najmniejszych uprawnień, antywirus/EDR, kopie zapasowe oraz ostrożność użytkownika.\n• **Haczyk na obronie:** Wirus potrzebuje pliku-nosiciela i uruchomienia, w przeciwieństwie do robaka (*worm*), który rozchodzi się po sieci sam; przy ransomware kluczowy jest backup *offline*."
+},
+{
+  "id": "bi-19",
+  "q": "Zagrożenia w sieciach komputerowych i podstawowe metody obrony",
+  "a": "• **Ataki sieciowe i aplikacyjne:** podsłuchiwanie (sniffing/MitM), ataki na dostępność (DDoS – zalewanie łącza/zasobów), przejęcie sesji (*session hijacking* – kradzież i ponowne użycie ID sesji/tokenu), spoofing (fałszowanie tożsamości/adresu), **CSRF** (zewnętrzna strona wymusza żądanie w kontekście aktywnej sesji), **XSS** (wstrzyknięcie JS w treść zaufanej strony, wykonujące się u innych użytkowników), **SQL injection**, malware/wirusy oraz ataki na hasła.\n• **Metody obrony:** szyfrowanie (TLS/VPN), zapora sieciowa (firewall/WAF), *rate limiting*, kopie zapasowe, silne uwierzytelnianie (MFA), walidacja danych, tokeny CSRF oraz kodowanie/escapowanie znaków.\n• **Haczyk na obronie:** Tokeny CSRF chronią przed wymuszaniem żądań między witrynami, ale nie zastąpią escapowania/CSP przy XSS ani parametryzowanych zapytań przy SQLi."
+},
+{
+  "id": "bi-20",
+  "q": "Podstawowe pojęcia i mechanizmy kryptografii (oraz kryptoanaliza)",
+  "a": "• **Kryptografia / kryptoanaliza:** przekształcanie informacji dla ochrony; analiza systemów pod kątem łamania szyfru/klucza bez tajnych parametrów.\n• **Pojęcia:** tekst jawny, szyfrogram, klucz, szyfrowanie/deszyfrowanie (odwracalne z kluczem), funkcje skrótu (*hash* – jednokierunkowe).\n• **Haczyk na obronie:** Funkcja skrótu to nie szyfrowanie, a bezpieczeństwo opiera się na tajności klucza, nie ukrywaniu algorytmu."
+},
+{
+  "id": "bi-21",
+  "q": "Podpis cyfrowy – zasada działania, funkcje i różnica względem podpisu elektronicznego",
+  "a": "• **Pojęcia:** Podpis elektroniczny to szersze pojęcie (np. stopka w mailu, kliknięcie zgody); podpis cyfrowy to mechanizm kryptograficzny (para kluczy) wiążący tożsamość nadawcy z dokumentem.\n• **Generowanie:** hash dokumentu → szyfrowanie kluczem **prywatnym** nadawcy → dołączenie podpisu.\n• **Weryfikacja:** pobranie klucza **publicznego** → odszyfrowanie podpisu → porównanie z własnym hashem dokumentu.\n• **Funkcje:** integralność, autentyczność, niezaprzeczalność.\n• **Drugi kierunek (szyfrowanie poufności):** klucz **publiczny** nadawcy/odbiorcy szyfruje, a **prywatny** odszyfrowuje (podpis sam w sobie nie daje poufności)."
+},
+{
+  "id": "bi-22",
+  "q": "SSL/TLS – zasada działania i ochrona komunikacji",
+  "a": "• **Definicja:** Protokół kryptograficzny do bezpiecznej komunikacji sieciowej (np. HTTPS); TLS to następca wycofanego SSL. Chroni poufność, integralność i autentyczność.\n• **Działanie:** uzgodnienie wersji i zestawu algorytmów → wysłanie certyfikatu przez serwer → uzgodnienie wspólnego klucza sesji → szyfrowanie właściwych danych algorytmem symetrycznym.\n• **Haczyk na obronie:** Asymetria służy głównie do uwierzytelnienia/uzgodnienia sekretu (z *Forward Secrecy*), a ruch właściwy leci symetrycznie dla wydajności; TLS nie chroni przed lukami w samej aplikacji (np. XSS, SQLi)."
+},
+{
+  "id": "bi-23",
+  "q": "Właściwości funkcji skrótu (hash), sól i pieprz",
+  "a": "• **Funkcja skrótu (hash):** przekształca wejście o dowolnym rozmiarze w ciąg o stałej długości. Właściwości: **wyłącznie jednokierunkowa** (nie da się jej odszyfrować), stała długość wyjścia, efekt lawinowy (mała zmiana wejścia całkowicie zmienia wynik), deterministyczność (to samo wejście + algorytm = ten sam wynik).\n• **Sól (*salt*):** losowa wartość unikalna dla użytkownika, zapisywana w bazie (nie musi być tajna); unieszkodliwia tęczowe tablice (tablice prekomputowanych hashy).\n• **Pieprz (*pepper*):** tajny sekret wspólny dla aplikacji, przechowywany poza bazą (np. w konfiguracji/sekretach); przy wycieku samej bazy utrudnia łamanie offline.\n• **Haczyk na obronie:** Do haseł nie używa się surowego SHA-256, tylko funkcji odpornych na GPU/ASIC (np. Argon2id, bcrypt)."
+},
+{
+  "id": "bi-24",
+  "q": "Kryptografia symetryczna i asymetryczna",
+  "a": "• **Symetryczna:** ten sam tajny klucz do szyfrowania i deszyfrowania (np. AES); bardzo szybka, ale trudniejsza bezpieczna wymiana klucza.\n• **Asymetryczna:** para kluczy – publiczny i prywatny (tajny) (np. RSA, ECC); wygodna do wymiany kluczy i podpisów, ale wolniejsza.\n• **Haczyk na obronie:** W realnych systemach (np. TLS) działają razem – asymetria do uwierzytelnienia/uzgodnienia klucza, symetria do szyfrowania właściwych danych."
+},
+{
+  "id": "bi-25",
+  "q": "Szyfry kaskadowe – zasada działania i operacje",
+  "a": "• **Definicja:** Łączenie kilku szyfrów szeregowo lub wielokrotne użycie tego samego algorytmu z różnymi kluczami; wyjście jednego etapu staje się wejściem kolejnego (np. 3DES w wariancie EDE).\n• **Operacje:** kompozycja funkcji szyfrujących oraz operacje klasyczne/blokowe (podstawienie/S-boxy, permutacje, XOR, przesunięcia bitowe).\n• **Haczyk na obronie:** Więcej etapów nie zawsze daje proporcjonalnie większe bezpieczeństwo (np. przy podwójnym szyfrowaniu działa *meet-in-the-middle*)."
+},
+{
+  "id": "bi-26",
+  "q": "Szyfr monoalfabetyczny – zasada działania, przykłady i słabości",
+  "a": "• **Definicja:** Szyfr podstawieniowy, w którym każdy znak alfabetu jawnego jest zastępowany zawsze tym samym znakiem alfabetu szyfrogramu.\n• **Przykłady:** szyfr Cezara (przesunięcie o stałą liczbę pozycji), alfabet mieszany (każda litera ma przypisaną inną, stałą literę, np. według hasła).\n• **Haczyk na obronie:** Podatny na analizę częstotliwości (statystyki języka), bo powtórzenia i wzorce pozostają zachowane – nawet duża liczba kluczy w alfabecie mieszanym nie ratuje długich tekstów."
+},
+{
+  "id": "bi-27",
+  "q": "Polityka bezpieczeństwa informacji (PBI) – definicja i główne elementy",
+  "a": "• **Definicja:** Zbiór zasad, procedur i ról określających, jak organizacja chroni, przetwarza i udostępnia swoje dane.\n• **Kluczowe elementy:** klasyfikacja informacji (np. jawne, wewnętrzne, poufne), role i odpowiedzialności, kontrola dostępu, polityka haseł, kopie zapasowe oraz szyfrowanie.\n• **Haczyk na obronie:** PBI działa tylko wtedy, gdy jest egzekwowana i aktualizowana (wsparcie zarządu, szkolenia, przegląd po zmianach/incydentach) – sam dokument nie daje bezpieczeństwa."
+},
+{
+  "id": "bi-28",
+  "q": "Obrona przed utratą danych – filary i mechanizmy",
+  "a": "• **Definicja:** Zestaw procedur i mechanizmów chroniących informacje przed przypadkowym skasowaniem, uszkodzeniem, awarią sprzętu lub wyciekiem.\n• **Ochrona przed wyciekiem:** klasyfikacja danych (jawne, wewnętrzne, poufne), zasada najmniejszych uprawnień, zabezpieczenia dostępu, szyfrowanie.\n• **Ochrona przed zniszczeniem:** regularne kopie zapasowe (zasada 3-2-1: 3 kopie, 2 różne nośniki, 1 poza lokalizacją, np. chmura) oraz testowanie odtwarzania.\n• **Haczyk na obronie:** Backup nie zastępuje ochrony przed wyciekiem, a kopia bez testów odtwarzania i izolacji (np. przed ransomware) daje złudne bezpieczeństwo."
+},
+{
+  "id": "bi-29",
+  "q": "Uwierzytelnianie a autoryzacja",
+  "a": "• **Uwierzytelnianie (AuthN):** sprawdzanie tożsamości („kim jesteś?”), np. hasło, MFA, certyfikat.\n• **Autoryzacja (AuthZ):** sprawdzanie, czy użytkownik ma dostęp do zasobu/operacji („co wolno ci zrobić?”), np. role (RBAC), atrybuty (ABAC).\n• **Kolejność:** najpierw uwierzytelnianie, a dopiero na jego podstawie autoryzacja.\n• **Haczyk na obronie:** Zalogowanie nie daje automatycznie uprawnień do wszystkiego (np. podatność IDOR/BOLA – brak weryfikacji własności zasobu na backendzie)."
+},
+{
+  "id": "bi-30",
+  "q": "Metody odzyskiwania danych – logiczne i fizyczne",
+  "a": "• **Logiczne (nośnik działa):** zwykłe przywrócenie pliku po przypadkowym skasowaniu (np. kosz/wpis w tablicy plików), kopie zapasowe i migawki (*snapshots*), odbudowa macierzy RAID po wymianie dysku.\n• **Fizyczne (awaria sprzętowa):** wymiana uszkodzonego elementu elektronicznego (np. PCB), odczyt bezpośredni z pamięci.\n• **Haczyk na obronie:** RAID nie zastępuje backupu, a na SSD z włączonym TRIM odzyskanie po usunięciu bywa mocno utrudnione; najpierw robi się kopię/obraz, nie zapisuje na nośniku."
+},
+{
+  "id": "bi-31",
+  "q": "Zapora aplikacyjna (WAF) – zasada działania i zastosowania",
+  "a": "• **Definicja:** Mechanizm bezpieczeństwa monitorujący, filtrujący i blokujący złośliwy ruch HTTP/HTTPS kierowany do aplikacji webowych i API.\n• **Różnica względem zwykłego firewalla:** zwykły firewall patrzy głównie na adresy IP, porty i protokoły (L3/L4), a WAF analizuje treść żądań i odpowiedzi (L7).\n• **Chroni m.in. przed:** SQL Injection, XSS, botami / ruchem DDoS L7, próbami odczytu lokalnych plików (LFI) czy zdalnego wykonania kodu (RCE).\n• **Haczyk na obronie:** WAF nie zastępuje bezpiecznego kodu (np. parametryzacji zapytań, walidacji po stronie serwera) i może generować fałszywe alarmy lub być obchodzony przez błędy w logice biznesowej."
+},
+{
+  "id": "bi-32",
+  "q": "Szyfr Cezara – klasyfikacja i cechy",
+  "a": "• **Klasyfikacja:** klasyczny szyfr symetryczny oraz monoalfabetyczny szyfr podstawieniowy (szczególny przypadek szyfru przesunięciowego).\n• **Zasada:** jeden klucz (stałe przesunięcie w alfabecie); każdy znak zmienia się zawsze na ten sam znak szyfrogramu.\n• **Haczyk na obronie:** Nie daje realnego bezpieczeństwa – ma bardzo małą przestrzeń kluczy (atak siłowy w ułamku sekundy) i zachowuje statystyki języka (analiza częstotliwości)."
+},
+{
+  "id": "bi-33",
+  "q": "RAID i macierz RAID – definicja oraz poziomy 0, 1, 5, 6 i 10",
+  "a": "• **RAID / macierz RAID:** technika łączenia wielu dysków w jeden logiczny wolumen (przestrzeń dyskową) dla poprawy wydajności, odporności na awarie lub pojemności.\n• **Poziomy:** **RAID 0** (min. 2 dyski, przeplatanie, brak odporności), **RAID 1** (min. 2 dyski, lustro 1:1), **RAID 5** (min. 3 dyski, rozproszona parzystość XOR, awaria 1 dysku), **RAID 6** (min. 4 dyski, podwójna rozproszona parzystość P/Q, np. XOR + Reed-Solomon, awaria 2 dysków), **RAID 10** (min. 4 dyski, lustrzane pary spięte przeplataniem – wysoka wydajność, ok. 50% pojemności).\n• **Haczyk na obronie:** RAID to NIE backup (nie chroni przed skasowaniem, ransomware ani błędem logicznym); w RAID 5/6 sumy kontrolne są rozproszone po wszystkich dyskach, a nie na stałe na 1–2 konkretnych."
+},
+{
+  "id": "bi-34",
+  "q": "Tryby pracy algorytmów szyfrowania – ECB i CBC",
+  "a": "• **ECB:** każdy blok szyfrowany jest niezależnie tym samym kluczem – niebezpieczny, bo identyczne bloki dają identyczny szyfrogram (widać wzorce).\n• **CBC:** każdy blok przed szyfrowaniem jest XOR-owany z poprzednim szyfrogramem (pierwszy z wektorem IV) – efekt jest znacznie lepszy niż w ECB.\n• **Haczyk na obronie:** CBC wymaga losowego/nieprzewidywalnego IV, ale sam w sobie nie chroni integralności (ataki padding oracle / modyfikacja); w nowych systemach preferuje się tryby AEAD (np. GCM)."
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ]
+}
