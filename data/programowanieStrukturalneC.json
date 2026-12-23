@@ -1,0 +1,91 @@
+{
+  "subject": "Programowanie strukturalne (C)",
+  "cards": [
+    {
+  "id": "ps-01",
+  "q": "Klasy pamięci w języku C – auto, register, static, extern",
+  "a": "• **Definicja:** określają czas życia, widoczność (zasięg) oraz powiązanie (linkage) zmiennej lub funkcji.\n• **auto:** domyślna dla zmiennych lokalnych; zasięg i czas życia w obrębie bloku.\n• **register:** podpowiedź dla kompilatora (np. rejestr CPU, szybki dostęp); nie można wziąć adresu `&`.\n• **static:** żyje przez cały czas działania programu; wewnątrz funkcji pamięta stan między wywołaniami, a na zewnątrz ogranicza widoczność do danego pliku.\n• **extern:** deklaruje zmienną lub funkcję zdefiniowaną w innym miejscu (np. innym pliku); nie alokuje pamięci."
+},
+{
+  "id": "ps-02",
+  "q": "Unia (union) w programowaniu strukturalnym (C)",
+  "a": "• **Definicja:** typ złożony, w którym wszystkie pola współdzielą ten sam obszar pamięci (rozmiar = największe pole z uwzględnieniem wyrównania).\n• **Zastosowanie:** oszczędność pamięci, gdy w danym momencie sens/wartość ma tylko jedno pole (wartości wzajemnie się wykluczają).\n• **Haczyk na obronie:** sama unia nie śledzi aktywnego pola – odczyt innego pola niż ostatnio zapisane to ryzyko śmieci lub UB (często łączy się ją z `enum` w tzw. *tagged union*)."
+},
+{
+  "id": "ps-03",
+  "q": "Podstawowe wejście/wyjście i dyrektywy preprocesora w języku C",
+  "a": "• **#include <stdio.h>:** dołącza standardową bibliotekę wejścia/wyjścia.\n• **printf():** wypisuje dane na konsolę (np. `%d`, `%f` dla zmiennych).\n• **scanf():** wczytuje dane pod wskazany **adres** zmiennej (`&x`); zatrzymuje się na białym znaku/spacji i nie pilnuje rozmiaru bufora.\n• **fgets(buf, size, stdin):** bezpieczniejsze wczytywanie całych linii (w tym spacji) z kontrolą rozmiaru.\n• **# (preprocesor):** dyrektywa wykonywana **przed** kompilacją (np. `#include`, `#define`)."
+},
+{
+  "id": "ps-04",
+  "q": "Wskaźnik do wskaźnika w języku C",
+  "a": "• **Definicja:** zmienna przechowująca adres innego wskaźnika, który wskazuje na wartość (`int x = 42; int *p = &x; int **pp = &p;`). Typ wskaźnika odpowiada typowi wskazywanemu.\n• **Zastosowania:** zmiana samego adresu wskaźnika z poziomu funkcji (np. po `malloc`), tablice wskaźników / dynamiczne tablice 2D (`char **argv`), modyfikacja głowy listy jednokierunkowej (`Node **head`).\n• **Haczyk na obronie:** `*pp` daje adres (`p`), `**pp` daje wartość (`x`); niezainicjowany wskaźnik dowolnego poziomu to UB."
+},
+{
+  "id": "ps-05",
+  "q": "Zależność między wskaźnikiem a tablicą w języku C",
+  "a": "• **Intuicja:** elementy tablicy leżą w pamięci ciągle, a nazwa tablicy w większości wyrażeń degraduje się do wskaźnika na pierwszy element (`&tab[0]`).\n• **Arytmetyka:** `tab[i]` to to samo co `*(tab + i)`; przesunięcie wskaźnika o `+1` skacze o `sizeof(typ)` bajtów.\n• **Haczyk na obronie:** tablica ≠ wskaźnik – `sizeof(tab)` zwraca rozmiar całej tablicy (a nie wskaźnika), a tablicy nie można przepiąć (`tab = ...` to błąd)."
+},
+{
+  "id": "ps-06",
+  "q": "Rozmieszczenie funkcji w programie w C (wieloplikowość)",
+  "a": "• **Deklaracja / prototyp:** plik nagłówkowy `.h` (lub góra pliku `.c` w małych projektach) – informuje kompilator o sygnaturze funkcji.\n• **Definicja (ciało):** plik źródłowy `.c` – zawiera właściwą implementację.\n• **Wywołanie:** wewnątrz innej funkcji (np. `main.c`) po dołączeniu odpowiedniego `.h`.\n• **Haczyk na obronie:** kompilator sprawdza typy po prototypie, a **linker** łączy wywołanie z definicją (zwykłego ciała funkcji nie wkleja się do `.h`, bo grozi *multiple definition*)."
+},
+{
+  "id": "ps-07",
+  "q": "Instrukcja switch ... case w języku C",
+  "a": "• **Działanie:** porównuje wyrażenie całkowite (np. `int`, `char`, `enum`) ze stałymi etykietami `case` i wykonuje pasującą gałąź lub `default`.\n• **Przykład:** `switch (day)` z grupowaniem `case 3: case 4:` i wyjściem przez `break`.\n• **Haczyk na obronie:** brak `break` to *fall-through* (wykonanie leci dalej); etykiety muszą być stałymi całkowitymi (bez zakresów czy `float`)."
+},
+{
+  "id": "ps-08",
+  "q": "Wypisywanie tekstu w języku C (printf vs puts)",
+  "a": "• **printf():** tekst formatowany z podstawianiem zmiennych (np. `%s`, `%d`), nie dodaje automatycznie `\\n`.\n• **puts():** wypisuje prosty napis zakończony `\\0` i automatycznie dopisuje znak nowej linii (`\\n`).\n• **Haczyk na obronie:** napis musi mieć terminator `\\0`, a w `printf` nie podaje się niepewnego bufora jako pierwszego argumentu (`printf(\"%s\", buf)`, nie `printf(buf)`)."
+},
+{
+  "id": "ps-09",
+  "q": "Pętle while oraz do...while w języku C",
+  "a": "• **Działanie:** obie wykonują ciało pętli, dopóki warunek jest prawdziwy (kończą, gdy staje się fałszywy).\n• **while:** sprawdza warunek przed wejściem (0 lub więcej iteracji).\n• **do...while:** sprawdza warunek na końcu (co najmniej 1 iteracja).\n• **Haczyk na obronie:** `do...while` wymaga średnika na końcu (`} while (war);`), a `continue` w obu pętlach kieruje do sprawdzenia warunku."
+},
+{
+  "id": "ps-10",
+  "q": "Operacje bitowe w języku C",
+  "a": "• **Operatory:** AND (`&`), OR (`|`), XOR (`^` – `1`, gdy bity są różne), NOT (`~` – negacja bitów), przesunięcie w lewo (`<<`), przesunięcie w prawo (`>>`).\n• **Zastosowania:** maski bitowe (ustawianie `|=`, zerowanie `&= ~`, przełączanie `^=`, sprawdzanie `&`).\n• **Haczyk na obronie:** operatory bitowe (`&`, `|`, `~`) ≠ logiczne (`&&`, `||`, `!`); przesunięcia najlepiej robić na typach bez znaku (`unsigned`), a przesunięcie o wartość ≥ szerokości typu to UB."
+},
+{
+  "id": "ps-11",
+  "q": "Prototyp funkcji w języku C",
+  "a": "• **Definicja:** deklaracja sygnatury funkcji (typ zwracany, nazwa, typy parametrów i średnik – bez ciała).\n• **Umiejscowienie:** zwykle w pliku `.h` dołączanym przez `#include`.\n• **Rola:** kontrola typów argumentów i wartości zwracanej przez kompilator przed linkowaniem.\n• **Haczyk na obronie:** nazwy parametrów w prototypie są opcjonalne; w C lepiej jawnie pisać `void` dla braku argumentów."
+},
+{
+  "id": "ps-12",
+  "q": "Dynamiczna alokacja i zwalnianie pamięci w C (malloc, calloc, realloc, free)",
+  "a": "• **Dostęp:** wskaźnikowo (`*(wsk + i)`) lub przez indeksowanie (`tab[i]`).\n• **malloc(n * sizeof(*wsk)):** rezerwuje bajty na stercie; zawartość jest nieokreślona.\n• **calloc(n, sizeof(*wsk)):** rezerwuje i zeruje pamięć.\n• **realloc(wsk, nowy_n * sizeof(*wsk)):** zmienia rozmiar bloku (bezpieczniej przez tymczasowy wskaźnik, bo może zwrócić nowy adres lub `NULL`).\n• **free(wsk):** zwraca blok do puli alokatora (zapobiega wyciekom); warto ustawić `wsk = NULL`.\n• **Haczyk na obronie:** `free()` nie zeruje bajtów ani nie zawsze od razu obniża RAM w systemie; użycie po `free` lub podwójne `free` to UB."
+},
+{
+  "id": "ps-13",
+  "q": "Kwalifikator const oraz const a wskaźniki w języku C",
+  "a": "• **const:** informuje kompilator, że obiekt jest tylko do odczytu przez tę nazwę; wartość nadaje się przy inicjalizacji (`const int x = 5;`).\n• **const int *p:** blokuje zmianę wartości przez `*p` (wskaźnik można przepiąć).\n• **int *const p:** blokuje przepięcie `p` (wartość pod `*p` można zmienić, o ile obiekt docelowy nie jest `const`).\n• **const int *const p:** blokuje zarówno adres w `p`, jak i modyfikację przez `*p`.\n• **Haczyk na obronie:** zrzucenie `const` i zapis do oryginalnie stałego obiektu to UB; `const` w C nie daje też stałej czasu kompilacji jak `#define` czy `enum`."
+},
+{
+  "id": "ps-14",
+  "q": "Instrukcja warunkowa if / else if / else w języku C",
+  "a": "• **Działanie:** wykonuje blok, gdy warunek jest prawdziwy (różny od `0`); `else if` sprawdza kolejny warunek, a `else` obsługuje resztę.\n• **Łączenie warunków:** `&&` (AND) oraz `||` (OR) z leniwym wartościowaniem (*short-circuit*).\n• **Bloki i operatory:** bez `{}` obejmuje tylko jedną kolejną instrukcję; `==` porównuje, a `=` przypisuje wartość.\n• **Haczyk na obronie:** przypadkowe `if (x = 0)` przypisuje zamiast porównywać; samotne `else` wiąże się z najbliższym `if` bez `else`."
+},
+{
+  "id": "ps-15",
+  "q": "Struktury (struct) oraz typedef w języku C",
+  "a": "• **struct:** złożony typ grupujący powiązane dane (często różnych typów) do modelowania encji i przekazywania ich jako całość.\n• **typedef struct { ... } Nazwa:** tworzy alias dla istniejącego typu (nie nowy typ), ułatwiając zapis.\n• **struct vs klasa:** w C struktura służy do przechowywania danych (brak wbudowanych metod, hermetyzacji, dziedziczenia i polimorfizmu).\n• **Haczyk na obronie:** kopiowanie przez `=` robi płytką kopię (uwaga na wskaźniki na stertę), a `sizeof(struct)` może uwzględniać padding."
+},
+{
+  "id": "ps-16",
+  "q": "Dostęp do plików w języku C (FILE *, fopen, fclose)",
+  "a": "• **Podstawa:** strumień buforowany `FILE *` z `<stdio.h>`; otwarcie `fopen(\"plik\", \"tryb\")`, zamknięcie `fclose(fp)`.\n• **Tryby:** `r` (odczyt), `w` (zapis, zeruje), `a` (dopisywanie), `r+` (odczyt/zapis), `w+` (zeruje + odczyt/zapis), `a+` (dopisywanie/odczyt).\n• **Brak pliku:** `w`/`w+`/`a`/`a+` tworzą nowy; `r` i `r+` zwracają `NULL`.\n• **Funkcje:** `fgets` (bezpieczny odczyt linii), `fputs`, `fprintf`, `fread`/`fwrite`, `feof`.\n• **Haczyk na obronie:** `while (!feof(fp))` to klasyczny błąd — `feof` ustawia się dopiero po nieudanym odczycie."
+},
+{
+  "id": "ps-17",
+  "q": "Iteracje i pętle w języku C (for, while, do-while)",
+  "a": "• **Iteracja:** pojedyncze powtórzenie bloku kodu w pętli.\n• **Paradygmat:** C realizuje paradygmat imperatywny (proceduralny/strukturalny), oparty na sekwencji, warunkach i pętlach.\n• **for:** znana liczba kroków lub zakres indeksów/wskaźników (warunek przed iteracją).\n• **while:** liczba kroków nieznana z góry (warunek przed iteracją, min. 0 wykonań).\n• **do-while:** liczba kroków nieznana, ale wykona się przynajmniej raz (warunek po iteracji).\n• **Haczyk na obronie:** `break` przerywa pętlę, `continue` przechodzi do kolejnej iteracji (uwaga na pętle nieskończone i średnik po nagłówku)."
+}
+
+  ]
+}
