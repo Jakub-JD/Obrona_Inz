@@ -1,0 +1,51 @@
+{
+  "subject": "Programowanie obiektowe w C++",
+  "cards": [
+    {
+  "id": "oop-01",
+  "q": "Strumienie w C++",
+  "a": "• **Strumienie:** obiektowe, typowo bezpieczne I/O w przestrzeni nazw `std::` (`<iostream>`, `<fstream>`, `<sstream>`).\n• **Obiekty/klasy:** `cin`/`cout`/`cerr` (konsola), `ifstream`/`ofstream`/`fstream` (pliki), `istringstream`/`ostringstream`/`stringstream` (napisy).\n• **Operatory:** `<<` i `>>` to przeciążenia operatorów (ale działają też metody np. `getline`, `get`, `read`).\n• **RAII:** nabycie zasobu w konstruktorze, zwolnienie w destruktorze (np. `flush` i zamknięcie pliku przy wyjściu z zakresu).\n• **Haczyk na obronie:** `std::cerr` jest niebuforowane, a `std::cin >> x` zostawia `\\n` przed `std::getline()`."
+},
+{
+  "id": "oop-02",
+  "q": "Metody wirtualne w C++ (virtual)",
+  "a": "• **Definicja:** metoda klasy bazowej oznaczona `virtual`, umożliwiająca dynamiczne wiązanie (polimorfizm czasu wykonania).\n• **Działanie:** wywołanie przez wskaźnik lub referencję na klasę bazową wybiera implementację zgodną z rzeczywistym typem obiektu (np. `Animal*` -> `Dog` wywoła metodę `Dog`).\n• **Bez `virtual`:** brak nadpisania — w klasie pochodnej dochodzi tylko do przesłonięcia nazwy (wywołanie przez wskaźnik na bazę użyje metody z bazy).\n• **Haczyk na obronie:** przy polimorficznym usuwaniu wymagany jest `virtual ~Base()`, a `override` chroni przed literówką w sygnaturze."
+},
+{
+  "id": "oop-03",
+  "q": "Klasy szablonowe w C++ (class templates)",
+  "a": "• **Definicja:** mechanizm programowania generycznego (`template <typename T>`), pozwalający napisać jedną definicję klasy dla wielu typów lub wartości.\n• **Działanie:** kompilator generuje (instancjonuje) konkretne wersje klasy dopiero dla użytych argumentów (polimorfizm statyczny / w czasie kompilacji).\n• **Haczyk na obronie:** definicje szablonów zwykle muszą być widoczne w nagłówkach, a wiele instancji może powodować rozrost kodu (*code bloat*)."
+},
+{
+  "id": "oop-04",
+  "q": "Konstruktory i destruktory w C++",
+  "a": "• **Konstruktor (`NazwaKlasy(...)`):** specjalna metoda uruchamiana automatycznie przy tworzeniu obiektu (inicjalizacja pól, nabywanie zasobów); może być domyślny, parametryczny, kopiujący lub przenoszący.\n• **Destruktor (`~NazwaKlasy()`):** bez typu zwracanego i bez parametrów; uruchamiany automatycznie przy niszczeniu obiektu (wyjście z zakresu, `delete`) — zwalnia zasoby (RAII).\n• **Haczyk na obronie:** w klasach bazowych używanych polimorficznie wymagany jest `virtual ~NazwaKlasy()`."
+},
+{
+  "id": "oop-05",
+  "q": "Wskaźniki i referencje w C++ (różnice i zastosowanie)",
+  "a": "• **Wskaźnik (`T*`):** zmienna przechowująca adres innego obiektu (lub `nullptr`); można go przepinać i używać arytmetyki wskaźnikowej.\n• **Referencja (`T&`):** alias istniejącego obiektu (`int& r = x;`); musi być zainicjalizowana i nie da się jej przepiąć na inny obiekt.\n• **Zastosowanie:** referencje (`T&`, `const T&`) do przekazywania bez kopiowania i modyfikacji oryginału; wskaźniki (najlepiej smart pointery) dla opcjonalności (`nullptr`), struktur i API z C.\n• **Haczyk na obronie:** `&r` zwraca **adres** obiektu `x` (`int*`), a nie „komórkę przechowującą wartość”."
+},
+{
+  "id": "oop-06",
+  "q": "Przekazanie przez wartość vs. przez referencję w C++",
+  "a": "• **Przez wartość (`T x`):** funkcja dostaje kopię; zmiany wewnątrz nie wychodzą na zewnątrz.\n• **Przez referencję (`T& x`):** funkcja operuje bezpośrednio na oryginale; modyfikacja zmienia wartość też poza funkcją.\n• **Przez referencję do stałej (`const T& x`):** brak kopii (wydajność), ale brak możliwości modyfikacji oryginału (przyjmuje też obiekty tymczasowe)."
+},
+{
+  "id": "oop-07",
+  "q": "Dziedziczenie a konstruktory i destruktory w C++",
+  "a": "• **Konstruktory:** domyślnie nie są dziedziczone (wyjątek: `using Base::Base;`); konstruktor pochodnej najpierw inicjalizuje bazę (lista inicjalizacyjna), potem własne pola.\n• **Destruktory:** destruktor klasy bazowej uruchamia się **automatycznie po** destruktorze pochodnej (nie wywołuje się go ręcznie).\n• **Haczyk na obronie:** ręczne `Base::~Base();` w ciele pochodnej prowadzi do podwójnego niszczenia (*UB*)."
+},
+{
+  "id": "oop-09",
+  "q": "Dziedziczenie wirtualne, virtual, metody czysto wirtualne i klasy abstrakcyjne",
+  "a": "• **Dziedziczenie wirtualne:** rozwiązuje problem diamentu (np. Pegaz ← Koń, Ptak ← Zwierzę); `virtual` w klasach pośrednich współdzieli jedną bazę.\n• **`virtual`:** opóźnia wiązanie **metod** do czasu wykonania (polimorfizm przez wskaźnik lub referencję na bazę).\n• **Metoda czysto wirtualna (`= 0`):** wymusza implementację w klasach pochodnych.\n• **Klasa abstrakcyjna:** ma co najmniej jedną metodę `= 0`, nie da się jej instancjonować; służy jako kontrakt/baza (z `virtual ~Base()`)."
+},
+{
+  "id": "oop-10",
+  "q": "Wyjątki w C++",
+  "a": "• **Mechanizm:** obsługa błędów w czasie wykonania z rozwijaniem stosu (*stack unwinding*) i wsparciem RAII.\n• **`try` / `throw` / `catch`:** `try` otacza ryzykowny kod, `throw` rzuca wyjątek (np. `std::runtime_error`), `catch` przechwytuje pasujący typ (najlepiej przez `const&`).\n• **Haczyki na obronie:** kolejność `catch` (od najbardziej szczegółowego do bazy); brak rzucania wyjątków z destruktorów (`noexcept` → grozi `std::terminate`)."
+}
+
+  ]
+}
