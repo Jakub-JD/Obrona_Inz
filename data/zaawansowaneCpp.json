@@ -1,0 +1,41 @@
+{
+  "subject": "Zaawansowane programowanie obiektowe w C++",
+  "cards": [
+    {
+  "id": "adv-01",
+  "q": "Programowanie generyczne w C++ ",
+  "a": "• **Istota:** pisanie funkcji i klas sparametryzowanych typami (`template <typename T>`), instancjonowanych przez kompilator w czasie kompilacji (polimorfizm statyczny, bez `vtable`).\n• **Przykład:** `template <typename T> T max_of(T a, T b) { return (a > b) ? a : b; }`.\n• **Haczyki na obronie:** definicje zwykle w nagłówkach; `typename` bywa wymagane przy zależnych typach; ryzyko *code bloat*."
+},
+{
+  "id": "adv-02",
+  "q": "Wzorzec projektowy RAII w C++",
+  "a": "• **Istota:** związanie czasu życia zasobu (pamięć, plik, mutex, gniazdo) z czasem życia obiektu na stosie.\n• **Mechanizm:** konstruktor przejmuje zasób, destruktor go zwalnia — automatycznie przy wyjściu poza zasięg (*scope*), także podczas rozwijania stosu po wyjątku.\n• **Przykłady w standardzie:** `std::unique_ptr`, `std::shared_ptr`, `std::lock_guard`, `std::fstream`.\n• **Haczyk na obronie:** goły obiekt tymczasowy bez nazwy (np. `std::lock_guard<std::mutex>(mtx);`) niszczy się od razu w tym samym średniku."
+},
+{
+  "id": "adv-03",
+  "q": "Wielodziedziczenie w C++ — wady i zalety",
+  "a": "• **Istota:** dziedziczenie po kilku klasach bazowych jednocześnie.\n• **Zalety:** spełnianie wielu interfejsów/kontraktów, łączenie małych wyspecjalizowanych klas w bogatszy typ.\n• **Wady:** problem diamentu, niejednoznaczność nazw pól/metod, trudniejszy układ pamięci i rzutowania.\n• **Haczyk na obronie:** w praktyce preferuje się kompozycję lub interfejsy (klasy czysto wirtualne) zamiast ciężkich baz ze stanem."
+},
+{
+  "id": "adv-04",
+  "q": "Inteligentne wskaźniki i wyciek pamięci w C++",
+  "a": "Inteligentne wskaźniki to obiekty RAII automatycznie zwalniające zasób spod wskaźnika, gdy nie jest już potrzebny.\n- `unique_ptr` – jeden właściciel, niszczy obiekt gdy właściciel przestaje istnieć.\n- `shared_ptr` – współdzielona własność (licznik referencji), niszczy obiekt po zniknięciu ostatniego właściciela.\n- `weak_ptr` – obserwator bez liczenia do właścicieli (rozbija cykle referencji, np. `std::weak_ptr<T> w = shared;`).\n- Tworzenie: `std::make_unique` / `std::make_shared`.\n- Wyciek pamięci – alokacja na stercie bez zwolnienia i z utratą dostępu."
+},
+
+{
+  "id": "adv-05",
+  "q": "Wyrażenia lambda w C++",
+  "a": "• **Istota:** anonimowy obiekt funkcyjny (*closure*) definiowany w miejscu użycia; składnia: `[przechwytywanie](parametry) -> typ { ciało }`.\n• **Przechwytywanie:** `[]`, `[x]`, `[&x]`, `[=]`, `[&]`, `[this]`, `[*this]` (można łączyć).\n• **Zastosowania:** predykaty/komparatory (np. `std::sort`), callbacki, lokalne funkcje pomocnicze.\n• **Haczyk na obronie:** `[*x]` nie istnieje dla wskaźnika (używa się `[x]`); `[&]`/`[this]` grożą wiszącymi referencjami."
+},
+{
+  "id": "adv-06",
+  "q": "Polimorfizm statyczny i dynamiczny w C++",
+  "a": "Polimorfizm w C++ to wywołanie wspólnego interfejsu dla różnych typów:\n- statyczny – wiązanie podczas kompilowania (szablony `template`, przeciążenia funkcji)\n- dynamiczny – wiązanie podczas runtime (dziedziczenie po klasie z metodami `virtual` i wywołanie przez wskaźnik/referencję typu klasy bazowej na obiekt klasy pochodnej; w runtime wykonuje metodę zależnie od rzeczywistego obiektu)"
+}
+
+
+
+
+
+  ]
+}
