@@ -1,0 +1,73 @@
+{
+  "subject": "Podstawy AI",
+  "cards": [
+    {
+  "id": "ai-01",
+  "q": "Drzewa decyzyjne",
+  "a": "Algorytm uczenia nadzorowanego (klasyfikacja i regresja), który dochodzi do decyzji przez ciąg pytań (reguł if/else). Szuka podziału najbardziej porządkującego dane (np. indeks Giniego, entropia, MSE). Łatwo się przeucza, dlatego stosuje się przycinanie (pruning) oraz zespoły drzew (Random Forest, Gradient Boosting)."
+},
+{
+  "id": "ai-02",
+  "q": "Uczenie nadzorowane i nienadzorowane",
+  "a": "Uczenie nadzorowane: dane z etykietami (kluczem odpowiedzi); model zgaduje, porównujemy wynik z etykietą i korygujemy parametry. Zadania: regresja (liczba) i klasyfikacja (kategoria). Uczenie nienadzorowane: brak etykiet; algorytm sam szuka podobieństw, skupisk (klasteryzacja), redukcji wymiarów lub odstępstw (anomalii)."
+},
+{
+  "id": "ai-03",
+  "q": "Zbiór uczący, zbiór testujący i walidacja krzyżowa",
+  "a": "Zbiór uczący służy do dopasowania parametrów/wag modelu, a zbiór testujący (rozłączny) do końcowej oceny generalizacji. Walidacja krzyżowa (k-fold CV) dzieli dane na k części, uczy model k razy na k-1 częściach i testuje na pozostałej 1, po czym uśrednia wynik, redukując wpływ „szczęśliwego” lub „pechowego” podziału."
+},
+{
+  "id": "ai-04",
+  "q": "Regresja liniowa i nieliniowa",
+  "a": "Regresja to uczenie nadzorowane do przewidywania ciągłej wartości liczbowej. Liniowa modeluje zależność jako prostą lub hiperpłaszczyznę (dopasowaną blisko punktów, niekoniecznie przez nie). Nieliniowa opisuje krzywe i bardziej złożone zależności (np. wielomiany, drzewa, sieci neuronowe)."
+},
+{
+  "id": "ai-05",
+  "q": "Neuron i funkcje aktywacji (ReLU, Sigmoid)",
+  "a": "Neuron liczy sumę ważoną wejść (z biasem) i przepuszcza ją przez funkcję aktywacji, wprowadzając nieliniowość (bez niej sieć działałaby jak model liniowy). ReLU zwraca max(0, x) (warstwy ukryte, ryzyko martwych neuronów), a Sigmoid spłaszcza wynik do (0, 1) (np. prawdopodobieństwo w klasyfikacji binarnej, ryzyko zanikania gradientu)."
+},
+{
+  "id": "ai-06",
+  "q": "Neuron McCullocha-Pittsa",
+  "a": "Pierwszy matematyczny model sztucznego neuronu (1943), podejmujący binarną decyzję (0/1) na podstawie binarnych wejść. Wejście pobudzające podnosi sumę sygnałów, a wejście hamujące ma priorytet (choć jedno ustawione na 1 wymusza wynik 0). Brak uczenia się, wag i biasu — progi/reguły ustala się ręcznie do realizacji funkcji logicznych."
+},
+{
+  "id": "ai-07",
+  "q": "Perceptron",
+  "a": "Pierwszy model sztucznego neuronu zdolny do uczenia się wag z danych. Liczy sumę ważoną wejść (z biasem); jeśli wynik >= 0 zwraca 1, w przeciwnym razie 0. Po predykcji porównuje wynik z etykietą i koryguje wagi, aby zmniejszyć błąd (klasyfikator liniowy, bez XOR)."
+},
+{
+  "id": "ai-08",
+  "q": "kNN i miary prawdopodobieństwa",
+  "a": "kNN (k najbliższych sąsiadów) to algorytm leniwy: szuka k najbliższych punktów ze zbioru uczącego i decyduje na podstawie ich etykiet (większość w klasyfikacji, średnia/mediana w regresji; wymaga skalowania cech). Miary prawdopodobieństwa określają szacowanie szans klas oraz niepewność/kalibrację predykcji."
+},
+{
+  "id": "ai-10",
+  "q": "Tablica pomyłek (macierz konfuzji) i miary jakości klasyfikacji",
+  "a": "Zestawienie rzeczywistych etykiet z predykcjami klasyfikatora (TP, TN, FP, FN), pokazujące liczbę trafień i rodzaj błędów. Główne miary: accuracy (jak często miał rację), precision (jaki odsetek oznaczonych jako pozytywne faktycznie taki jest), recall/czułość (ile realnie pozytywnych wyłapał) oraz F1-score (kompromis precision i recall)."
+},
+{
+  "id": "ai-11",
+  "q": "Test Turinga",
+  "a": "Eksperyment myślowy Alana Turinga (1950) z udziałem sędziego, człowieka i maszyny (zwykle przez kanał tekstowy). Jeśli sędzia nie potrafi rzetelnie odróżnić odpowiedzi człowieka od maszyny, można mówić o behawioralnym przejawie inteligencji — bez dowodu na prawdziwe rozumienie czy świadomość (kontrargument: chiński pokój)."
+},
+{
+  "id": "ai-12",
+  "q": "Maszyny wektorów nośnych (SVM)",
+  "a": "Algorytm uczenia nadzorowanego, który szuka hiperpłaszczyzny rozdzielającej klasy z możliwie największym marginesem. Położenie granicy wyznaczają wektory nośne; soft margin (C) dopuszcza wyjątki, a funkcje jądrowe (kernel trick) umożliwiają podziały nieliniowe."
+},
+{
+  "id": "ai-13",
+  "q": "Drzewa decyzyjne: indeks Giniego i entropia",
+  "a": "Algorytm uczenia nadzorowanego podejmujący decyzje przez ciąg pytań (reguł podziału). Indeks/nieczystość Giniego oraz entropia mierzą wymieszanie klas w węźle; drzewo wybiera podział dający najczystsze grupy (największy spadek nieczystości / przyrost informacji)."
+},
+{
+  "id": "ai-14",
+  "q": "Sieci neuronowe: warstwy, sieć jednokierunkowa i metody uczenia",
+  "a": "Układ sztucznych neuronów w warstwach: wejściowej (dane), ukrytych (nieliniowe przekształcenia) i wyjściowej (brak aktywacji/regresja, sigmoid/binarna, softmax/wieloklasowa). Sieć jednokierunkowa przesyła sygnał tylko w przód. Uczenie nadzorowane używa par (X, y), nienadzorowane to m.in. grupowanie. Propagacja wsteczna liczy gradienty błędu wstecz, a optymalizator aktualizuje wagi."
+}
+
+
+
+  ]
+}

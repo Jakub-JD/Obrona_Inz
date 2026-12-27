@@ -1,0 +1,102 @@
+{
+  "subject": "Sieci",
+  "cards": [
+    {
+  "id": "net-01",
+  "q": "NAT a mostkowanie (Bridged) w VirtualBox",
+  "a": "NAT ukrywa maszynę wirtualną za adresem IP hosta (wirtualna podsieć VirtualBoxa); ruch wychodzący działa, ale z zewnątrz potrzebne jest przekierowanie portów. Mostkowanie (Bridged) wpina VM bezpośrednio w sieć lokalną hosta jako osobny komputer (własny IP w LAN, pełny dostęp dwukierunkowy, o ile pozwala na to sieć)."
+},
+{
+  "id": "net-02",
+  "q": "DHCP",
+  "a": "Protokół (UDP, porty 67/68) do dynamicznego, automatycznego przydzielania konfiguracji sieciowej urządzeniom w sieci (IP, maska, brama domyślna, DNS) w ramach dzierżawy (lease time), bez ręcznego wpisywania. Wymiana przebiega w cyklu DORA (Discover, Offer, Request, Acknowledge)."
+},
+{
+  "id": "net-03",
+  "q": "NAT i PAT",
+  "a": "NAT (translacja adresów) to mechanizm podmieniający adresy IP w nagłówkach pakietów, pozwalający wielu urządzeniom korzystać z jednego publicznego IP (oszczędność puli IPv4) oraz ukrywający topologię LAN. PAT (NAT overload) to odmiana NAT, w której router rozróżnia poszczególne sesje/połączenia po numerach portów."
+},
+{
+  "id": "net-04",
+  "q": "Routing statyczny i dynamiczny",
+  "a": "Dwa sposoby budowania tablicy routingu (określania, jak i dokąd kierować pakiety). Routing statyczny: wpisy dodawane ręcznie przez administratora; brak narzutu, ale brak reakcji na awarię łącza. Routing dynamiczny: routery wymieniają informacje o topologii za pomocą protokołów (np. RIP, OSPF, BGP) i same przeliczają trasy."
+},
+{
+  "id": "net-05",
+  "q": "Tablica routingu",
+  "a": "Zestaw reguł określających, dokąd kierować pakiety. Typowy wpis zawiera: prefiks sieci i maskę (CIDR), następny skok (next-hop), interfejs wyjściowy, pochodzenie (np. connected, static, OSPF), wiarygodność źródła (AD) oraz metrykę. Wybór trasy opiera się na najdłuższym dopasowaniu (Longest Prefix Match)."
+},
+{
+  "id": "net-06",
+  "q": "Adres MAC i jego struktura",
+  "a": "Unikalny identyfikator sprzętowy interfejsu sieciowego działający w 2. warstwie OSI (łącza danych). Ma 48 bitów (6 bajtów) zapisanych szesnastkowo (pierwsze 24 bity to OUI producenta, kolejne 24 bity to identyfikator urządzenia). Służy do dostarczania ramek do właściwego hosta w tej samej sieci lokalnej (LAN)."
+},
+{
+  "id": "net-07",
+  "q": "Model ISO/OSI",
+  "a": "7-warstwowy model referencyjny komunikacji sieciowej: 1. Fizyczna (bity), 2. Łącza danych (ramka, MAC, switch), 3. Sieciowa (pakiet, IP, routing), 4. Transportowa (segment/datagram, TCP/UDP, porty), 5. Sesji (dialog/synchronizacja), 6. Prezentacji (formatowanie, kompresja, szyfrowanie), 7. Aplikacji (interfejs dla programów, np. HTTP, FTP, DNS)."
+},
+{
+  "id": "net-08",
+  "q": "Charakterystyka warstwy sieciowej (L3 OSI)",
+  "a": "Odpowiada za przekazywanie pakietów między różnymi sieciami (urządzenie: router). Jej PDU to pakiet. Główne zadania: adresowanie logiczne (IPv4/IPv6), routing (wybór tras) i przekazywanie (forwarding z korektą TTL/Hop Limit). Działa w modelu best-effort — bez gwarancji dostarczenia."
+},
+{
+  "id": "net-09",
+  "q": "Adresacja urządzeń sieciowych warstwy 2 i 3",
+  "a": "Warstwa 3 (sieciowa): adresowanie logiczne IPv4/IPv6 i pakiety — routing między sieciami (zwykle stałe end-to-end, chyba że działa NAT). Warstwa 2 (łącza danych): adresowanie fizyczne/sprzętowe MAC i ramki — dostarczanie w obrębie LAN (przepisywane na każdym przeskoku przez router)."
+},
+{
+  "id": "net-10",
+  "q": "Rodzina standardów IEEE 802.1 i IEEE 802.3",
+  "a": "IEEE 802.1: reguły zarządzania, topologii i bezpieczeństwa przełączników/mostów (m.in. 802.1Q VLAN, STP/RSTP, 802.1X). IEEE 802.3: Ethernet — warstwa fizyczna i podwarstwa MAC, określająca ramki, media oraz prędkości przesyłu (a także PoE)."
+},
+{
+  "id": "net-11",
+  "q": "Protokoły warstwy transportowej (TCP i UDP)",
+  "a": "TCP (segment): połączeniowy, niezawodny i bezstratny — dane mają numery sekwencyjne, retransmisje, potwierdzenia (ACK) oraz kontrolę przepływu/przeciążenia. UDP (datagram): bezpołączeniowy, bez gwarancji dostarczenia i kolejności, ale z mniejszym narzutem i niższym opóźnieniem (np. wideo/audio, VoIP, DNS, gry)."
+},
+{
+  "id": "net-12",
+  "q": "Podstawy bezpieczeństwa w sieciach (triada CIA)",
+  "a": "Poufność: dostęp do danych mają tylko uprawnione podmioty (np. szyfrowanie, TLS/VPN). Integralność: dane nie zostały niepostrzeżenie zmodyfikowane (np. HMAC, podpisy cyfrowe). Dostępność: sieci i usługi działają wtedy, gdy są potrzebne (np. redundancja, ochrona przed DDoS)."
+},
+{
+  "id": "net-13",
+  "q": "Kierunki rozwoju lokalnych sieci komputerowych",
+  "a": "Rozwój LAN zmierza w stronę wyższych przepustowości (multi-gigabit, światłowód, Wi-Fi 6/6E/7, PoE), automatyzacji zarządzania (SDN, kontrolery, ZTP, telemetria) oraz głębszej segmentacji i kontroli dostępu (Zero Trust, 802.1X, MACsec)."
+},
+{
+  "id": "net-14",
+  "q": "Adres IPv4 i maska sieciowa",
+  "a": "IPv4 to 32-bitowy adres logiczny zapisywany dziesiętnie w 4 oktetach (np. 192.168.1.10). Maska sieciowa również ma 32 bity (lub zapis CIDR, np. /24) i rozdziela adres na część sieciową oraz część hosta — pozwala wyznaczyć podsieć, sprawdzić lokalność celu i dzielić sieć na podsieci."
+},
+{
+  "id": "net-15",
+  "q": "Różnice między IPv4 a IPv6",
+  "a": "IPv4: 32 bity, 4 grupy (oktety) w systemie dziesiętnym (np. 192.168.1.10), zwykle z NAT i DHCP. IPv6: 128 bitów, 8 grup po 16 bitów w systemie szesnastkowym (hex), z możliwością jednokrotnego zastąpienia ciągu zer przez :: (np. 2001:db8::1), bez broadcastu (multicast/NDP) i bez konieczności stosowania NAT."
+},
+{
+  "id": "net-16",
+  "q": "Adresowanie IP",
+  "a": "Logiczna identyfikacja interfejsów sieciowych w 3. warstwie OSI (część sieciowa + hostowa) do kierowania pakietów między podsieciami i w internecie. Typy: publiczne (globalnie rutowalne), prywatne (RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), specjalne (m.in. loopback 127.0.0.0/8, link-local 169.254.0.0/16); przydział: statyczny lub dynamiczny (DHCP)."
+},
+{
+  "id": "net-17",
+  "q": "Sieć komputerowa – definicja",
+  "a": "Zbiór połączonych węzłów (przewodowo lub bezprzewodowo) wymieniających dane i współdzielących zasoby według ustalonych protokołów. Ma określoną topologię (fizyczną i logiczną), węzły końcowe (hosty) oraz urządzenia pośredniczące (np. switch, router, AP)."
+},
+{
+  "id": "net-18",
+  "q": "Przełącznik sieciowy (switch)",
+  "a": "Urządzenie warstwy 2 OSI łączące hosty w sieci LAN i przekazujące ramki na podstawie tablicy adresów MAC (uczenie, przekazywanie, zalewanie). Domyślnie tworzy jedną domenę rozgłoszeniową (separacja przez VLAN-y lub routing L3)."
+},
+{
+  "id": "net-19",
+  "q": "Protokoły usług sieciowych (DNS, poczta, SSH, RDP, VNC, FTP)",
+  "a": "DNS: tłumaczy nazwy domenowe na IP. SMTP: wysyłanie poczty; POP3/IMAP: odbieranie poczty (IMAP lepiej synchronizuje foldery na wielu urządzeniach). SSH: szyfrowany terminal zdalny (hasło lub klucze). RDP/VNC: zdalny pulpit (RDP głównie Windows; VNC niezależny od OS, często tunelowany). FTP: przesyłanie plików (bezpieczniejsze odpowiedniki: SFTP, FTPS)."
+}
+
+
+  ]
+}

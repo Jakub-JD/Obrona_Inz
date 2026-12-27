@@ -1,0 +1,211 @@
+{
+  "subject": "Grafika",
+  "cards": [
+{
+  "id": "gfx-01",
+  "q": "Przetwarzanie kontekstowe w grafice rastrowej",
+  "a": "Modyfikacja piksela zależy nie tylko od niego samego, lecz także od wartości pikseli w jego otoczeniu (np. przez maskę/jądro splotu).\n- Rozmycie – uśrednianie/mieszanie pikseli w sąsiedztwie.\n- Wyostrzenie – wzmacnianie różnic między pikselem a sąsiedztwem (podkreślanie konturów)."
+},
+{
+  "id": "gfx-02",
+  "q": "Rendering i bufor Z w grafice komputerowej",
+  "a": "Rendering to proces zamiany opisu sceny 3D (materiały, światła, kamera, geometria) na obraz 2D.\nBufor Z – pomocnicza tablica o wymiarach ekranu przechowująca odległość najbliższego wyrenderowanego fragmentu dla każdego piksela (używana do testu głębi i rozwiązywania zasłaniania)."
+},
+
+{
+  "id": "gfx-03",
+  "q": "Różnica między grafiką rastrową a wektorową",
+  "a": "Grafika rastrowa opisuje obraz jako siatkę pikseli zależną od rozdzielczości.\nGrafika wektorowa przedstawia go jako obiekty geometryczne zapisane wzorami matematycznymi (niezależne od rozdzielczości, np. SVG)."
+},
+{
+  "id": "gfx-04",
+  "q": "Tablica LUT (Lookup Table)",
+  "a": "Wstępnie obliczona tablica mapująca wartości wejściowe na wyjściowe zamiast liczyć funkcję dla każdego piksela.\n- 1D LUT – osobna tablica dla każdego kanału koloru.\n- 3D LUT – siatka mapująca trójkę (R, G, B) naraz (z interpolacją).\n- Przykłady: negatyw LUT[i] = 255 - i, rozjaśnienie LUT[i] = min(i + 50, 255)."
+},
+{
+  "id": "gfx-05",
+  "q": "Teksturowanie 3D i typy tekstur",
+  "a": "Nakładanie obrazów lub danych na powierzchnię siatki 3D przez mapowanie UV (wierzchołki mają współrzędne wskazujące miejsce na teksturze).\n- Tekstury obrazowe (np. albedo/diffuse) – pliki graficzne nakładane na obiekt (kolor bazowy).\n- Roughness – określa chropowatość i połysk powierzchni.\n- Normal map – udaje nierówności (kierunki normalnych zakodowane w RGB) bez dokładania geometrii."
+},
+{
+  "id": "gfx-06",
+  "q": "Histogram obrazu",
+  "a": "Wykres słupkowy pokazujący rozkład jasności (lub kanałów) pikseli — ile pikseli ma daną wartość (np. słupki po prawej = obraz jasny, po lewej = ciemny, bez informacji o położeniu pikseli)."
+},
+{
+  "id": "gfx-07",
+  "q": "Rozdzielczość obrazu rastrowego",
+  "a": "Liczba pikseli tworzących obraz, podawana jako szerokość × wysokość (np. 1920×1080 px). Gęstość na cal (PPI/DPI) dotyczy wyświetlania lub druku, a nie samego rozmiaru pliku."
+},
+{
+  "id": "gfx-08",
+  "q": "Przekształcenie bezkontekstowe (punktowe) w grafice rastrowej",
+  "a": "Modyfikacja piksela zależy wyłącznie od jego własnej wartości, a nie od sąsiadów.\n- Jasność i kontrast.\n- Negatyw.\n- Ręczna zmiana piksela (np. kolorowanie)."
+},
+{
+  "id": "gfx-09",
+  "q": "Rozmiar obrazu a wymiar płótna w GIMP-ie",
+  "a": "Rozmiar obrazu (skalowanie) – wymiar całego obszaru wraz z zawartością (po zmianie piksele skalują się razem z obszarem).\nWymiar płótna – rozmiar obszaru roboczego bez skalowania pikseli (po zmianie grafika zostaje w tej samej skali, tylko ewentualnie przycięta lub na większym płótnie)."
+},
+{
+  "id": "gfx-10",
+  "q": "Modele kolorów (RGB i CMYK)",
+  "a": "RGB – addytywny (ekran): zaczynamy od ciemności i dodajemy światło (R, G, B); suma daje biel.\nCMYK (Cyan, Magenta, Yellow, Key/Black) – subtraktywny (druk): zaczynamy od bieli kartki i dodając farby pochłaniamy światło; suma zmierza do czerni."
+},
+{
+  "id": "gfx-11",
+  "q": "Podstawowe elementy grafiki 3D",
+  "a": "- Geometria – zbiór wierzchołków, krawędzi i ścian określający kształt.\n- Materiał – opis, jak powierzchnia odbija, rozprasza lub przepuszcza światło.\n- Teksturowanie – nakładanie map/obrazów (np. przez UV) na powierzchnię.\n- Oświetlenie i cienie – źródła światła i mechanizmy cieniowania sceny.\n- Kamera – punkt widzenia i rzutowanie (np. perspektywiczne) na ekran."
+},
+{
+  "id": "gfx-12",
+  "q": "Interpolacja biliniowa (dwuliniowa)",
+  "a": "Wylicza wartość w punkcie między pikselami na podstawie 4 najbliższych sąsiadów — im bliżej dany sąsiad leży, tym większy ma wpływ (dwa kroki interpolacji liniowej: poziomo i pionowo).\n- Skalowanie obrazów.\n- Obrót."
+},
+{
+  "id": "gfx-13",
+  "q": "Antyaliasing",
+  "a": "Technika wygładzania krawędzi (usuwania schodków) — zamiast ostrego przejścia miesza kolory sąsiednich/granicznych pikseli, dając płynniejszy efekt (np. przez próbkowanie podpikselowe lub post-processing)."
+},
+{
+  "id": "gfx-14",
+  "q": "Kompresja LZW",
+  "a": "Bezstratny algorytm kompresji słownikowej — buduje słownik z najdłuższych powtarzających się ciągów i zastępuje je indeksem słownika (często używany m.in. w GIF/TIFF, z odtwarzaniem słownika w locie)."
+},
+{
+  "id": "gfx-15",
+  "q": "Przekształcenia afiniczne obiektów 3D",
+  "a": "Przekształcenie w 3D zachowujące współliniowość (proste), równoległość i stosunek długości odcinków na jednej prostej.\n- Zmiana położenia (translacja).\n- Pochylenie / ścinanie (shear).\n- Obrót.\n- Skalowanie."
+},
+{
+  "id": "gfx-16",
+  "q": "Współrzędne jednorodne",
+  "a": "Zapis punktu z dodatkową składową (x, y, z, w). Czwarta współrzędna pozwala zapisać przesunięcie i perspektywę jako mnożenie macierzy, a powrót do zwykłych współrzędnych robi się przez podzielenie (x, y, z) przez w."
+},
+{
+  "id": "gfx-17",
+  "q": "Konwolucja (splot) w przetwarzaniu kontekstowym",
+  "a": "Obliczenie nowej wartości piksela jako sumy ważonej jego i sąsiadów (przesuwamy maskę/jądro, np. 3×3 lub 5×5, mnożymy piksele przez wagi, sumujemy i normalizujemy przez sumę wag, gdy jest niezerowa)."
+},
+{
+  "id": "gfx-18",
+  "q": "Metoda kompresji RLE",
+  "a": "Kodowanie długości serii (Run-Length Encoding) — bezstratny algorytm, który zastępuje ciągi powtarzających się sąsiednich wartości parą (liczba powtórzeń, wartość), np. AAAAABBBCC -> 5A3B2C."
+},
+{
+  "id": "gfx-19",
+  "q": "Algorytm Bresenhama rysowania odcinków",
+  "a": "Algorytm rasteryzacji odcinka na arytmetyce całkowitej (bez zmiennych zmiennoprzecinkowych i dzielenia w pętli). W każdym kroku wybiera jeden z dwóch sąsiednich pikseli na podstawie znaku zmiennej decyzyjnej — w bazowym przypadku (x + 1, y) lub (x + 1, y + 1), a dla innych kierunków używa znaków kroku sx/sy i zamiany osi wiodącej."
+},
+{
+  "id": "gfx-42",
+  "q": "Algorytm de Casteljau",
+  "a": "Algorytm wyznaczania krzywej Béziera przez wielokrotną interpolację liniową (szacowanie wartości pośredniej między punktami). Łączy się punkty kontrolne odcinkami, zaznacza punkt w tej samej proporcji t (0–1), powtarza aż zostanie jeden punkt na krzywej i zmienia t, aby uzyskać całą krzywą."
+},
+{
+  "id": "gfx-21",
+  "q": "Algorytm wypełniania flood-fill i jego wady",
+  "a": "Algorytm wypełniania spójnego obszaru w obrazie rastrowym, dopóki spełniony jest warunek ciągłości (np. kolor odpowiada kolorowi początkowemu). Wady: przepełnienie stosu przy dużych obszarach dla wersji rekurencyjnej oraz wielokrotne sprawdzanie/odwiedzanie tych samych pikseli (do tego wrażliwość na antyaliasing)."
+},
+{
+  "id": "gfx-22",
+  "q": "Modelowanie CSG obiektów 3D",
+  "a": "Tworzenie złożonych brył przez łączenie prostych kształtów (kula, sześcian, walec, stożek) za pomocą operacji booleowskich (zwykle w formie drzewa CSG): suma/unia (łączenie objętości), różnica (wycięcie z bryły A części wspólnej z bryłą B — nieprzemienna) oraz część wspólna (obszar należący do obu brył)."
+},
+{
+  "id": "gfx-23",
+  "q": "Bryła widzenia w rzutowaniu perspektywicznym",
+  "a": "Obszar widoczny przez kamerę i podlegający renderowaniu w kształcie ściętego ostrosłupa (ograniczonego 6 płaszczyznami, w tym near i far — im bliżej kamery, tym węższy)."
+},
+{
+  "id": "gfx-24",
+  "q": "Model oświetlenia Phonga obiektów 3D",
+  "a": "Lokalny model oświetlenia liczący jasność punktu jako sumę trzech składowych: otoczenia (ambient — bazowe podświetlenie), rozproszenia (diffuse — zależne od kąta światła do normalnej, buduje bryłę) oraz odbicia kierunkowego (specular — blask zależny od kamery i połysku)."
+},
+{
+  "id": "gfx-25",
+  "q": "Metoda śledzenia promieni (ray tracing)",
+  "a": "Technika renderowania, w której promień wychodzi z kamery przez piksel w głąb sceny (nie liczymy promieni poza kadrem), a z punktu trafienia wysyła się promienie cieniowe do źródeł światła — sprawdzając cień — oraz wtórne (odbicia, załamania)."
+},
+{
+  "id": "gfx-26",
+  "q": "Cechy współrzędnych UV w teksturowaniu 3D",
+  "a": "Dwuwymiarowe współrzędne przypisane do wierzchołków siatki 3D określające, który punkt tekstury 2D trafia na powierzchnię. Są znormalizowane (niezależne od rozdzielczości tekstury), interpolowane po trójkątach, a jeden model może mieć wiele zestawów UV."
+},
+{
+  "id": "gfx-27",
+  "q": "Co to jest i do czego służy MIP-mapping",
+  "a": "Technika tworzenia piramidy coraz mniejszych kopii tekstury (każdy wymiar o połowę mniejszy), z której GPU dobiera poziom do skali obiektu na ekranie. Eliminuje aliasing/migotanie i poprawia cache, kosztem większego zużycia pamięci (ok. 1/3 rozmiaru tekstury)."
+},
+{
+  "id": "gfx-28",
+  "q": "Do czego służy normal-mapa",
+  "a": "Tekstura przechowująca wektory normalne do symulowania drobnych detali i nierówności bez dodawania trójkątów — określa kierunek normalnych (jak ma odbijać się światło), nie zmieniając sylwetki obiektu."
+},
+{
+  "id": "gfx-29",
+  "q": "Environment mapping (mapowanie otoczenia)",
+  "a": "Technika przybliżania odbić otoczenia z tekstury: liczy się kierunek odbicia i pobiera odpowiadający mu fragment mapy. Warianty: cubemap (6 ścian sześcianu), panorama 360° (np. equirectangular) oraz sphere mapping (odbicie w kuli). Ograniczenia: brak paralaksy i samoodbić."
+},
+{
+  "id": "gfx-30",
+  "q": "Operacje na siatkach 3D",
+  "a": "Siatka 3D składa się z wierzchołków, krawędzi i ścian. Główne operacje: transformacje (przesunięcie, obrót, skalowanie), podział/wygładzanie (subdivision/smoothing), decymacja (zmniejszanie liczby ścian pod LOD) oraz operacje booleowskie (suma, różnica, część wspólna)."
+},
+{
+  "id": "gfx-31",
+  "q": "Podstawowe pojęcia w grafice 2D",
+  "a": "Podział na grafikę rastrową (piksele, zależna od rozdzielczości) i wektorową (krzywe/kształty, skalowalna), układy współrzędnych (np. ekranowy z osią Y w dół), transformacje 2D (przesunięcie, skalowanie, obrót — nieprzemienne) oraz kanał alfa (przezroczystość i mieszanie warstw)."
+},
+{
+  "id": "gfx-32",
+  "q": "Model siatkowy w grafice 3D",
+  "a": "Reprezentacja powierzchni za pomocą wielokątów (zwykle trójkątów lub czworokątów), złożona z wierzchołków, krawędzi i ścian oraz atrybutów (np. współrzędne UV, wektory normalne określające orientację powierzchni pod oświetlenie i culling)."
+},
+{
+  "id": "gfx-33",
+  "q": "Materiał a tekstura",
+  "a": "Materiał to zestaw reguł i parametrów (shader) opisujący, jak powierzchnia reaguje na światło. Tekstura to dane dostarczane do materiału, określające gdzie i jak poszczególne cechy mają się zmieniać na powierzchni."
+},
+{
+  "id": "gfx-34",
+  "q": "Rodzaje cieniowania w 3D",
+  "a": "Flat (płaskie): stałe oświetlenie dla całego trójkąta. Gouraud: liczy światło w wierzchołkach i interpoluje kolory po wnętrzu. Phong: interpoluje wektory normalne i liczy oświetlenie dla każdego piksela/fragmentu (najlepsze odblaski, wyższy koszt)."
+},
+{
+  "id": "gfx-35",
+  "q": "Co to jest piksel",
+  "a": "Najmniejsza adresowalna jednostka obrazu rastrowego — pojedyncza próbka o współrzędnych (x, y), kolorze (np. RGB) i opcjonalnie przezroczystości (kanał alfa)."
+},
+{
+  "id": "gfx-36",
+  "q": "Palety barw",
+  "a": "Zestawy kolorów określające, jakie barwy mogą pojawić się na obrazie (w grafice indeksowanej także tablica CLUT). RGB (addytywny, ekrany) — im więcej światła, tym jaśniej; CMYK (subtraktywny, druk) — im więcej tuszu, tym ciemniej."
+},
+{
+  "id": "gfx-37",
+  "q": "Rzutowania w grafice 3D",
+  "a": "Przenoszenie sceny 3D na płaski obraz 2D. Perspektywiczne: promienie zbiegają się w punkcie kamery, dalsze obiekty są mniejsze, linie równoległe zbiegają się w oddali. Równoległe: promienie są równoległe, linie pozostają równoległe, a rozmiary nie zależą od odległości."
+},
+{
+  "id": "gfx-38",
+  "q": "Interpolacja obrazu rastrowego",
+  "a": "Obliczanie nowych wartości pikseli na podstawie sąsiednich (np. przy skalowaniu czy obrocie): najbliższy sąsiad lub interpolacja dwuliniowa (ważona średnia 4 pikseli). Różnica: interpolacja wyznacza wartość w punkcie, a konwolucja filtruje/przekształca obraz jądrem po sąsiedztwie."
+},
+{
+  "id": "gfx-39",
+  "q": "Kompresja stratna i bezstratna",
+  "a": "Zmniejszenie rozmiaru pliku. Bezstratna (np. RLE, LZW): po dekompresji dokładnie te same dane co na wejściu. Stratna: usuwa informacje uznane za mniej istotne, znacznie bardziej zmniejszając rozmiar kosztem jakości (ryzyko artefaktów przy ponownym zapisie)."
+},
+{
+  "id": "gfx-40",
+  "q": "Przegląd narzędzi do obróbki grafiki 2D (rastrowa i wektorowa)",
+  "a": "Rastrowa: GIMP — darmowy edytor do pracy na pikselach (retusz zdjęć, warstwy, maski, filtry, historia zmian; format XCF). Wektorowa: Inkscape — darmowy edytor oparty na krzywych i kształtach matematycznych (logo, ikony, ilustracje skalowalne bez utraty jakości; format SVG)."
+},
+{
+  "id": "gfx-41",
+  "q": "Przegląd narzędzi do grafiki 3D",
+  "a": "Służą do tworzenia modeli 3D, animacji, renderowanych grafik i filmów w oparciu o siatkę (wierzchołki, krawędzie, ściany), operacje boolowskie, tekstury i materiały. Przykład: Blender (open-source, natywny format .blend, silniki renderujące Cycles i Eevee)."
+}
+  ]
+}

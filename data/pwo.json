@@ -1,0 +1,43 @@
+{
+  "subject": "Procesy wytwarzania oprogramowania",
+  "cards": [
+{
+  "id": "se-01",
+  "q": "SOLID",
+  "a": "Pięć zasad OOP: SRP (jedna odpowiedzialność/powód zmiany), OCP (otwarte na rozszerzenia, zamknięte na modyfikacje), LSP (obiekt klasy pochodnej może zastąpić klasę bazową bez psucia logiki), ISP (małe, wyspecjalizowane interfejsy), DIP (moduły wysokiego i niskiego poziomu zależą od abstrakcji, nie od konkretów)."
+},
+{
+  "id": "se-02",
+  "q": "Przepływ danych i operacje na gałęziach w Git",
+  "a": "Przepływ danych: katalog roboczy (working directory) -> poczekalnia (staging/index, git add) -> lokalne repozytorium (git commit) -> zdalne repozytorium (fetch/pull/push). Operacje na gałęziach: tworzenie, usuwanie, pobieranie, wypychanie oraz scalanie (fast-forward, merge commit lub rebase)."
+},
+{
+  "id": "se-03",
+  "q": "Zasada DRY",
+  "a": "DRY (Don't Repeat Yourself) zaleca unikanie powielania tej samej logiki lub reguły w wielu miejscach — wspólne zachowanie wydziela się do jednego źródła, co zmniejsza ryzyko błędów przy zmianach. Wymaga rozsądku, by nie tworzyć sztucznych abstrakcji."
+},
+{
+  "id": "se-04",
+  "q": "Idea pisania testów jednostkowych",
+  "a": "Automatyczne testy sprawdzające działanie pojedynczej, izolowanej części kodu (np. metody lub klasy), aby wcześnie wyłapywać błędy na podstawowych operacjach, dawać szybką informację zwrotną i bezpiecznie refaktoryzować system."
+},
+{
+  "id": "se-05",
+  "q": "Ciągła integracja, ciągłe wdrażanie i ciągłe udoskonalanie (CI/CD)",
+  "a": "CI: częste łączenie kodu z automatyczną weryfikacją (build, testy). CD: automatyczne przygotowanie i wdrażanie artefaktu na środowiska docelowe (delivery vs deployment). Ciągłe udoskonalanie: pętla feedbacku po wdrożeniu (logi, metryki, refaktor, poprawa procesu i wydajności)."
+},
+{
+  "id": "se-06",
+  "q": "Różnica między gałęzią główną (main/master) a pozostałymi gałęziami w Git",
+  "a": "Technicznie nie ma różnicy — każda gałąź to wskaźnik na commit. Różnica jest procesowa: main/master traktuje się jako stabilną, gotową wersję kodu (często chronioną PR-ami i CI), a pozostałe gałęzie służą do izolowanej pracy nad funkcjami lub poprawkami."
+},
+{
+  "id": "se-07",
+  "q": "Metodyka Scrum w porównaniu do Waterfall",
+  "a": "Scrum (Agile): praca w krótkich, powtarzalnych sprintach (planowanie, wytwarzanie, testy, przegląd), gdzie produkt powstaje przyrostowo, a role to Product Owner, Scrum Master i Developers. Waterfall: liniowe tworzenie produktu etapami (wymagania -> projekt -> kodowanie -> testy -> wdrożenie), przy stabilnych wymaganiach."
+}
+
+
+
+  ]
+}

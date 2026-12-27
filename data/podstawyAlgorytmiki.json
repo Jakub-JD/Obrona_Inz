@@ -1,0 +1,151 @@
+{
+  "subject": "Podstawy algorytmiki",
+  "cards": [
+   {
+  "id": "alg-01",
+  "q": "Algorytmy siłowe (brute force)",
+  "a": "Podejście polegające na systematycznym sprawdzaniu kolejnych kandydatów, aż znajdziemy rozwiązanie. Proste w implementacji i pewne, ale zwykle wolne. Przykłady: naiwne wyszukiwanie wzorca w tekście (znak po znaku), łamanie hasła."
+},
+{
+  "id": "alg-02",
+  "q": "Algorytm flagi polskiej i francuskiej",
+  "a": "Algorytmy podziału tablicy w miejscu (bez dodatkowej tablicy), w jednym przejściu O(n) i pamięci O(1). Flaga polska (2 grupy, np. podział w Quicksort): dwa wskaźniki z początku i końca idą ku sobie, zamieniając elementy stojące nie po swojej stronie. Flaga francuska (3 grupy): trzy wskaźniki (low, mid = 0, high = n-1); mid idzie w stronę high — dla 1. grupy zamiana z low i oba w górę, dla środkowej samo mid++, dla 3. grupy zamiana z high i tylko high--."
+},
+{
+  "id": "alg-03",
+  "q": "Algorytm Euklidesa i jego implementacja",
+  "a": "Wyznaczanie NWD dwóch liczb całkowitych z zależności NWD(a, b) = NWD(b, a mod b). Dopóki b != 0 liczymy r = a % b, a = b, b = r; po zakończeniu (gdy b == 0) zwracamy a. Złożoność O(log(min(a, b)))."
+},
+{
+  "id": "alg-04",
+  "q": "Algorytmy wyszukiwania elementu w zbiorze",
+  "a": "Liniowy: sprawdza po kolei każdy element, O(n). Binarny: dla posortowanych danych dzieli przedział na pół i porównuje z kluczem, O(log n). Drzewo BST: idzie w lewo dla mniejszych lub w prawo dla większych; średnio O(log n), ale w pesymistycznym (niezbalansowanym) przypadku O(n)."
+},
+{
+  "id": "alg-05",
+  "q": "Drzewo BST i działania na nich",
+  "a": "Drzewo binarne uporządkowane: lewe poddrzewo ma klucze mniejsze, prawe większe; na górze jest korzeń. Operacje: wyszukiwanie, wstawianie (schodzenie lewo/prawo do wolnego miejsca), min/max (skrajnie w lewo/prawo), usuwanie: (1) liść — odpinamy, (2) 1 dziecko — podpinamy je do rodzica, (3) 2 dzieci — podmieniamy na następnik in-order (min z prawego) lub poprzednik (max z lewego) i usuwamy go."
+},
+{
+  "id": "alg-06",
+  "q": "Algorytmy sortowania i ich złożoność",
+  "a": "Bubble Sort (O(n)/O(n^2)/O(n^2)): zamienia sąsiednie elementy w złej kolejności aż do przejścia bez zamian (lub n-1 przebiegów). Selection Sort (O(n^2)/O(n^2)/O(n^2)): szuka minimum w nieposortowanej części i zamienia z jej początkiem. Insertion Sort (O(n)/O(n^2)/O(n^2)): przesuwa elementy w prawo w posortowanej części i wstawia kolejny element. Merge Sort (O(n log n) w każdym przypadku): dziel i zwyciężaj — dzieli do 1-elementowych części i scala posortowane zbiory. Quick Sort (O(n log n)/O(n log n)/O(n^2)): dziel i zwyciężaj — podział względem pivota (Lomuto) i rekurencja na lewy oraz prawy podzbiór."
+},
+{
+  "id": "alg-07",
+  "q": "Algorytmy wyszukiwania wzorca w tekście",
+  "a": "Określają, czy i gdzie w tekście występuje podciąg. Naiwny: przesuwa wzorzec o 1 w prawo i porównuje znak po znaku, O(n*m). Karpa-Rabina: liczy hasz wzorca i pierwszego okna (z wagami pozycyjnymi, by odróżniać kolejność znaków, i modulo by nie przepełnić liczby), porównuje hasze, a przy równości weryfikuje znaki (kolizje); dalej przesuwa okno kroczącym haszem (usuwa stary znak, dodaje nowy). Średnio O(n+m), najgorzej O(n*m). Warto też kojarzyć KMP (gwarantowane O(n+m)) i Boyer-Moore."
+},
+{
+  "id": "alg-08",
+  "q": "Algorytm Karpa-Rabina",
+  "a": "Wyszukuje wzorzec w tekście, porównując najpierw hasze zamiast napisów. Liczy hash wzorca i pierwszego okna długości wzorca (z wagami pozycyjnymi, by odróżniać kolejność, i modulo dużą liczbą pierwszą). Jeśli hasze są równe, weryfikuje znaki (ochrona przed kolizjami). Przesuwa okno o 1, aktualizując hash (usuwa wpływ starego znaku, mnoży przez podstawę, dodaje nowy), aż do końca tekstu. Średnio O(n + m), najgorzej O(n * m)."
+},
+{
+  "id": "alg-09",
+  "q": "Algorytm dziel i zwyciężaj na podstawie QuickSort",
+  "a": "Dziel i zwyciężaj: dzieli problem (najczęściej rekurencyjnie) na mniejsze podproblemy tego samego typu, rozwiązuje je i łączy wyniki. W QuickSort: wybieramy pivot, odkładamy go na koniec i przechodzimy tablicę (bez niego) — elementy większe pomijamy, mniejsze zamieniamy z granicą i przesuwamy wskaźnik granicy. Na końcu zamieniamy pivot z elementem na granicy (jest już na docelowym miejscu) i powtarzamy rekurencyjnie dla lewego oraz prawego podzbioru aż do zbiorów 0- lub 1-elementowych. Brak dodatkowego scalania."
+},
+{
+  "id": "alg-10",
+  "q": "Fibonacci",
+  "a": "Ciąg, w którym każdy kolejny wyraz (od trzeciego) jest sumą dwóch poprzednich. Rekurencja naiwna: O(2^n) czasu (powtarza podproblemy, drzewo rozgałęzia się po 2). Iteracyjnie: O(n) czasu i O(1) pamięci dodatkowej (przesuwanie dwóch/trzech zmiennych w pętli). Memoizacja (top-down PD): rekurencja z pamięcią podręczną już obliczonych wartości, O(n) czasu i O(n) pamięci (tablica + stos)."
+},
+{
+  "id": "alg-11",
+  "q": "Kopiec i sortowanie przez kopcowanie (HeapSort)",
+  "a": "Kopiec to zupełne drzewo binarne (wypełniane warstwami od lewej bez dziur) spełniające własność kopca: w kopcu MAX rodzic jest >= dzieci (korzeń = maksimum), w kopcu MIN rodzic <= dzieci (korzeń = minimum). HeapSort: 1) budujemy kopiec z tablicy (O(n)), 2) zamieniamy korzeń (indeks 0, min/max) z ostatnim elementem nieposortowanej części, 3) zmniejszamy rozmiar kopca o 1 i naprawiamy go (heapify) od korzenia. Powtarzamy do końca. Czas: zawsze O(n log n), pamięć O(1) iteracyjnie, niestabilny."
+},
+{
+  "id": "alg-12",
+  "q": "Stos, metody i implementacja",
+  "a": "Struktura LIFO (Last In, First Out) — ostatni dodany element wychodzi jako pierwszy. Metody: push(x) (dodaje na szczyt), pop() (usuwa ze szczytu), top() (podgląda szczyt bez usuwania), isEmpty() (czy pusty), size() (liczba elementów) — wszystkie O(1) (push zamortyzowane O(1) w wektorze). Implementacja: tablica o stałym rozmiarze lub dynamiczny std::vector albo lista (węzeł z wartością i wskaźnikiem na kolejny/poprzedni element na stosie)."
+},
+{
+  "id": "alg-13",
+  "q": "Kolejka, lista łączona i organizacja tablicy, stosu, listy oraz kolejki w pamięci",
+  "a": "Kolejka (FIFO): push, pop, front, empty, size; implementowana na liście z head/tail lub buforze cyklicznym. Lista łączona: węzły z danymi i wskaźnikami — jednokierunkowa (next), dwukierunkowa (prev, next — łatwiejsze usuwanie przy znanym węźle), cykliczna (ostatni wskazuje na pierwszy). Pamięć: tablica to ciągły blok (cache-friendly), lista to węzły rozproszone na stercie; stos i kolejka mogą korzystać z pamięci ciągłej albo listy."
+},
+{
+  "id": "alg-14",
+  "q": "Funkcje mieszające, tablice haszujące i kolizje",
+  "a": "Funkcja mieszająca (skrótu/hash) odwzorowuje dane na wartość z ustalonego zakresu: jest deterministyczna, tania w obliczeniu, daje równomierny rozkład (minimalizuje kolizje) i dla napisów powinna uwzględniać kolejność znaków. Zastosowania: algorytm Karpa-Rabina, tablice haszujące, a w bezpieczeństwie (z solą i wolnym kosztem, np. Argon2/bcrypt) hasła. Tablica haszująca przechowuje pary klucz->wartość, wyznaczając indeks jako hash(klucz) % rozmiar. Kolizja to sytuacja, gdy różne klucze dają ten sam hash."
+},
+{
+  "id": "alg-15",
+  "q": "Drzewa AVL i rotacje",
+  "a": "Drzewo AVL to samobalansujące BST, w którym dla każdego węzła współczynnik wyważenia (wysokość lewego - wysokość prawego poddrzewa) należy do {-1, 0, 1}. Przy niezrównoważeniu (+2 lub -2) stosuje się rotacje: LL (rotacja w prawo), RR (rotacja w lewo), LR (rotacja w lewo na lewym dziecku, potem w prawo na węźle), RL (rotacja w prawo na prawym dziecku, potem w lewo na węźle). Operacje mają złożoność O(log n)."
+},
+{
+  "id": "alg-16",
+  "q": "Algorytm Grahama (otoczka wypukła)",
+  "a": "Algorytm wyznaczający otoczkę wypukłą zbioru punktów na płaszczyźnie (najmniejszy wielokąt wypukły zawierający wszystkie punkty; punkty wewnętrzne nie są wierzchołkami). Kroki: 1) wybór punktu startowego o najmniejszym y (remis: najmniejsze x), 2) sortowanie kątowe względem niego, 3) przejście stosem z testem skrętu (iloczyn wektorowy): przy skręcie w lewo (CCW) odkładamy punkt, przy skręcie w prawo zdejmujemy (pop) wierzchołki ze stosu, aż znów będzie skręt w lewo. Czas: O(n log n)."
+},
+{
+  "id": "alg-17",
+  "q": "Grafy – cechy i reprezentacja w pamięci",
+  "a": "Graf G=(V,E) to zbiór wierzchołków i krawędzi; sąsiedztwo oznacza możliwość przejścia. Cechy: skierowane lub nieskierowane, ważone lub nieważone (koszt przejścia), stopień wierzchołka (w nieskierowanym liczba krawędzi incydentnych; w skierowanym wejściowy i wyjściowy). Reprezentacje: macierz sąsiedztwa (O(|V|^2), szybki test krawędzi), lista sąsiedztwa (O(|V|+|E|), sąsiedzi dla każdego wierzchołka), lista krawędzi (O(|E|), pary/trójki krawędzi)."
+},
+{
+  "id": "alg-18",
+  "q": "Algorytm – definicja, cechy i sposoby zapisu",
+  "a": "Algorytm to skończony, jednoznaczny ciąg kroków, który dla danych wejściowych prowadzi do wyniku i kończy działanie. Główne cechy: skończoność, determinizm (te same dane -> ten sam wynik), poprawność (właściwy wynik dla każdego dopuszczalnego wejścia) oraz wykonalność. Sposoby zapisu: schemat blokowy, pseudokod, diagram Nassi-Shneidermana (NS), lista kroków, kod w języku programowania."
+},
+{
+  "id": "alg-19",
+  "q": "Lista łączona i jej rodzaje (jednokierunkowa, dwukierunkowa, cykliczna)",
+  "a": "Lista łączona to dynamiczna kolekcja węzłów połączonych wskaźnikami (dane + referencje do sąsiadów; brak O(1) po indeksie). Rodzaje: jednokierunkowa (wskaźnik next na kolejny element), dwukierunkowa (wskaźniki prev i next — łatwiejsze przepinanie/usuwanie w O(1) przy znanym węźle), cykliczna (ostatni węzeł wskazuje na pierwszy)."
+},
+{
+  "id": "alg-20",
+  "q": "Kolejka FIFO – implementacja i komendy",
+  "a": "Kolejka FIFO (pierwszy wchodzi, pierwszy wychodzi) obsługuje w O(1): push(), pop(), front(), empty(), size(). Implementacja na liście z head i tail: push dopina nowy węzeł za tail i aktualizuje tail; pop przesuwa head na kolejny węzeł (przy opróżnieniu zeruje tail). Alternatywa: bufor cykliczny (tablica + modulo, dobra lokalność cache) lub adapter std::queue."
+},
+{
+  "id": "alg-21",
+  "q": "Algorytm Prima (MST)",
+  "a": "Zachłanny algorytm wyznaczający minimalne drzewo rozpinające (MST) dla spójnego, nieskierowanego grafu ważonego. Startuje z dowolnego wierzchołka i w każdym kroku dołącza najtańszą krawędź łączącą aktualne drzewo z nieodwiedzonym wierzchołkiem, aż do objęcia wszystkich |V| wierzchołków. Złożoność: O((|V|+|E|) log |V|) na kopcu lub O(|V|^2) na macierzy."
+},
+{
+  "id": "alg-22",
+  "q": "Grafy i podstawowe algorytmy (Prim, Dijkstra, BFS)",
+  "a": "Graf G=(V,E) to zbiór wierzchołków i krawędzi (skierowane lub nieskierowane, ważone lub nieważone; stopień: w nieskierowanym liczba krawędzi incydentnych, w skierowanym wejściowy i wyjściowy). Algorytmy: Prim — minimalne drzewo rozpinające (MST, łączy wszystkie wierzchołki najmniejszym kosztem krawędzi); Dijkstra — najkrótsze ścieżki z jednego źródła przy wagach nieujemnych; BFS — najkrótsze ścieżki w grafie nieważonym (po liczbie krawędzi)."
+},
+{
+  "id": "alg-23",
+  "q": "Drzewa i rodzaje drzew",
+  "a": "Drzewo to spójny graf acykliczny (n wierzchołków, n-1 krawędzi). Pojęcia: korzeń (brak rodzica), liść (brak dzieci), wysokość (najdłuższa ścieżka od korzenia do liścia), głębokość (odległość węzła od korzenia). Rodzaje: binarne (max 2 dzieci), BST (mniejsze na lewo, większe na prawo), AVL (samobalansujące BST), kopiec (drzewo prawie pełne z własnością min/max — kolejki priorytetowe)."
+},
+{
+  "id": "alg-24",
+  "q": "Algorytm BFS (przeszukiwanie wszerz)",
+  "a": "Algorytm przechodzenia grafu/drzewa poziomami (warstwami) z użyciem kolejki FIFO: najpierw sąsiedzi na odległości 1, potem 2 itd. Pozwala wyznaczyć najkrótszą ścieżkę w grafie nieważonym (liczba krawędzi/kroków), bo numer warstwy odpowiada odległości od startu. Złożoność: O(|V| + |E|)."
+},
+{
+  "id": "alg-25",
+  "q": "Drzewo Splay",
+  "a": "Samodostosowujące się drzewo BST bez dodatkowych pól balansu, w którym każdy ostatnio użyty element (przy wyszukiwaniu, wstawianiu lub usuwaniu) jest przesuwany do korzenia serią rotacji (Zig/Zag, Zig-Zig/Zag-Zag, Zig-Zag/Zag-Zig). Dzięki temu często używane elementy są blisko korzenia. Złożoność: zamortyzowane O(log n), pesymistyczna pojedynczej operacji O(n)."
+},
+{
+  "id": "alg-26",
+  "q": "Drzewo czerwono-czarne",
+  "a": "Samobalansujące drzewo BST, w którym węzły są czerwone lub czarne. Korzeń i liście NIL są czarne, każda ścieżka do liścia NIL ma tę samą czarną wysokość, a czerwony węzeł nie może mieć czerwonego dziecka. Nowy węzeł wstawia się jako czerwony, a ewentualne naruszenia naprawia przekolorowaniami i rotacjami (O(log n))."
+},
+{
+  "id": "alg-27",
+  "q": "B-drzewa (B-tree)",
+  "a": "Wielodrożne, samobalansujące drzewo wyszukiwań (uogólnienie BST) pod pamięć zewnętrzną/indeksy baz danych. Węzeł z k kluczami ma k+1 dzieci, klucze rozdzielają przedziały (np. <20, 20-40, >40), a wszystkie liście są na tym samym poziomie. Daje bardzo małą wysokość i mało odczytów dyskowych (O(log_t n))."
+},
+{
+  "id": "alg-28",
+  "q": "Metoda zachłanna a programowanie dynamiczne",
+  "a": "Metoda zachłanna w każdym kroku wybiera lokalnie najlepszą opcję (np. najniższy koszt) bez cofania się — jest szybka, ale nie zawsze daje optimum globalne. Programowanie dynamiczne dzieli problem na nakładające się podproblemy o optymalnej podstrukturze, liczy każdy raz i zapamiętuje wynik (np. Fibonacci z memoizacją top-down lub tabulacją bottom-up)."
+},
+{
+  "id": "alg-29",
+  "q": "Selekcja: algorytm Hoare'a i „magiczne piątki”",
+  "a": "Wyznaczanie k-tego elementu bez pełnego sortowania. Algorytm Hoare'a (Quickselect) dzieli tablicę względem pivota i schodzi tylko do tej strony, w której leży k-ty element (średnio O(n), pesymistycznie O(n^2)). „Magiczne piątki” dzielą tablicę na grupy po 5, biorą mediany grup, rekurencyjnie medianę median jako pivot i działają jak w Hoare'u (pesymistycznie O(n), z dużą stałą)."
+}
+
+  ]
+}
