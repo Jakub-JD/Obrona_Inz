@@ -37,6 +37,11 @@
   "a": "• **Konstruktory:** domyślnie nie są dziedziczone (wyjątek: `using Base::Base;`); konstruktor pochodnej najpierw inicjalizuje bazę (lista inicjalizacyjna), potem własne pola.\n• **Destruktory:** destruktor klasy bazowej uruchamia się **automatycznie po** destruktorze pochodnej (nie wywołuje się go ręcznie).\n• **Haczyk na obronie:** ręczne `Base::~Base();` w ciele pochodnej prowadzi do podwójnego niszczenia (*UB*)."
 },
 {
+  "id": "oop-08",
+  "q": "Przeciążanie operatorów w C++",
+  "a": "• **Definicja:** przypisanie dodatkowej funkcjonalności istniejącym operatorom (np. `+`, `==`, `<<`, `[]`) dla typów użytkownika (klas i struktur), za pomocą funkcji `operator@`.\n• **Sposoby realizacji:** jako **metoda klasy** (lewy argument to `*this`, np. `operator+`, `operator=`, `operator[]`) albo jako **funkcja zewnętrzna / zaprzyjaźniona (`friend`)** (gdy lewy argument jest innego typu, np. `std::ostream& operator<<`).\n• **Ograniczenia:** nie można tworzyć nowych operatorów, zmieniać ich priorytetu, łączności ani liczby argumentów; nie da się przeciążyć m.in. `.`, `::`, `?:`, `sizeof`.\n• **Haczyk na obronie:** nie można zmieniać działania operatorów dla samych typów wbudowanych (np. `int + int`), a przy przeciążaniu `=` należy pamiętać o przypisaniu do samego siebie (`if (this == &other) return *this;`)."
+},
+{
   "id": "oop-09",
   "q": "Dziedziczenie wirtualne, virtual, metody czysto wirtualne i klasy abstrakcyjne",
   "a": "• **Dziedziczenie wirtualne:** rozwiązuje problem diamentu (np. Pegaz ← Koń, Ptak ← Zwierzę); `virtual` w klasach pośrednich współdzieli jedną bazę.\n• **`virtual`:** opóźnia wiązanie **metod** do czasu wykonania (polimorfizm przez wskaźnik lub referencję na bazę).\n• **Metoda czysto wirtualna (`= 0`):** wymusza implementację w klasach pochodnych.\n• **Klasa abstrakcyjna:** ma co najmniej jedną metodę `= 0`, nie da się jej instancjonować; służy jako kontrakt/baza (z `virtual ~Base()`)."
