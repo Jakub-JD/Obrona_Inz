@@ -85,6 +85,11 @@
   "id": "ps-17",
   "q": "Iteracje i pętle w języku C (for, while, do-while)",
   "a": "• **Iteracja:** pojedyncze powtórzenie bloku kodu w pętli.\n• **Paradygmat:** C realizuje paradygmat imperatywny (proceduralny/strukturalny), oparty na sekwencji, warunkach i pętlach.\n• **for:** znana liczba kroków lub zakres indeksów/wskaźników (warunek przed iteracją).\n• **while:** liczba kroków nieznana z góry (warunek przed iteracją, min. 0 wykonań).\n• **do-while:** liczba kroków nieznana, ale wykona się przynajmniej raz (warunek po iteracji).\n• **Haczyk na obronie:** `break` przerywa pętlę, `continue` przechodzi do kolejnej iteracji (uwaga na pętle nieskończone i średnik po nagłówku)."
+},
+{
+  "id": "ps-18",
+  "q": "Wskaźniki i ich zastosowanie w języku C",
+  "a": "• **Definicja:** zmienna przechowująca adres w pamięci innej zmiennej, tablicy lub funkcji (`int *p = &x;`).\n• **Operatory:** `&` pobiera adres zmiennej, a `*` (dereferencja) pozwala odczytać lub zmienić wartość pod tym adresem.\n• **Zastosowania:** dynamiczna alokacja pamięci (`malloc`/`free`), przekazywanie argumentów przez adres (modyfikacja oryginału w funkcji, unikanie kopiowania dużych struktur), budowa struktur dynamicznych (listy, drzewa), obsługa tablic i napisów oraz wskaźniki na funkcje (*callbacki*).\n• **Haczyk na obronie:** wskaźnik może przyjmować wartość specjalną `NULL` (oznacza, że na nic nie wskazuje); dereferencja `NULL`, niezainicjowanego wskaźnika (*wild pointer*) lub po `free()` (*dangling pointer*) to UB."
 }
 
   ]
