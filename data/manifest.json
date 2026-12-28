@@ -12,6 +12,11 @@
     "sieci.json",
     "podstawyAi.json",
     "pwo.json",
-    "grafika.json"
+    "grafika.json",
+    "analizaNumeryczna.json",
+    "noSql.json",
+    "PIO.json",
+    "zientarski.json",
+    "ZIO.json"
   ]
 }
