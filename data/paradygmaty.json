@@ -59,7 +59,7 @@
     {
       "id": "pp-12",
       "q": "Generacje języków",
-      "a": "• **1GL:** język maszynowy (0 i 1 wykonywane bezpośrednio przez procesor).\n• **2GL:** asembler (niskiego poziomu).\n• **3GL:** języki wysokiego poziomu (np. C, Java, Python).\n• **4GL:** bardzo wysokiego poziomu pod konkretną dziedzinę (np. SQL).\n• **5GL:** oparte na logice i ograniczeniach (np. Prolog)."
+      "a": "• **1GL:** język maszynowy (0 i 1 wykonywane bezpośrednio przez procesor).\n• **2GL:** asembler (niskiego poziomu) – znaki mnemotechniczne do operacji tłumaczone na kod maszynowy.\n• **3GL:** języki wysokiego poziomu – tłumaczone na asembler, bardziej zbliżone do języka naturalnego/matematycznego.\n• **4GL:** środowiska graficzne do generowania gotowych aplikacji (np. SQL, generatory raportów).\n• **5GL:** oparte na logice i funkcyjne (bazy wiedzy, wnioskowanie, język naturalny, Prolog)."
     },
     {
       "id": "pp-13",
