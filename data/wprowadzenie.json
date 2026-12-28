@@ -35,7 +35,18 @@
       "id": "wdi-07",
       "q": "Klasy złożoności P, NP i problemy NP-zupełne",
       "a": "• **P:** Problemy decyzyjne (`Prawda`/`Fałsz`), które komputer potrafi szybko rozwiązać (czas działania rośnie wielomianowo względem rozmiaru danych). Należą do `NP` (`P ⊆ NP`).\n• **NP:** Problemy (decyzyjne), dla których niekoniecznie znamy szybki sposób rozwiązania, ale gdy dostaniemy gotowy wynik, jesteśmy w stanie szybko (w czasie wielomianowym) sprawdzić, czy jest poprawny.\n• **NP-zupełne:** Najtrudniejsze problemy w klasie `NP`; szybkie rozwiązanie jednego problemu NP-zupełnego pozwala szybko rozwiązać każdy inny problem z klasy `NP` (przez redukcję w czasie wielomianowym)."
+    },
+    {
+      "id": "wdi-08",
+      "q": "Proste typy danych w językach programowania",
+      "a": "• **Definicja:** Podstawowe (atomowe/niepodzielne) typy wbudowane w język, przechowujące pojedynczą wartość bezpośrednio w pamięci (w przeciwieństwie do typów złożonych/strukturalnych, jak tablice, struktury czy obiekty).\n• **Główne kategorie:**\n  – **Całkowitoliczbowe:** np. `byte`, `short`, `int`, `long` (ze znakiem w kodzie U2 lub bez znaku `unsigned` w C/C++).\n  – **Zmiennoprzecinkowe (rzeczywiste):** `float` (32 bity), `double` (64 bity) – standard IEEE 754.\n  – **Znakowe:** `char` (pojedynczy znak kodowany np. w ASCII lub UTF-16 w Javie).\n  – **Logiczne:** `bool` / `boolean` (`true` / `false`; w C `0` to fałsz, każda niezerowa wartość to prawda).\n• **C/C++ vs Java:** W C/C++ rozmiar typu (np. `int`) zależy od architektury sprzętu; w Javie rozmiary są ściśle ustalone (przenośność), a typy proste mają obiektowe odpowiedniki (*wrappery*, np. `Integer`)."
+    },
+    {
+      "id": "wdi-09",
+      "q": "Złożoność obliczeniowa algorytmów",
+      "a": "• **Definicja:** Miara zapotrzebowania algorytmu na zasoby w zależności od rozmiaru danych wejściowych `n`. Dzieli się na **czasową** (liczba operacji dominujących) i **pamięciową** (ilość zajętej pamięci RAM).\n• **Notacja asymptotyczna (rząd złożoności):** Opisuje tempo wzrostu funkcji dla dużych `n` (pomija się stałe i wyrazy niższego rzędu):\n  – **O (Big-O):** ograniczenie górne (pesymistyczne – standard w praktyce).\n  – **Ω (Omega):** ograniczenie dolne (optymistyczne).\n  – **Θ (Theta):** ograniczenie dokładne (ciasne).\n• **Najczęstsze klasy (od najszybszej):**\n  – `O(1)` – stała (dostęp do tablicy po indeksie).\n  – `O(log n)` – logarytmiczna (wyszukiwanie binarne).\n  – `O(n)` – liniowa (przeszukiwanie tablicy).\n  – `O(n log n)` – liniowo-logarytmiczna (MergeSort, średnio QuickSort).\n  – `O(n²)` – kwadratowa (BubbleSort, dwie zagnieżdżone pętle).\n  – `O(2ⁿ)` / `O(n!)` – wykładnicza / silniowa (algorytmy siłowe).\n• **Przypadki analizy:** Optymistyczny, średni i pesymistyczny (np. QuickSort ma średnio `O(n log n)`, ale pesymistycznie `O(n²)`)."
     }
+
 
   ]
 }
