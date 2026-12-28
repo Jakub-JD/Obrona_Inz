@@ -1,0 +1,82 @@
+{
+  "subject": "Analiza numeryczna",
+  "cards": [
+{
+  "id": "num-01",
+  "q": "Schemat Hornera",
+  "a": "Algorytm szybkiego obliczania wartości wielomianu (złożoność O(n), n mnożeń) przez zagnieżdżenie nawiasów: startuje się od współczynnika przy najwyższej potędze i w pętli mnoży przez x oraz dodaje kolejny współczynnik. Przykład dla 2x³ - 6x² + 2x - 1 i x = 3: 2 -> 2·3-6=0 -> 0·3+2=2 -> 2·3-1=5 (W(3) = 5)."
+},
+{
+  "id": "num-02",
+  "q": "Uogólniony schemat Hornera",
+  "a": "Rozszerzony schemat Hornera powtarzany wielokrotnie — za każdym razem odrzuca się ostatnią liczbę (resztę) i wykonuje schemat dla liczb wynikowych z poprzedniego kroku. Pozwala zapisać wielomian w potęgach (x - c), obliczyć wartość oraz kolejne pochodne w punkcie c (k-ta pochodna: W^(k)(c) = k! * reszta, licząc k od 0) i sprawdzić krotność pierwiastka. Przykład dla 2x³ - 6x² + 2x - 1 i c = 3: kolejne reszty to 5, 20, 12, 2 -> W(x) = 2(x-3)³ + 12(x-3)² + 20(x-3) + 5; W(3)=5, W'(3)=20, W''(3)=24, W'''(3)=12."
+},
+{
+  "id": "num-03",
+  "q": "Algorytm numeryczny stabilny i niepoprawny",
+  "a": "Poprawność i stabilność to dwie niezależne cechy. Poprawny/niepoprawny: daje wynik zgodny lub niezgodny z rzeczywistym (albo przy zmniejszaniu długości kroku h dąży lub nie dąży do niego). Stabilny: błędy zaokrągleń nie narastają w trakcie obliczeń. Niestabilny: zaokrąglenia puchną i zakłamują wynik. Algorytm może być więc stabilny, ale niepoprawny (np. trzyma się w ryzach, lecz liczy zły wzór)."
+},
+{
+  "id": "num-04",
+  "q": "Całkowanie numeryczne",
+  "a": "Przybliżone obliczanie całki oznaczonej (gdy nie znamy funkcji pierwotnej F(x) lub mamy tylko pomiary). Dzielimy przedział [a, b] na n kawałków o szerokości h = (b-a)/n i sumujemy pola prostych figur.\n• **Prostokąty:** np. dla [0,3], n=3 (h=1): f(0)·1 + f(1)·1 + f(2)·1.\n• **Trapezy:** łączą punkty prostą (lepiej łapią nachylenie); z (a+b)/2 · h wychodzi h · (y₀/2 + y₁ + ... + yₙ₋₁ + yₙ/2).\n• **Simpsona:** dla 2 sąsiednich kawałków (n musi być parzyste) puszcza parabolę przez 3 punkty: P = (h/3)·(y₀ + 4y₁ + y₂), a dla całego przedziału (h/3)·(y₀ + 4y₁ + 2y₂ + 4y₃ + ... + 4yₙ₋₁ + yₙ)."
+},
+{
+  "id": "num-05",
+  "q": "Eliminacja Gaussa",
+  "a": "Metoda rozwiązywania układów równań liniowych. Polega na przekształceniu macierzy rozszerzonej za pomocą operacji na wierszach do postaci macierzy trójkątnej górnej (zera pod główną przekątną), a następnie wyznaczeniu niewiadomych od dołu metodą podstawiania wstecz. Przykład (2x+y-z=8, -3x-y+2z=-11, -2x+y+2z=-3): W2 = W2 + 1,5·W1 (zerujemy -3), W3 = W3 + W1 (zerujemy -2), W3 = W3 - 4·W2 (zerujemy 2). Na końcu z W3 odczytujemy z, podstawiamy do W2 (mamy y) i do W1 (mamy x). W wersji numerycznej stosuje się wybór elementu głównego (pivoting) dla stabilności."
+},
+{
+  "id": "num-06",
+  "q": "Interpolacja Lagrange’a i Newtona",
+  "a": "Obie metody wyznaczają dokładnie ten sam wielomian przechodzący przez zadane punkty (węzły).\n• **Lagrange’a:** gdy dojdzie nowy punkt, trzeba liczyć od nowa. Dla każdego węzła budujemy wielomian bazowy (daje 1 w swoim punkcie i 0 w pozostałych): w liczniku (x - inne x), w mianowniku (swój x - inne x), a potem mnożymy przez y tego punktu i sumujemy.\n• **Newtona:** jest przyrostowa (nowy punkt tylko dopisujemy na końcu wzoru). Wzór: W(x) = c₀ + c₁(x - x₀) + c₂(x - x₀)(x - x₁) + ..., gdzie c₀ = y₀, a kolejne cᵢ to ilorazy różnicowe z górnej przekątnej tabelki — w każdym rzędzie dzielimy różnicę sąsiednich wartości z lewej kolumny przez różnicę skrajnych x-ów (np. c₁ = (y₁ - y₀)/(x₁ - x₀))."
+},
+{
+  "id": "num-07",
+  "q": "Metody rozwiązywania układów równań liniowych",
+  "a": "Służą do wyznaczania niewiadomych w równaniach liniowych (niewiadome tylko w 1. potędze, bez iloczynów typu x·y). Dzielą się na **bezpośrednie** (Gauss, rozkład LU — skończona liczba kroków) i **iteracyjne** (Jacobiego, Gaussa–Seidela — kolejne przybliżenia dla dużych, rzadkich macierzy).\n\n**Przykład — eliminacja Gaussa:** przekształca macierz rozszerzoną operacjami na wierszach do postaci trójkątnej górnej (zera pod główną przekątną), a potem wyznacza niewiadome od dołu metodą podstawiania wstecz. Dla układu (2x+y-z=8, -3x-y+2z=-11, -2x+y+2z=-3): W2 = W2 + 1,5·W1 (zerujemy -3), W3 = W3 + W1 (zerujemy -2), W3 = W3 - 4·W2 (zerujemy 2). Na końcu z W3 odczytujemy z, podstawiamy do W2 (mamy y) i do W1 (mamy x)."
+},
+{
+  "id": "num-08",
+  "q": "Interpolacja wielomianowa (Lagrange i Newton)",
+  "a": "Znajdowanie dokładnie jednego wielomianu przechodzącego przez wszystkie zadane punkty (węzły), aby oszacować wartości między nimi. Dla n różnych punktów istnieje jeden wielomian stopnia co najwyżej n-1 — niezależnie od metody zawsze wyjdzie ten sam (różni się tylko zapisem). W odróżnieniu od aproksymacji (przechodzi jak najbliżej), interpolacja musi trafić dokładnie w każdy punkt. Pułapka: efekt Rungego (oscylacje na brzegach przy wielu równoodległych węzłach).\n• **Lagrange’a:** gdy dojdzie nowy punkt, trzeba liczyć od nowa. Dla każdego węzła budujemy wielomian bazowy (1 w swoim punkcie, 0 w pozostałych): w liczniku (x - inne x), w mianowniku (swój x - inne x), mnożymy przez y tego punktu i sumujemy.\n• **Newtona:** przyrostowa (nowy punkt tylko dopisujemy na końcu wzoru). W(x) = c₀ + c₁(x - x₀) + c₂(x - x₀)(x - x₁) + ..., gdzie c₀ = y₀, a kolejne cᵢ to ilorazy różnicowe z górnej przekątnej tabelki — różnica sąsiednich wartości z lewej kolumny przez różnicę skrajnych x-ów (np. c₁ = (y₁ - y₀)/(x₁ - x₀))."
+},
+{
+  "id": "num-09",
+  "q": "Aproksymacja średniokwadratowa i błąd średniokwadratowy (MSE/RMSE)",
+  "a": "Aproksymacja średniokwadratowa (metoda najmniejszych kwadratów) to sposób dopasowania wybranej funkcji (np. prostej, paraboli, wielomianu) tak, aby przeszła jak najbliżej wszystkich punktów naraz — niekoniecznie trafiając w każdy z nich (w przeciwieństwie do interpolacji, która musi trafić).\n\nDla każdego punktu liczymy błąd (pionową odległość między prawdziwym punktem a krzywą). Nie można dodać zwykłych różnic, bo punkty leżą nad i pod linią i błędy by się znosiły, więc minimalizujemy sumę kwadratów różnic: S = Σ(yᵢ - f(xᵢ))². Podniesienie do kwadratu daje:\n• wszystkie błędy dodatnie,\n• większą wagę dużych błędów (mocniej karze odskoki).\n\n• **MSE (błąd średniokwadratowy):** suma kwadratów błędów podzielona przez liczbę punktów: (1/n)·Σ(yᵢ - f(xᵢ))².\n• **RMSE:** pierwiastek z MSE (√MSE) — wynik wraca do normalnych jednostek i niweluje podniesienie do kwadratu.\n• **Wyznaczanie prostej (y = ax + b):** przyrównujemy pochodne cząstkowe do zera (∂S/∂a = 0 i ∂S/∂b = 0) i rozwiązujemy układ równań liniowych (równań normalnych), co daje najlepsze parametry a i b tworzące aproksymację średniokwadratową."
+},
+{
+  "id": "num-10",
+  "q": "Metoda najmniejszych kwadratów (MNK)",
+  "a": "Algorytm wykorzystywany do aproksymacji średniokwadratowej (dopasowania prostej, paraboli lub wielomianu do danych). Polega na dobraniu współczynników funkcji tak, aby suma kwadratów błędów (pionowych odległości punktów od krzywej) S = Σ(yᵢ - f(xᵢ))² była jak najmniejsza. W praktyce minimum znajduje się przez obliczenie pochodnych cząstkowych z S po szukanych współczynnikach (np. dla prostej y = ax + b: ∂S/∂a = 0 i ∂S/∂b = 0), przyrównanie ich do zera i rozwiązanie powstałego układu równań liniowych (układu równań normalnych)."
+},
+{
+  "id": "num-11",
+  "q": "Błędy w algorytmach numerycznych. Lemat (wielomian) Wilkinsona",
+  "a": "Algorytmy numeryczne przybliżają rozwiązania problemów matematycznych, gdy dokładny wzór nie istnieje lub jest zbyt skomplikowany.\n\n**Główne źródła błędów:**\n• niedokładne dane wejściowe,\n• błąd przybliżenia (obcięcia) — zastąpienie trudnego procesu skończonym przybliżeniem (np. całkowanie metodą prostokątów dla zbyt dużej szerokości kroku h / małej liczby prostokątów),\n• błąd zaokrągleń — ograniczona precyzja zapisu liczb w komputerze.\n\n**Ocena i własności:**\n• **Stabilność algorytmu:** jak bardzo algorytm jest odporny na zaokrąglenia i drobne błędy w trakcie obliczeń.\n• **Błąd bezwzględny:** moduł różnicy między wynikiem otrzymanym a poprawnym: |x̃ - x|.\n• **Błąd względny:** błąd bezwzględny podzielony przez |x| (pokazuje skalę/procent pomyłki względem prawdziwej wartości).\n\n**Lemat / wielomian Wilkinsona:** pokazuje złe uwarunkowanie szukania pierwiastków wielomianu z postaci współczynnikowej. Dla W(x) = (x - 1)(x - 2)...(x - 20) mikroskopijny błąd zaokrąglenia współczynnika potrafi całkowicie rozjechać pierwiastki (część staje się liczbami zespolonymi)."
+},
+{
+  "id": "num-12",
+  "q": "Algorytmy numerycznie poprawne i liczbowo złożone",
+  "a": "• **Algorytm numerycznie poprawny:** daje wynik o małym błędzie, o ile dane wejściowe nie są zaburzone (w ujęciu analizy wstecznej odpowiada dokładnemu rozwiązaniu dla lekko zmienionego wejścia). Nie chroni jednak przed złym uwarunkowaniem samego zadania.\n• **Algorytm liczbowo złożony:** w praktyce oznacza algorytm wymagający dużej liczby operacji arytmetycznych lub zasobów obliczeniowych. Jego koszt zależy m.in. od:\n  – liczby wykonanych kroków / iteracji,\n  – rozmiaru danych wejściowych,\n  – ilości potrzebnej pamięci."
+},
+{
+  "id": "num-13",
+  "q": "Jednoznaczność wielomianu interpolacyjnego",
+  "a": "Jednoznaczność wielomianu oznacza, że dla n różnych punktów (węzłów) istnieje dokładnie jeden wielomian interpolacyjny stopnia co najwyżej n - 1 (czyli np. dla 2 punktów prosta, a dla 3 parabola). Niezależnie od tego, jakiej metody użyjemy (Newtona, Lagrange’a czy układu równań), dostaniemy dokładnie ten sam wielomian — może się różnić jedynie zapisem przed uproszczeniem."
+},
+{
+  "id": "num-14",
+  "q": "Eliminacja Gaussa (rozkłady A = LR, PA = LR, PAQ = LR) i mnożenie macierzy",
+  "a": "Eliminacja Gaussa to sposób rozwiązywania układów równań liniowych w postaci macierzowej:\n• **A:** macierz główna układu.\n• **R (lub U):** macierz górna trójkątna — wynik po wyzerowaniu elementów pod przekątną.\n• **L:** macierz dolna trójkątna z 1 na przekątnej; w miejscu każdego zera z R trzyma mnożnik użyty do jego wyzerowania (L · R = A).\n• **P:** macierz permutacji zamieniająca kolejność wierszy (równań).\n• **Q:** macierz permutacji zamieniająca kolejność kolumn (niewiadomych).\n\n**Warianty:**\n• **A = LR:** klasyczny wariant bez zamian. Może zawieść lub stracić stabilność, gdy na przekątnej pojawi się 0 albo bardzo mała liczba.\n• **PA = LR:** częściowy pivoting — zamiana wierszy, aby na przekątnej stał największy element w kolumnie.\n• **PAQ = LR:** pełny pivoting — zamiana wierszy i kolumn (najbezpieczniejszy, ale wymaga odtworzenia kolejności niewiadomych).\n\n**Mnożenie macierzy:** zasada „wiersz razy kolumna” (1. wiersz · 1. kolumna, 1. wiersz · 2. kolumna itd. — iloczyn par elementów, następnie suma)."
+},
+{
+  "id": "num-15",
+  "q": "Macierze – rola i zastosowanie w różnych kontekstach",
+  "a": "Macierz to dwuwymiarowa tablica, która pozwala zapisać i przetwarzać wiele powiązanych ze sobą wartości naraz.\n\n**Przykładowe zastosowania:**\n• rozwiązywanie układów równań liniowych (Ax = b),\n• macierze sąsiedztwa w grafach,\n• reprezentacja powiązań między danymi,\n• przechowywanie danych (tablice tablic),\n• obraz jako macierz — np. w modelu RGB to 3 macierze z danymi kanałów kolorów nałożone na siebie."
+}
+
+
+  ]
+}

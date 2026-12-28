@@ -1,0 +1,63 @@
+{
+  "subject": "Zientarski (głównie narzędzia informatyczne)",
+  "cards": [
+{
+  "id": "zientarski-01",
+  "q": "Adresowanie komórek w arkuszu kalkulacyjnym (2 sposoby)",
+  "a": "Adresowanie to dokładny indeks komórki w arkuszu. Względne (A1) przesuwa kolumnę i wiersz proporcjonalnie przy kopiowaniu formuły. Bezwzględne ($A$1) blokuje odwołanie na stałym miejscu (np. do stałych parametrów we wzorach)."
+},
+{
+  "id": "zientarski-02",
+  "q": "Zastosowanie styli w MS Word",
+  "a": "Style to zestawy formatowania (czcionka, rozmiar, kolor, interlinia, odstęp, wyrównanie) pozwalające szybko i spójnie formatować dokument. Zapewniają oszczędność czasu, automatyczny spis treści dla styli nagłówkowych oraz widoczną hierarchię."
+},
+{
+  "id": "zientarski-03",
+  "q": "Wymień parametry czcionki",
+  "a": "Krój pisma (np. Arial, Calibri), rozmiar, styl (pogrubienie, kursywa), kolor, podkreślenie oraz efekty specjalne (np. przekreślenie, indeks górny, indeks dolny)."
+},
+{
+  "id": "zientarski-04",
+  "q": "Analiza warunkowa w Excelu - omówienie i zastosowanie",
+  "a": "Sprawdza, co stanie się z wynikiem po zmianie danych wejściowych (What-If): Szukaj wyniku (znamy cel i Excel dobiera 1 zmienną, np. cenę dla zysku 1000), Tabela danych (Excel liczy wynik dla wielu podanych wartości w tabeli), Menedżer scenariuszy (zapisuje warianty zmian i pozwala szybko między nimi przełączać)."
+},
+{
+  "id": "zientarski-05",
+  "q": "Omów zastosowanie narzędzia Solver",
+  "a": "Solver w Excelu to narzędzie do optymalizacji — dobiera wartości wybranych komórek zmiennych, aby wynik był maksymalny, minimalny lub równy zadanej wartości przy zachowaniu ograniczeń (np. budżet, zasoby, liczby całkowite). Metody: Simpleks LP, GRG Nieliniowy, Ewolucyjny."
+},
+{
+  "id": "zientarski-06",
+  "q": "Podaj sposoby zabezpieczenia dokumentu przed nieuprawnionym dostępem",
+  "a": "Hasło do otwarcia szyfrowanego pliku, hasło do modyfikacji (ograniczenie edycji), archiwum szyfrowane hasłem (np. ZIP/7-Zip), szyfrowanie nośnika oraz uprawnienia dostępu w chmurze dla konkretnych kont."
+},
+{
+  "id": "zientarski-07",
+  "q": "Omów sposoby tworzenia i wykorzystania makropoleceń",
+  "a": "Makropolecenie to zapis sekwencji poleceń i akcji automatyzujący powtarzalne procesy. Tworzenie: rejestrator makr, kopiowanie/import gotowych modułów, ręczne pisanie procedur w VBA. Wykorzystanie: stałe formatowanie i czyszczenie danych (np. usuwanie zbędnych kolumn), łączenie danych, generowanie raportów (np. wiele plików z różnymi nazwami w Excelu) oraz wykonywanie powtarzalnych instrukcji."
+},
+{
+  "id": "zientarski-08",
+  "q": "Omów możliwości zastosowania funkcji bazodanowych",
+  "a": "Funkcje bazodanowe w Excelu (BD.*) liczą statystyki na tabelach w arkuszu dla rekordów spełniających kryteria z osobnego zakresu. Składnia: =BD.FUNKCJA(baza; pole; kryteria) — gdzie baza to cała tabela, pole to nazwa lub numer kolumny, a kryteria to osobna tabelka (ten sam wiersz = I, kolejny wiersz = LUB). Najważniejsze: BD.SUMA, BD.ŚREDNIA, BD.ILE.REKORDÓW (liczby), BD.ILE.REKORDÓW.A (niepuste), BD.MIN, BD.MAX, BD.POLE (1 pasująca wartość)."
+},
+{
+  "id": "zientarski-09",
+  "q": "Omów ideę i zastosowanie tabel i wykresów przestawnych",
+  "a": "Tabela przestawna automatycznie grupuje i podsumowuje duże, płaskie dane bez pisania formuł — pozwala dowolnie przestawiać układ i oglądać dane z różnych stron. 4 strefy: Wiersze (główne kategorie), Kolumny (porównania obok siebie), Wartości (agregacja: suma, średnia, liczba), Filtry (zawężenie zakresu). Wykres przestawny to jej dynamiczna wizualizacja reagująca na te same filtry i fragmentatory. Uwaga: po zmianie źródła wymaga ręcznego odświeżenia."
+},
+{
+  "id": "zientarski-10",
+  "q": "Tabulatory w MS Word – rodzaje i zastosowanie",
+  "a": "Tabulatory to ustalone punkty w wierszu (odległość od lewego marginesu), do których kursor przeskakuje po naciśnięciu Tab, zastępując spacje. Rodzaje: lewy (tekst zaczyna się w punkcie), prawy (kończy się w punkcie), środkowy (wyśrodkowany względem punktu), dziesiętny (przecinki jeden pod drugim), kreska pionowa / słupkowy (rysuje pionową linię, nie przesuwa tekstu). W oknie Tabulatory można też dodać znaki wiodące (np. kropki w spisie treści)."
+},
+{
+  "id": "zientarski-11",
+  "q": "W konstrukcji if (c) – czym jest c?",
+  "a": "Wyrażenie warunkowe oceniane pod kątem prawdy/fałszu: wartość logiczna (bool/boolean), w C/C++ także liczba lub wskaźnik (fałsz: 0, NULL, nullptr; prawda: reszta), wynik wyrażenia lub funkcji (np. x > 0, hasPermission()). W Pythonie fałszem są też puste struktury (\"\", [], {}, set(), 0, None)."
+}
+
+
+
+  ]
+}

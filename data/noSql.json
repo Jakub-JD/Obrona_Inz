@@ -1,0 +1,76 @@
+{
+  "subject": "Zarządzanie bazami SQL i NoSQL",
+  "cards": [
+{
+  "id": "nosql-01",
+  "q": "Twierdzenie CAP",
+  "a": "Rozproszony magazyn danych może gwarantować jednocześnie co najwyżej 2 z 3 cech: Consistency (spójność/atomowość), Availability (dostępność) i Partition tolerance (odporność na partycjonowanie). W praktyce P jest wymuszone przez sieć, więc wybierasz CP (odmowa/błąd przy rozcięciu) albo AP (odpowiedź z możliwą chwilową niespójnością)."
+},
+{
+  "id": "nosql-02",
+  "q": "NoSQL i główne typy baz",
+  "a": "Nierelacyjne bazy danych bez sztywnych tabel i relacji, projektowane pod konkretne wzorce dostępu. Dokumentowe: dokumenty (często zagnieżdżone). Klucz–wartość: np. Redis. Grafowe: węzły połączone krawędziami (np. Neo4j). Kolumnowe: np. Cassandra — wartości grupowane w kolumnach/rodzinach kolumn zamiast wierszy, z zachowaniem powiązań (po indeksie lub kluczu partycji/klastrowania)."
+},
+{
+  "id": "nosql-03",
+  "q": "Kursor w bazie danych",
+  "a": "Obiekt w bazie SQL utrzymujący wskaźnik na bieżącym wierszu wyniku zapytania. Pozwala przetwarzać dane rekord po rekordzie lub paczkami (FETCH N) przy dużych zbiorach zamiast ładować całość naraz do pamięci; wymaga zamknięcia (CLOSE) i bywa wolniejszy od operacji zbiorczych."
+},
+{
+  "id": "nosql-04",
+  "q": "Relacyjne i nierelacyjne bazy",
+  "a": "Bazy relacyjne (SQL) trzymają dane w tabelach z relacjami, schematem i ACID; nierelacyjne (NoSQL) używają dokumentów, grafów, par klucz-wartość lub kolumn, z naciskiem na elastyczność i skalowanie poziome. "
+},
+{
+  "id": "nosql-05",
+  "q": "Modelowanie struktury relacyjnego modelu danych",
+  "a": "Odwzorowanie encji i relacji w tabele z kluczami (PK/FK) i ograniczeniami, zwykle przez etapy ERD -> model logiczny (z normalizacją) -> model fizyczny z indeksami i typami pod konkretny silnik."
+},
+{
+  "id": "nosql-06",
+  "q": "Zarządzanie i administracja bazami SQL",
+  "a": "Cykl obejmuje utworzenie modelu (schemat, klucze, indeksy), sprzątanie martwych danych/wersji (np. archiwizacja, VACUUM w MVCC), uprawnienia i bezpieczeństwo (GRANT/REVOKE, zasada najmniejszych uprawnień) oraz kopie zapasowe i odtwarzanie (backup, PITR)."
+},
+{
+  "id": "nosql-07",
+  "q": "Narzędzia do zarządzania bazami danych",
+  "a": "SQL: silniki (np. MySQL) oraz panele GUI (np. phpMyAdmin). CLI: mysql, mongosh, redis-cli. NoSQL: MongoDB Compass oraz narzędzia/silniki dla Neo4j i Redis."
+},
+{
+  "id": "nosql-08",
+  "q": "Bezpieczeństwo danych",
+  "a": "Obejmuje uwierzytelnianie (weryfikacja tożsamości, hashowanie haseł), autoryzację i kontrolę dostępu (role, zasada najmniejszych uprawnień, ukrywanie kolumn w widokach/GRANT) oraz kopie zapasowe."
+},
+{
+  "id": "nosql-09",
+  "q": "Zarządzanie użytkownikami i rolami",
+  "a": "Użytkownik/konto to obiekt do uwierzytelniania, a role to paczki uprawnień przypisywane do wielu kont. Polecenia GRANT/REVOKE nadają i odbierają prawa (np. na poziomie bazy, tabeli lub kolumn) zgodnie z zasadą najmniejszych uprawnień."
+},
+{
+  "id": "nosql-10",
+  "q": "Import i eksport danych, zarządzanie kopiami zapasowymi",
+  "a": "Import i eksport to przenoszenie danych między formatami wymiennymi (CSV, JSON, SQL). Zarządzanie kopiami obejmuje planowanie, tworzenie, przechowywanie i testowanie odtwarzania (całościowe, przyrostowe, różnicowe) dla ciągłości i niezawodności, m.in. wg reguły 3-2-1 (3 kopie, 2 różne nośniki, 1 poza siedzibą)."
+},
+{
+  "id": "nosql-11",
+  "q": "Typy baz danych NoSQL",
+  "a": "4 główne typy: dokumentowe (zagnieżdżone dokumenty JSON/BSON, np. MongoDB), klucz–wartość (pary klucz-wartość pod cache/sesje, np. Redis), kolumnowe (wartości grupowane w kolumnach/rodzinach kolumn, np. Cassandra) oraz grafowe (węzły i krawędzie pod złożone relacje, np. Neo4j)."
+},
+{
+  "id": "nosql-12",
+  "q": "Zarządzanie i administracja bazami danych NoSQL",
+  "a": "Bazy nierelacyjne mają elastyczne schematy i łatwo skalują się poziomo. Administracja obejmuje konfigurację serwera lub klastra (replikacja, sharding), kopie danych oraz zarządzanie logowaniem, rolami i uprawnieniami."
+},
+{
+  "id": "nosql-13",
+  "q": "Język zapytań dla baz NoSQL (przykłady)",
+  "a": "MQL (MongoDB: find/sort po polach dokumentu), Redis (SET/GET/EX po kluczu), CQL (Cassandra: SELECT z warunkiem na kluczu partycji), Cypher (Neo4j: wzorce MATCH (a)-[:REL]->(b))."
+},
+{
+  "id": "nosql-14",
+  "q": "Awarie w bazach danych - sposoby odtwarzania danych",
+  "a": "Awarie dzielą się na logiczne (błąd człowieka), systemowe (przerwanie procesu) i sprzętowe (uszkodzenie dysku). Odtwarzanie przywraca spójny stan: błąd transakcji -> ROLLBACK, awaria nośnika -> kopia zapasowa + dziennik transakcji/PITR (odtworzenie do konkretnego momentu w czasie)."
+}
+
+  ]
+}

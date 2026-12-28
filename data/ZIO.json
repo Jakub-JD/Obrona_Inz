@@ -1,0 +1,109 @@
+{
+  "subject": "Podstawy inżynierii oprogramowania",
+  "cards": [
+{
+  "id": "zio-01",
+  "q": "ORM (Object-Relational Mapping)",
+  "a": "Mapowanie obiektów z kodu na tabele i wiersze relacyjnej bazy danych, aby pracować na obiektach zamiast na czystym SQL. Definiujemy model danych z polami i mapujemy go na model w bazie lub w drugą stronę. Dostępne są gotowe narzędzia (np. Hibernate w Javie), ale możemy też sami napisać metody mapujące i obsługujące bazę."
+},
+{
+  "id": "zio-02",
+  "q": "Istota wzorców projektowych, podział i przykład",
+  "a": "Sprawdzone koncepcje rozwiązywania powtarzalnych problemów architektonicznych i obiektowych (schemat działania, nie gotowy kod).\n• Kreacyjne: jak i kiedy tworzyć obiekty (np. Builder, Singleton).\n• Strukturalne: jak łączyć klasy i obiekty w struktury.\n• Behawioralne: komunikacja i podział zadań między obiektami.\n• Przykład (Singleton): jedna instancja klasy (np. połączenie/klient w kontenerze DI); zwraca istniejącą lub tworzy nową (z dbałością o wielowątkowość)."
+},
+{
+  "id": "zio-3",
+  "q": "UML — definicja, podział i 3 główne diagramy",
+  "a": "Standaryzowany język modelowania (niezależny od języka programowania). Podział na strukturalne (budowa statyczna) i behawioralne (zachowanie/dynamika).\n• Klas: klasy, pola, metody, dziedziczenie i relacje.\n• Przypadków użycia: aktorzy i akcje/scenariusze, jakie system realizuje z zewnątrz.\n• Sekwencji: kolejność komunikatów między obiektami, usługami i warstwami na osi czasu."
+},
+{
+  "id": "zio-4",
+  "q": "Scenariusze użytkownika",
+  "a": "Konkretna lista kroków opisująca interakcję aktora z systemem prowadzącą do osiągnięcia celu (jak proces powinien wyglądać). Wyróżnia się scenariusz główny (standardowy), alternatywne oraz błędne/wyjątki. Warto dopisać warunki wstępne i końcowe."
+}
+,
+{
+  "id": "zio-05",
+  "q": "Diagramy klas — charakterystyka i rodzaje połączeń",
+  "a": "Przedstawiają budowę obiektową w kodzie (nie baz danych): klasy, atrybuty, metody i relacje.\n• Asocjacja: powiązanie/współpraca, obiekty żyją niezależnie.\n• Agregacja: obiekt zawiera inny, ale części mogą istnieć niezależnie.\n• Kompozycja: wyłączna własność — usunięcie całości usuwa części.\n• Dziedziczenie (generalizacja): podklasa przejmuje pola/zachowania nadklasy (is-a).\n• Implementacja (realizacja): spełnienie kontraktu interfejsu.\n• Zależność: chwilowe użycie (np. parametr metody)."
+}
+,
+{
+  "id": "zio-06",
+  "q": "Model przypadków użycia",
+  "a": "Określa zakres funkcjonalny systemu — jakie funkcje system dostarcza aktorom (rola człowieka lub system zewnętrzny). Przypadek użycia to cel/proces (np. złóż zamówienie).\n• <<include>>: obowiązkowa, wspólna część włączana w przebieg.\n• <<extend>>: opcjonalne rozszerzenie uruchamiane pod określonym warunkiem."
+},
+{
+  "id": "zio-07",
+  "q": "Forward Engineering i Reverse Engineering",
+  "a": "Dwa kierunki przejścia między modelem a kodem.\n• Forward engineering: od wymagań i modelu (diagramy, specyfikacje) do kodu, generacji szkieletów lub schematu bazy.\n• Reverse engineering: od istniejącego programu, kodu lub bazy do dokumentacji, diagramów klas czy ERD (np. analiza legacy).\n• Uwaga: przy round-trip łatwo o rozjazd modelu i kodu."
+},
+{
+  "id": "zio-08",
+  "q": "Profilowanie UML",
+  "a": "Dostosowanie standardowego UML do konkretnej dziedziny lub technologii przez własne rozszerzenia bez zmiany samego metamodelu.\n• Stereotypy (np. <<controller>>, <<entity>>): nowe znaczenie/rola elementu.\n• Tagi (wartości tagowane): pary klucz–wartość (np. {table = \"orders\"}).\n• Ograniczenia: reguły poprawności (np. <<entity>> musi mieć klucz główny)."
+},
+{
+  "id": "zio-09",
+  "q": "Język OCL",
+  "a": "Formalny język zapisu zasad i ograniczeń logicznych dopiętych do modelu UML (najczęściej do diagramu klas), np. saldo >= 0 albo warunki wykonania operacji. Nie zmienia stanu systemu. Główne konstrukcje: inv (zawsze), pre (przed), post (po)."
+},
+{
+  "id": "zio-10",
+  "q": "Persony i historyjki użytkownika",
+  "a": "Persona to profil/rola użytkownika (np. administrator, grupa odbiorców) reprezentująca jego cele i potrzeby. Historyjka użytkownika to krótki opis wymagania funkcjonalnego („Jako [rola], chcę [akcja], aby [cel]”), uzupełniany o kryteria akceptacji (np. walidacja, zapis, komunikat)."
+},
+{
+  "id": "zio-11",
+  "q": "Podejście komponentowe, FDD i TDD",
+  "a": "• Podejście komponentowe: składanie systemów z niezależnych bloków z jasnym interfejsem (reużywalność, łatwiejsze testy, podmiana modułów).\n• FDD: przyrosty mierzone małymi funkcjami biznesowymi (model obiektowy -> lista funkcji -> planowanie -> projektowanie -> budowa i testy per funkcja).\n• TDD: test, który na starcie nie przechodzi (Red) -> minimalny kod (Green) -> refaktoryzacja (Refactor)."
+},
+{
+  "id": "zio-12",
+  "q": "MVC, MVP, MVVM i warianty",
+  "a": "Wzorce oddzielające warstwę prezentacji (UI) od danych i logiki.\n• MVC: Controller obsługuje żądania, zmienia model i wybiera widok.\n• MVP: View przekazuje akcje do Presentera, a Presenter aktualizuje widok w reakcji na zdarzenia.\n• MVVM: ViewModel przygotowuje stan, a widok odświeża się przez wiązania/obserwację.\n• Warianty: np. MVI (jednokierunkowy przepływ stanu), MVVM-C."
+},
+{
+  "id": "zio-13",
+  "q": "Singleton",
+  "a": "Kreacyjny wzorzec projektowy gwarantujący, że klasa ma dokładnie jedną instancję w całym cyklu życia programu i zapewnia do niej globalny punkt dostępu (np. prywatny konstruktor + getInstance()). Warto pamiętać o wadach: globalny stan i trudniejsze testy."
+},
+{
+  "id": "zio-14",
+  "q": "Wzorzec Budowniczy (Builder)",
+  "a": "Kreacyjny wzorzec projektowy oddzielający proces tworzenia złożonego obiektu od jego reprezentacji. Budowniczy to osobna klasa zbierająca dane krok po kroku i zwracająca gotowy obiekt metodą build() (np. Klasa.builder().withName(...).withPhone(...).build())."
+},
+{
+  "id": "zio-15",
+  "q": "Diagram sekwencji - cele, przykłady",
+  "a": "Diagram interakcji UML pokazujący kolejność wymiany komunikatów między obiektami i aktorami w czasie dla konkretnego scenariusza. Ułatwia weryfikację odpowiedzialności, integracji między modułami i przełożenie przebiegu na metody (np. logowanie, płatność, rezerwacja)."
+},
+{
+  "id": "zio-16",
+  "q": "Diagram wdrożenia (deployment diagram)",
+  "a": "Pokazuje fizyczną architekturę uruchomieniową systemu: węzły (serwery, VM, urządzenia, środowiska), wdrożone na nich artefakty/usługi oraz ścieżki i protokoły komunikacji (np. HTTPS, JDBC)."
+},
+{
+  "id": "zio-17",
+  "q": "Diagram komponentów",
+  "a": "Diagram strukturalny UML pokazujący, jak niezależne, wymienne komponenty (np. moduł płatności, autoryzacji, magazynu) komunikują się ze sobą przez interfejsy. Każdy ma własną odpowiedzialność, co ułatwia podmianę i testowanie."
+},
+{
+  "id": "zio-18",
+  "q": "Wzorzec projektowy Adapter",
+  "a": "Strukturalny wzorzec projektowy pozwalający współpracować klasom o niezgodnych interfejsach. Opakowuje istniejący obiekt i tłumaczy wywołania oraz dane na kontrakt oczekiwany przez klienta (np. termometr USA w Fahrenheitach opakowany w adapter zwracający Celsjusze)."
+},
+{
+  "id": "zio-19",
+  "q": "Czym jest system czasu rzeczywistego?",
+  "a": "System deterministyczny, w którym poprawność zależy od wyniku i dotrzymania terminu (deadline'u) — kluczowa jest przewidywalność, nie tylko szybkość. Twardy: awaria / zagrożenie życia lub sprzętu (ABS, poduszka powietrzna). Stanowczy: wynik traci wartość, system działa dalej (radary). Miękki: spadek jakości, system działa (audio, wideo, gry)."
+},
+{
+  "id": "zio-20",
+  "q": "Kompozycja i agregacja",
+  "a": "Zawieranie obiektu w innym (relacje całość–część), różniące się siłą własności i cyklem życia.\n• Kompozycja (pełny romb): wyłączna własność — usunięcie całości usuwa części; zwykle tworzone i zarządzane wewnątrz.\n• Agregacja (pusty romb): luźniejsze powiązanie — części mogą istnieć niezależnie, często przekazywane z zewnątrz."
+}
+
+
+  ]
+}

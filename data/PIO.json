@@ -1,0 +1,101 @@
+{
+  "subject": "Podstawy inżynierii oprogramowania",
+  "cards": [
+{
+  "id": "pip-01",
+  "q": "Suma kontrolna / cyfra kontrolna",
+  "a": "Dodatkowy znak lub wartość wyliczana algorytmicznie z pozostałych cyfr/znaków. Jej celem jest wczesne wykrywanie błędów przy przesyłaniu, przepisywaniu lub przechowywaniu danych (np. PESEL, ISBN, EAN, Luhn). Wykrywa błędy, ale nie gwarantuje ich korekcji ani nie zapewnia bezpieczeństwa kryptograficznego."
+},
+{
+  "id": "pip-02",
+  "q": "XML",
+  "a": "Format zapisu i przenoszenia danych za pomocą własnych, zagnieżdżonych znaczników (struktury drzewiaste). Wady: duży narzut znaków i większe zużycie pamięci/rozmiar niż w JSON-ie. Zalety: wsparcie dla schematów (np. XSD) i dojrzałe standardy wymiany dokumentów."
+},
+{
+  "id": "pip-03",
+  "q": "Cykl życia oprogramowania (SDLC)",
+  "a": "Fazy, przez jakie przechodzi system:\n• analiza wymagań,\n• projektowanie,\n• implementacja,\n• testowanie,\n• wdrażanie,\n• utrzymanie i rozwój\n(oraz opcjonalnie wycofanie systemu; w praktyce fazy często powtarzają się iteracyjnie)."
+},
+{
+  "id": "pip-04",
+  "q": "BPMN – diagram procesów biznesowych",
+  "a": "Standard diagramu opisującego przepływ procesu biznesowego. Główne elementy:\n• zdarzenia: start, koniec (oraz pośrednie),\n• działania: zadania, pętle / podprocesy,\n• przepływy: sekwencja,\n• bramki rozwidleń: XOR (jedna ścieżka), AND (wszystkie), OR (jedna lub więcej),\n• obiekty danych (oraz pule/tory dla podziału odpowiedzialności)."
+},
+{
+  "id": "pip-05",
+  "q": "Struktura projektu systemu informatycznego",
+  "a": "Można ją ująć dwojako:\n1) Jako dokumentację projektu (co system ma robić, jak jest zbudowany, jak się go testuje i utrzymuje): cel i wstęp, wymagania, analiza i modelowanie, architektura, implementacja, testy, wdrażanie i utrzymanie.\n2) Jako strukturę techniczną/warstwową kodu: warstwa prezentacji, warstwa aplikacji (walidacja, uwierzytelnianie/autoryzacja), logika biznesowa, dostęp do danych (oraz integracje i konfiguracja)."
+},
+{
+  "id": "pip-06",
+  "q": "DFD – diagram przepływu danych",
+  "a": "Diagram pokazujący, jak dane krążą w systemie — skąd przychodzą, gdzie są przetwarzane, przechowywane i dokąd trafiają. Przykład: encja zewnętrzna (klient) → proces (walidacja i przetwarzanie) → magazyn danych (zapis do bazy) oraz przepływ danych dalej do kolejnego procesu lub odbiorcy."
+},
+{
+  "id": "pip-07",
+  "q": "Modele wytwarzania oprogramowania",
+  "a": "Główne podejścia do organizacji faz SDLC:\n• Waterfall (kaskadowy) – każda faza po kolei (wymagania → projektowanie → implementacja → testowanie → wdrożenie).\n• Przyrostowy / iteracyjny – system rośnie w kolejnych działających wersjach.\n• Zwinny (Agile, np. Scrum) – praca w krótkich cyklach (sprintach), częste dostarczanie małych modułów i zbieranie feedbacku.\n(Opcjonalnie: model V – nacisk na testy; model spiralny – nacisk na analizę ryzyka)."
+},
+{
+  "id": "pip-08",
+  "q": "Analiza systemu informatycznego – rezultaty",
+  "a": "Określenie i weryfikacja, co system ma robić, w jakim środowisku oraz z jakimi ograniczeniami. Główne rezultaty:\n• wymagania funkcjonalne i niefunkcjonalne,\n• diagramy (np. BPMN, DFD),\n• historyjki użytkownika (user stories) / przypadki użycia,\n• wstępny model danych,\n• zakres systemu oraz ryzyka."
+},
+{
+  "id": "pip-09",
+  "q": "Narzędzia CASE",
+  "a": "Narzędzia wspierające proces wytwarzania oprogramowania (analiza wymagań, projektowanie, diagramy, generowanie kodu np. na podstawie ERD).\n• Typologia: Upper CASE (początkowe etapy, np. przypadki użycia), Lower CASE (generowanie kodu na podstawie modeli), Integrated CASE (łączy oba).\n• Konstrukcja: edytory graficzne, generatory kodu, narzędzia analityczne (oraz centralne repozytorium).\n• Metody: inżynieria wprzód (model → kod/schemat) oraz odwrotna (diagramy na podstawie kodu/bazy)."
+},
+{
+  "id": "pip-10",
+  "q": "Model przyrostowy cyklu życia oprogramowania",
+  "a": "Sposób wytwarzania oprogramowania, w którym system nie powstaje jako całość na końcu, lecz jest dzielony na mniejsze, logiczne części (przyrosty). Każda część dodaje nową funkcjonalność i przechodzi własny cykl: projektowanie, implementację, testowanie (w tym regresję) oraz wdrażanie."
+},
+{
+  "id": "pip-11",
+  "q": "Model kaskadowy (Waterfall)",
+  "a": "Podejście polegające na tworzeniu całego systemu jako gotowej całości. Kolejny etap zaczyna się dopiero po zakończeniu i akceptacji poprzedniego (analiza → projektowanie → implementacja → testowanie → wdrażanie → utrzymanie). Plus: prostota i dokumentacja; minus: kosztowne zmiany i późny odbiór."
+},
+{
+  "id": "pip-12",
+  "q": "Model konceptualny vs model implementacyjny",
+  "a": "Model konceptualny opisuje, co i jak działa z punktu widzenia użytkownika oraz domeny (niezależnie od technologii). Model implementacyjny opisuje, jak to jest konkretnie zrealizowane w kodzie, bazie danych, API i infrastrukturze."
+},
+{
+  "id": "pip-13",
+  "q": "Diagram kontekstowy",
+  "a": "Najbardziej ogólny schemat systemu (DFD poziom 0). Pokazuje cały system jako jeden proces komunikujący się z otoczeniem (encjami zewnętrznymi, np. klientem) za pomocą przepływów danych — bez wchodzenia w wewnętrzne podprocesy i magazyny danych."
+},
+{
+  "id": "pip-14",
+  "q": "Kodowanie danych",
+  "a": "Przyporządkowanie obiektom uporządkowanych symboli w celu identyfikacji, klasyfikacji lub kontroli.\n• sekwencyjne – kolejne liczby,\n• hierarchiczne – pozycje oznaczają kolejne poziomy (np. kraj–miasto–nr),\n• losowe ID (np. UUID) – brak semantyki, trudniejsze do odgadnięcia."
+},
+{
+  "id": "pip-15",
+  "q": "Studium wykonalności",
+  "a": "Analiza, czy budowa systemu ma sens: szacunkowe koszty i zyski, dostępność technologii, gotowość zespołu/użytkowników oraz bezpieczeństwo i prawo.\nRezultaty: decyzja o wdrożeniu (go/no-go), porównanie wariantów, koszty, mapa ryzyk oraz ramy czasowe."
+},
+{
+  "id": "pip-16",
+  "q": "Specyfikacja wymagań",
+  "a": "Zbiór wymagań określających, jak system ma działać, co wykonywać, jakie ma możliwości oraz ograniczenia.\n• funkcjonalne – co system ma wykonywać,\n• niefunkcjonalne – jak ma działać (np. wydajność, bezpieczeństwo, dostępność),\n• ograniczenia, granice systemu oraz formaty danych i interfejsów."
+},
+{
+  "id": "pip-17",
+  "q": "Testowanie oprogramowania",
+  "a": "Sprawdzanie, czy system działa zgodnie z wymaganiami, oraz wykrywanie błędów.\n• Poziomy: jednostkowe (metody/obiekty), integracyjne (współpraca modułów), systemowe (całość) oraz akceptacyjne.\n• Metody: black-box (wejścia/wyjścia bez znajomości kodu), white-box (kod i ścieżki), manualne/automatyczne, funkcjonalne i niefunkcjonalne (wydajność, bezpieczeństwo).\n• Kryteria zakończenia: warunki z planu testów, np. pokrycie kodu, pokrycie funkcjonalności i brak blokerów."
+},
+{
+  "id": "pip-18",
+  "q": "Ocena jakości oprogramowania",
+  "a": "Sprawdzanie, czy i jak dobrze system spełnia narzucone wymagania.\n• Testy funkcjonalne i niefunkcjonalne (np. bezpieczeństwo, obciążenie),\n• Przegląd kodu i dokumentacji (oraz analiza statyczna i metryki),\n• Ocena heurystyczna (użyteczność interfejsu)."
+},
+{
+  "id": "pip-19",
+  "q": "Istota wytwarzania oprogramowania",
+  "a": "To nie tylko pisanie kodu, lecz kontrolowany proces tworzenia rozwiązania lub ulepszenia problemu biznesowego: planowanie, projektowanie, implementacja, testowanie, wdrażanie oraz utrzymanie."
+}
+
+  ]
+}
