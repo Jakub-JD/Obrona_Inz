@@ -1,0 +1,121 @@
+{
+  "subject": "Podstawy aplikacji internetowych",
+  "cards": [
+{
+  "id": "pai-01",
+  "q": "Deskryptory / selektory CSS",
+  "a": "Selektory CSS wskazują elementy HTML dla reguł w postaci selektor { właściwość: wartość; }. Główne rodzaje: znacznikowe/typu (p, h1), klasowe (.btn-primary), identyfikatory (#id), grupowe (h1, h2, h3) oraz pseudoklasy określające stan lub pozycję (a:hover, li:first-child)."
+},
+{
+  "id": "pai-02",
+  "q": "Strukturyzacja i destrukturyzacja danych w JS",
+  "a": "Strukturyzacja (składanie) pakuje zmienne w obiekt/tablicę (np. const imie = \"Ania\"; const wiek = 20; const osoba = { imie, wiek }; — skrótowy zapis bez powtarzania kluczy). Destrukturyzacja rozpakowuje dane do zmiennych: dla obiektów po nazwie/aliasie (const { imie: zmienna, wiek: zmienna2 } = osoba), a dla tablic po pozycji (const [a, b] = tab; const [a, , b] = tab; const [a, ...tab2] = tab)."
+},
+{
+  "id": "pai-03",
+  "q": "CSS box model",
+  "a": "Określa, jak przeglądarka liczy wymiary i odstępy elementu jako 4 warstw: content (treść — sama lub przez width/height) -> padding (odstęp wewnętrzny) -> border (ramka) -> margin (odstęp zewnętrzny). Każdą stronę można ustawiać osobno (np. margin-bottom). W box-sizing: border-box width/height obejmują też padding i border."
+},
+{
+  "id": "pai-04",
+  "q": "Architektura klient–serwer",
+  "a": "Model podziału pracy: klient inicjuje komunikację i wysyła żądanie (renderuje UI, waliduje wstępnie dane), a serwer nasłuchuje, przetwarza logikę, zarządza bazą i odsyła odpowiedź (najczęściej po HTTP/HTTPS — HTML lub API w JSON). Serwer realizuje uwierzytelnianie, autoryzację, reguły biznesowe i kody statusu (2xx, 4xx, 5xx). Warstwa danych przechowuje trwały stan; komunikacja z nią idzie zazwyczaj przez serwer."
+},
+{
+  "id": "pai-05",
+  "q": "Responsywność (RWD)",
+  "a": "Projektowanie stron i aplikacji tak, aby układ i rozmiary elementów dopasowywały się do ekranu i urządzenia bez osobnych wersji strony. Wykorzystuje @media (np. min-width, min-height), elastyczne media (np. max-width: 100%; height: auto;), jednostki względne (%, vw, vh, rem względem html) oraz <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">, aby strona nie była pomniejszana jak desktop."
+},
+{
+  "id": "pai-06",
+  "q": "Różnica między tagline a frazą kluczową (HTML)",
+  "a": "Tagline to hasło reklamowe/wizerunkowe dla odwiedzającego (zwykły tekst na stronie budujący zapamiętanie marki). Fraza kluczowa to słowa wpisywane w wyszukiwarce pod SEO, żeby znaleźć stronę (naturalnie w <title>, <h1>, URL czy treści). Żadne z nich nie ma własnego znacznika HTML."
+},
+{
+  "id": "pai-07",
+  "q": "Opisać dokument HTML5, podać przykładowe znaczniki",
+  "a": "Standardowy, aktualny dokument definiujący strukturę strony od deklaracji <!DOCTYPE html>. Różnice względem starszego HTML: semantyczne sekcje, natywne multimedia bez wtyczek, nowe typy pól w formularzach oraz Web Storage (localStorage, sessionStorage). Znaczniki: dokumentu (html, head, title, body), struktury (header, nav, main, article, section, aside, footer), treści (h1-h6, listy), multimediów (img, video, audio) oraz formularzy."
+},
+{
+  "id": "pai-08",
+  "q": "Protokół HTTP i HTTPS",
+  "a": "HTTP to zestaw reguł komunikacji żądanie–odpowiedź między klientem a serwerem. Klient wysyła metodę (GET, POST, PUT – zastąpienie całości, PATCH – częściowa zmiana, DELETE, HEAD – same nagłówki), zasób i nagłówki (np. autoryzacyjne); serwer zwraca kod statusu, typ danych i treść (np. HTML/JSON). HTTPS dokłada szyfrowanie TLS: certyfikat weryfikuje tożsamość serwera (klucz publiczny/prywatny + CA), a mechanizmy integralności TLS (AEAD/HMAC) wykrywają modyfikację danych."
+},
+{
+  "id": "pai-09",
+  "q": "Formularze HTML5",
+  "a": "Kontener <form> zbierający dane i wysyłający je metodą GET (parametry w URL) lub POST (dane w ciele żądania, poza URL) albo przechwytujący w JS. Atrybuty action i method określają cel i sposób wysyłki. HTML5 dodaje predefiniowane typy <input> (np. email, url, tel) oraz walidację np. required (pole wymagane; nadal potrzebna jest walidacja po stronie serwera)."
+},
+{
+  "id": "pai-10",
+  "q": "Atrybuty walidacji w formularzach HTML5",
+  "a": "Atrybuty natywnej walidacji: required (pole wymagane), pattern (wyrażenie regularne), min/max (zakres wartości, np. liczb lub dat), step (zadany krok zmiany). Typy input email i url sprawdzają format (tel zwykle nie, bez pattern). Walidacja po stronie klienta to tylko UX — nie zastępuje walidacji na serwerze."
+},
+{
+  "id": "pai-11",
+  "q": "Zapytanie o media (Media Queries)",
+  "a": "Mechanizm CSS (@media) umożliwiający warunkowe stosowanie stylów w zależności od parametrów okna lub urządzenia, np. szerokości (min-width/max-width), orientacji (portrait/landscape), typu wyjścia (screen/print) czy motywu. Przykład: @media (min-width: 768px) and (orientation: landscape) { ... }."
+},
+{
+  "id": "pai-12",
+  "q": "Arkusze reguł stylistycznych – zastosowanie",
+  "a": "Arkusze CSS oddzielają warstwę prezentacji od struktury dokumentu HTML. Pozwalają budować wygląd elementów, grupować style (np. w zewnętrznym pliku podpinanym przez <link>) oraz zmieniać je warunkowo w zależności od parametrów, np. szerokości okna czy orientacji urządzenia."
+},
+{
+  "id": "pai-13",
+  "q": "Selektory elementów w CSS",
+  "a": "Wzorce w składni selektor { właściwość: wartość; } wskazujące elementy drzewa DOM: znacznikowe/typu (p, h1), klasowe (.btn-primary), identyfikatory (#id), grupowe (h1, h2, h3), pseudoklasy stanu/pozycji (a:hover, li:first-child) oraz uniwersalny (*)."
+},
+{
+  "id": "pai-14",
+  "q": "Model DOM",
+  "a": "Obiektowa reprezentacja dokumentu HTML w postaci drzewa węzłów, tworzona przez przeglądarkę podczas parsowania kodu. Umożliwia JS dynamiczny odczyt, dodawanie i usuwanie elementów, atrybutów, treści oraz stylów; modyfikacje często wywołują przeliczenie układu i ponowne renderowanie (reflow/repaint)."
+},
+{
+  "id": "pai-15",
+  "q": "JavaScript - zastosowanie i obsługa zdarzeń",
+  "a": "Język skryptowy uruchamiany głównie w przeglądarce, odpowiadający za logikę i interaktywność aplikacji webowych. Modyfikuje treść, style i strukturę w DOM (bez zmiany pliku na serwerze), obsługuje formularze i zdarzenia (np. btn.addEventListener('click', (event) => { ... })), a także wspiera logikę i zapytania asynchroniczne."
+},
+{
+  "id": "pai-16",
+  "q": "Biblioteka jQuery",
+  "a": "Biblioteka JavaScript upraszczająca manipulację DOM, obsługę zdarzeń i zapytania asynchroniczne (AJAX). Selektory przyjmuje przez $() (#id, .klasa, znaczniki np. p), a akcje podpina metodami, np. $(element).on('click', function() { ... }) oraz $(element).text('nowy tekst')."
+},
+{
+  "id": "pai-17",
+  "q": "Framework Bootstrap",
+  "a": "Jeden z najpopularniejszych frontendowych frameworków CSS do szybkiego budowania responsywnych i spójnych interfejsów na bazie gotowych klas. Zawiera predefiniowane style, reguły media (siatka RWD) i stany komponentów, a dodatkowo gotowy JS dla elementów interaktywnych (np. modali czy menu)."
+},
+{
+  "id": "pai-18",
+  "q": "Mechanizm geolokalizacji – obsługa w JavaScript",
+  "a": "Interfejs navigator.geolocation pozwala JS pobrać współrzędne użytkownika (np. getCurrentPosition(), watchPosition()) po wyrażeniu zgody i w bezpiecznym kontekście (HTTPS/localhost). Zastosowania: centrowanie map, wyszukiwanie w pobliżu, wybór najbliższego punktu."
+},
+{
+  "id": "pai-19",
+  "q": "LocalStorage i SessionStorage – obsługa w JavaScript",
+  "a": "Mechanizmy zapisywania danych po stronie klienta w formacie klucz-wartość (tylko stringi, bez automatycznej wysyłki w HTTP). localStorage jest trwały i współdzielony między kartami tego samego origin; sessionStorage jest izolowany do karty i znika po jej zamknięciu. Metody: setItem(klucz, wartość), getItem(klucz), removeItem(klucz), clear()."
+},
+{
+  "id": "pai-20",
+  "q": "Sposoby realizacji asynchroniczności w JavaScript",
+  "a": "Pozwala uruchamiać operacje długotrwałe w tle bez blokowania głównego wątku (i zamrażania strony). Realizuje się ją m.in. przez callbacki, Promise oraz async/await (funkcja async zwraca Promise, używa try/catch do obsługi błędów i czeka na wynik, np. const res = await fetch('...'))."
+},
+{
+  "id": "pai-21",
+  "q": "Typy pól w formularzu HTML",
+  "a": "Element <input> służy do pobierania danych od użytkownika: tekstowe (text, password, email, url, tel), liczbowe (number z min/max/step, range - suwak), daty i czas (date, time), wybór (checkbox, radio - ten sam atrybut name łączy opcje w grupę) oraz przyciski (button, submit)."
+},
+{
+  "id": "pai-22",
+  "q": "Walidacja kodu HTML i CSS",
+  "a": "Sprawdzenie poprawności składni i zgodności ze standardami (np. W3C) za pomocą walidatora lub wstępnie w edytorze. Pozwala wyłapać błędy i utrzymać standard dokumentu: w HTML m.in. zduplikowane id czy złe zagnieżdżenia, a w CSS literówki, brak średników czy niepoprawne jednostki. Nie zastępuje walidacji danych formularza."
+},
+{
+  "id": "pai-23",
+  "q": "SEO - podstawy optymalizacji stron internetowych",
+  "a": "Search Engine Optimization – zestaw działań poprawiających widoczność strony w bezpłatnych (organicznych) wynikach wyszukiwarek i dopasowanie do intencji użytkownika. Obejmuje m.in. tytuły i opisy (title, meta description), jeden nagłówek H1, semantyczny HTML5 zamiast div, mapę strony (sitemap.xml) oraz plik dla robotów (robots.txt), co ułatwia ich przetwarzanie."
+}
+
+  ]
+}

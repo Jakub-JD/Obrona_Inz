@@ -1,0 +1,51 @@
+{
+  "subject": "Programowanie apliakcji w chmurze obliczeniowej",
+  "cards": [
+{
+  "id": "paco-01",
+  "q": "Konteneryzacja oraz kontenery systemowe i aplikacyjne",
+  "a": "Konteneryzacja to uruchamianie oprogramowania w lekkim, przenośnym i odizolowanym środowisku z zależnościami. Kontenery aplikacyjne to zwykle jeden główny proces (np. w sklepie: front, backend, baza). Kontenery systemowe dają całe środowisko zbliżone do OS z wieloma procesami. Haczyk: Docker zakłada 1 główny proces (nie pełny OS); systemowy da się wymusić, ale to antywzorzec."
+},
+{
+  "id": "paco-02",
+  "q": "Wirtualizacja w Linuxie",
+  "a": "Mechanizm uruchamiania wielu maszyn wirtualnych (VM) na jednym hoście przez hiperwizor (CPU, RAM, dyski, sieć, izolacja). Typy: Typ 1 (bezpośrednio / w jądrze, np. KVM) oraz Typ 2 (hosted, jako program w istniejącym OS, np. VirtualBox). KVM jest wbudowany w jądro Linuxa, a QEMU odpowiada za emulację sprzętu i obsługę VM."
+},
+{
+  "id": "paco-03",
+  "q": "Docker",
+  "a": "Najpopularniejsza platforma konteneryzacji aplikacyjnej: buduje obrazy z Dockerfile, zapisuje w rejestrze (np. Docker Hub) i uruchamia jako kontenery. Dockerfile to instrukcja budowy, obraz to niemodyfikowalny szablon, a Docker Compose uruchamia wielokontenerowe aplikacje z pliku. Haczyki: trwałe dane w volumes, Compose to nie K8s."
+},
+{
+  "id": "paco-04",
+  "q": "Technologie chmurowe ",
+  "a": "Sposób wykorzystywania zasobów dostawców chmurowych: IaaS (maszyny, sieci, dyski – zarządzasz OS i aplikacją), CaaS (środowisko do uruchamiania kontenerów), PaaS (gotowe środowisko uruchomieniowe – skupiasz się na kodzie i konfiguracji), SaaS (gotowa aplikacja przez sieć). Haczyki: model współdzielonej odpowiedzialności i ryzyko vendor lock-in."
+},
+{
+  "id": "paco-05",
+  "q": "Przykłady dostawców chmurowych",
+  "a": "Globalni dostawcy ogólnego przeznaczenia (IaaS/PaaS/CaaS): Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP). Specjalizowany dostawca SaaS/PaaS (CRM): Salesforce. Haczyk: Salesforce nie jest klasyczną chmurą infrastrukturalną (IaaS) jak Wielka Trójka."
+},
+{
+  "id": "paco-06",
+  "q": "Zalety i wady chmury obliczeniowej",
+  "a": "Zalety: elastyczność i skalowalność, model pay-as-you-go (płacimy za faktyczne zużycie), szybkie wdrażanie (gotowe usługi), mniejszy narzut utrzymania. Wady: ryzyko nieprzewidywalnych kosztów (przy złej konfiguracji/egress), zależność od sieci i opóźnień, ograniczony dostęp i wpływ na fizyczną infrastrukturę (oraz ryzyko vendor lock-in)."
+},
+{
+  "id": "paco-07",
+  "q": "Load balancing (równoważenie obciążenia)",
+  "a": "Mechanizm rozdzielania ruchu i zapytań między wiele instancji usług dla wydajności, dostępności i odporności na awarie. Algorytmy: Round Robin (po kolei), Least Connections (najmniej połączeń), Weighted (względem wagi/wydajności). Rodzaje: L4 (po IP/portach), L7 (po URL/nagłówkach – różne usługi), DNS (kierowanie między lokalizacjami/adresami). Haczyk: nie zastępuje auto-scalingu."
+},
+{
+  "id": "paco-08",
+  "q": "Obsługa pamięci masowych w chmurze komputerowej",
+  "a": "Przechowywanie danych na zdalnych serwerach dostawcy zamiast lokalnie. Modele: object storage (dane + metadane + klucz), block storage (surowe wirtualne dyski formatowane przez użytkownika), file storage (pliki i foldery, współdzielenie). Zalety: dostęp z dowolnego miejsca, odporność na awarie, kopia zapasowa poza miejscem pracy. Haczyki: Google Drive to SaaS, a backup wymaga wersjonowania/snapshotów."
+},
+{
+  "id": "paco-09",
+  "q": "Chmura obliczeniowa a centrum obliczeniowe (data center)",
+  "a": "Oba służą do przechowywania danych, uruchamiania aplikacji i obsługi usług IT. Różnica polega na tym, kto posiada infrastrukturę, zarządza nią i jak z niej korzysta: data center to własne serwerownie (CapEx, pełna kontrola i utrzymanie), a chmura to wynajem zasobów od dostawcy (OpEx, współdzielona odpowiedzialność)."
+}
+
+  ]
+}

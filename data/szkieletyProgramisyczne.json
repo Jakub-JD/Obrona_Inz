@@ -1,0 +1,90 @@
+{
+  "subject": "Szkielety programisyczne aplikacji internetowych",
+  "cards": [
+{
+  "id": "spwai-01",
+  "q": "Struktura w React",
+  "a": "W React struktura opiera się na komponentach, czyli funkcjach zwracających JSX (składnię łączącą UI z JS). Działa na jednokierunkowym przepływie danych (props) i zmianach stanu, po których React przelicza komponenty i aktualizuje potrzebną część UI."
+},
+{
+  "id": "spwai-02",
+  "q": "Komponenty stanowe i bezstanowe w bibliotece React",
+  "a": "Komponenty stanowe posiadają własny stan zmieniający się w czasie (np. przez useState), a bezstanowe nie mają własnego stanu i renderują widok na podstawie przekazanych argumentów (props). Mogą jednak zawierać np. przyciski wywołujące funkcje zmiany stanu przekazane od rodzica."
+},
+{
+  "id": "spwai-03",
+  "q": "JWT",
+  "a": "JWT to token oparty na formacie JSON, służący do uwierzytelniania użytkowników. Zawiera dane (claims) i termin przedawnienia (exp) – są one zakodowane (Base64URL), nie zaszyfrowane, więc można je odczytać bez klucza. Klucz służy do podpisu i potwierdzenia jego integralności."
+},
+{
+  "id": "spwai-04",
+  "q": "React: SPA, JSX, Virtual-DOM",
+  "a": "SPA ładuje jeden dokument HTML, a nawigacja działa po stronie klienta bez przeładowania – router/aplikacja obsługuje ścieżki i dołącza/renderuje komponent dla danej podstrony. JSX to rozszerzenie składni JS pozwalające opisywać UI w formie zbliżonej do HTML. Virtual DOM to wirtualna reprezentacja drzewa UI – po zmianie React buduje nowe drzewo, porównuje je z poprzednim (rekoncyliacja) i nanosi tylko minimalne zmiany w prawdziwym DOM."
+},
+{
+  "id": "spwai-05",
+  "q": "Framework Laravel",
+  "a": "Laravel to jeden z najpopularniejszych szkieletów dla PHP. Klasycznie tworzy stronę po stronie serwera i wysyła do klienta (MPA). Wykorzystuje MVC, prosty routing z potokiem middleware oraz wbudowany ORM (Eloquent). Posiada narzędzie CLI (php artisan) generujące m.in. kontrolery i modele oraz ochronę przed SQL Injection, CSRF i XSS."
+},
+{
+  "id": "spwai-06",
+  "q": "Cechy charakterystyczne Node",
+  "a": "Node.js to środowisko uruchomieniowe JS po stronie serwera. Jest jednowątkowe, oparte na asynchronicznym, nieblokującym I/O (Event Loop) i ma ogromny ekosystem gotowych bibliotek (npm)."
+},
+{
+  "id": "spwai-07",
+  "q": "Asynchroniczny model sterowany zdarzeniami w Node",
+  "a": "W Node główny wątek nie blokuje się na operacji I/O – zwraca Promise, a Event Loop w tym czasie obsługuje inne żądania. Po zakończeniu operacji (np. await prisma...) funkcja async wznawia wykonanie w tym miejscu."
+},
+{
+  "id": "spwai-08",
+  "q": "Struktura i zawartość pliku package.json",
+  "a": "package.json to manifest (plik konfiguracyjny / metadane) projektu np. w Node.js. Opisuje metadane (nazwa, wersja), skrypty CLI, zależności (dependencies vs devDependencies) oraz reguły środowiska (np. type, engines)."
+},
+{
+  "id": "spwai-09",
+  "q": "koncepcja warstwy posrenidiej za pomoca middleware w express",
+  "a": "Express to framework dla Node dodający wygodny routing, middleware oraz obsługę req/res (np. app.get, app.post). Middleware to funkcje uruchamiane przed trasami lub przed konkretnym handlerem: app.use(fn) działa szeroko/prefiksowo, a app.get(path, mw, handler) wpina krok przed trasą. next() przekazuje sterowanie dalej w łańcuchu."
+},
+{
+  "id": "spwai-10",
+  "q": "Express.js - mechanizmy dostarczane",
+  "a": "Express to framework dla Node ułatwiający budowę backendu: routing (ścieżki, metody), rozszerzone obiekty req i res (np. req.body, res.status – na bazie http z Node), łańcuchy middleware w kolejności rejestracji, wbudowane middleware (np. express.json()) oraz obsługa odpowiedzi. next() wywołuje kolejny krok w łańcuchu."
+},
+{
+  "id": "spwai-11",
+  "q": "Praca z MongoDB za pomocą Mongoose",
+  "a": "Mongoose to biblioteka ODM (nie ORM – dla dokumentów, nie SQL) dla Node do kontaktu z MongoDB: łączy z bazą, definiuje strukturę dokumentów (Schema + walidacja) i daje API CRUD (Model)."
+},
+{
+  "id": "spwai-12",
+  "q": "Rodzaje testów w aplikacjach webowych",
+  "a": "Testy w aplikacjach webowych (np. SPA): jednostkowe (izolowane funkcje/komponenty), integracyjne (współpraca modułów, API + DB), API (np. Postman), wydajnościowe/obciążeniowe (np. JMeter) oraz bezpieczeństwa (plus opcjonalnie E2E w przeglądarce)."
+},
+{
+  "id": "spwai-13",
+  "q": "Angular – framework warstwy prezentacji",
+  "a": "Angular to oparty na TypeScript framework do budowy frontendu (głównie SPA – przechodzenie między widokami bez przeładowania strony). Buduje UI za pomocą komponentów i szablonów, a routing przełącza widoki. W stosie z Mongo, Express i Node tworzy MEAN."
+},
+{
+  "id": "spwai-14",
+  "q": "Symfony – framework PHP",
+  "a": "Symfony to framework napisany w PHP do tworzenia aplikacji internetowych; daje gotowe narzędzia do organizacji kodu, uwierzytelniania i pracy z bazą (najczęściej przez Doctrine ORM). Wykorzystuje MVC, routing i kontrolery."
+},
+{
+  "id": "spwai-15",
+  "q": "MPA vs SPA – różnice w architekturze aplikacji webowych",
+  "a": "MPA: żądanie HTTP zwraca nowy dokument HTML i przeładowuje stronę. SPA: router po stronie klienta podmienia komponenty w DOM bez przeładowania (nadal może pobierać dane z API)."
+},
+{
+  "id": "spwai-16",
+  "q": "MPA (Multi-Page Application) – idea, wady i zalety",
+  "a": "MPA to architektura, w której każda podstrona ma własny dokument HTML; żądanie pobiera stronę i ją przeładowuje. Zalety: szybszy pierwszy HTML bez czekania na JS, prostsza warstwa klienta, przeładowanie czyści pamięć JS. Wady: wolniejsze przejścia między widokami, większe obciążenie serwera, trudniejsza bogata interaktywność."
+}
+
+
+
+
+
+  ]
+}

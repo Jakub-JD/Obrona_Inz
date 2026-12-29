@@ -1,0 +1,137 @@
+{
+  "subject": "Programowanie aplikacji internetowych",
+  "cards": [
+{
+  "id": "progai-01",
+  "q": "SQL injection",
+  "a": "Podatność, gdy dane wejściowe są doklejane bezpośrednio do zapytania SQL, co pozwala zmienić jego strukturę i wymusić wykonanie własnych poleceń (np. komentarz -- odcinający resztę lub OR 1=1). Obrona: zapytania parametryzowane (prepared statements), ORM z bindowaniem (uwaga na raw SQL), walidacja danych oraz minimalne uprawnienia konta bazodanowego."
+},
+{
+  "id": "progai-02",
+  "q": "Użycie haszowania w aplikacjach internetowych",
+  "a": "Funkcja kryptograficzna działająca w jednym kierunku, zamieniająca dowolny ciąg znaków na skrót o stałej długości. Stosowana do przechowywania haseł (przy logowaniu haszuje się wpisane hasło i porównuje ze skrótem w bazie), indeksów/kluczy i integralności danych. Sól (unikalna, w bazie) i pieprz (sekretny klucz poza bazą) sprawiają, że identyczne hasła nie dają tych samych wyników; do haseł używa się m.in. Argon2id lub bcrypt."
+},
+{
+  "id": "progai-03",
+  "q": "Różnica między HTTP i HTTPS oraz przesyłanie tokena",
+  "a": "HTTP i HTTPS to protokoły komunikacji klient-serwer określające format danych i sposób wymiany żądań/odpowiedzi. HTTPS szyfruje ruch przez TLS oraz weryfikuje tożsamość serwera certyfikatem (klucz prywatny pozostaje na serwerze). Token przesyła się w nagłówku Authorization (np. Bearer) lub w ciasteczku (HttpOnly, Secure, SameSite), ale tylko w HTTPS jest chroniony przed podsłuchem."
+},
+{
+  "id": "progai-04",
+  "q": "Ciasteczka w HTTPS i sesja",
+  "a": "Sesja utrzymuje stan użytkownika (zwykle po stronie serwera, choć bywa też w tokenach/podejściach hybrydowych). Ciasteczko przechowuje pary klucz-wartość i przeglądarka dokleja je automatycznie w nagłówku Cookie, gdy pasują reguły (domena, ścieżka, ważność, SameSite, CORS). Flagi: HttpOnly (blokuje odczyt z JS), Secure (tylko HTTPS), SameSite (ochrona przed CSRF)."
+},
+{
+  "id": "progai-04",
+  "q": "Ciasteczka w HTTPS i sesja",
+  "a": "Sesja utrzymuje stan użytkownika (zwykle po stronie serwera, choć bywa też w tokenach/podejściach hybrydowych). Ciasteczko przechowuje pary klucz-wartość i przeglądarka dokleja je automatycznie w nagłówku Cookie, gdy pasują reguły (domena, ścieżka, ważność, SameSite, CORS). Flagi: HttpOnly (blokuje odczyt z JS), Secure (tylko HTTPS), SameSite (ochrona przed CSRF)."
+},
+{
+  "id": "progai-05",
+  "q": "MVC (Model-View-Controller)",
+  "a": "Architektura dzieląca aplikację na 3 warstwy: Model (dane, dostęp do nich i reguły biznesowe), View (warstwa prezentacji/UI) oraz Controller (pośrednik odbierający żądania, wywołujący operacje na modelu i zwracający HTML lub dane). Haczyki na obronę: unikanie 'grubego kontrolera' oraz odróżnienie SSR MVC od SPA + API."
+},
+{
+  "id": "progai-06",
+  "q": "Typy danych w PHP oraz =, ==, ===",
+  "a": "PHP ma typy proste/skalarne (int, float, string, bool), złożone (array, object) i specjalne (null, resource). Jest dynamicznie i słabo typowane (typ wynika z wartości, może się zmieniać i bywa konwertowany automatycznie; strict_types=1 zaostrza sygnatury). Operatory: = przypisanie, == porównanie luźne z rzutowaniem ('5' == 5 -> true), === ścisłe (ten sam typ i wartość)."
+},
+{
+  "id": "progai-07",
+  "q": "Ciągi i wyrażenia regularne w PHP",
+  "a": "Ciągi zapisuje się w '...' (tekst dosłowny) lub \"...\" (interpolacja zmiennych i sekwencje ucieczki); przy UTF-8 używa się funkcji mb_* zamiast bajtowego strlen(). Wyrażenia regularne (PCRE) służą do dopasowywania, walidacji i wyszukiwania wzorców: preg_match(pattern, subject) sprawdza dopasowanie (zwraca 1/0/false), a preg_replace(pattern, replacement, subject) podmienia dopasowane fragmenty."
+},
+{
+  "id": "progai-08",
+  "q": "Wyjątki w PHP",
+  "a": "Mechanizm obsługi błędów w czasie wykonywania programu, który pozwala nie zepsuć jego przepływu. throw wyrzuca wyjątek, try obejmuje kod, w którym może wystąpić, catch (Typ $e) przechwytuje i obsługuje błąd, a finally wykonuje się zawsze (niezależnie od wyjątku). Haczyki na obronę: hierarchia Throwable (Exception vs. Error), kolejność catch oraz return w finally."
+},
+{
+  "id": "progai-09",
+  "q": "Żądanie i odpowiedź HTTP",
+  "a": "Żądanie to wiadomość klienta do serwera (metoda i ścieżka np. POST /api/login, nagłówki m.in. Host, Content-Type, Cookie/Authorization, opcjonalne ciało wejściowe). Odpowiedź to komunikat zwrotny serwera (kod statusu 2xx-5xx, nagłówki np. Content-Type, Set-Cookie, opcjonalne ciało wyjściowe). Haczyki: 401 vs 403 oraz idempotentność metod."
+},
+{
+  "id": "progai-10",
+  "q": "Konfiguracja PHP",
+  "a": "Konfiguracja PHP opiera się głównie na pliku php.ini (oraz ustawieniach SAPI). Ustawia się w nim m.in. display_errors (czy wypisywać błędy w odpowiedzi HTTP — na prod. Off), log_errors (logowanie do pliku), memory_limit (maks. pamięć na proces/żądanie), upload_max_filesize i post_max_size. Haczyki: post_max_size >= upload_max_filesize, ograniczenia ini_set() oraz osobne php.ini dla CLI i web."
+},
+{
+  "id": "progai-11",
+  "q": "Tablice asocjacyjne w PHP",
+  "a": "Tablice typu array z jawnymi kluczami (np. tekstowymi) zamiast osobnego typu mapy/słownika. Wspierają iterację po kluczu i wartości (foreach). isset() zwraca false dla brakującego klucza oraz dla null (do samego klucza służy array_key_exists()). Porównania: == sprawdza te same pary klucz-wartość, === wymaga dodatkowo tej samej kolejności i typów."
+},
+{
+  "id": "progai-12",
+  "q": "Dostęp do parametrów żądania w PHP",
+  "a": "Zapewniają go tablice superglobalne (asocjacyjne), uzupełniane automatycznie: $_GET (parametry z URL), $_POST (dane z formularza), $_REQUEST (połączenie GET, POST i COOKIE — lepiej unikać), $_COOKIE (ciasteczka przysłane w żądaniu) oraz $_SERVER (metadane serwera, np. metoda, Content-Type). Dla JSON-a i PUT/PATCH używa się php://input."
+},
+{
+  "id": "progai-13",
+  "q": "Globalne tablice asocjacyjne w PHP",
+  "a": "Superglobale ($_GET, $_POST, $_COOKIE, $_SERVER, $_FILES, $_SESSION po session_start()) to tablice asocjacyjne dostępne wszędzie bez global. $_COOKIE służy tylko do odczytu (ustawia się przez setcookie()), JSON nie trafia do $_POST (czyta się php://input), a $_REQUEST lepiej unikać. Każde wejście wymaga walidacji."
+},
+{
+  "id": "progai-14",
+  "q": "Model modułowej aplikacji internetowej",
+  "a": "Modułowa aplikacja dzieli system na niezależne, odseparowane części zamiast jednego pliku. Zawiera wspólny rdzeń (konfiguracja, middleware, baza danych, routing) oraz moduły domenowe (np. produkty, zamówienia, użytkownicy), w których rozdziela się kontroler (HTTP), serwis (logika biznesowa) i repozytorium (dane). Całością steruje jeden punkt wejścia (front controller)."
+},
+{
+  "id": "progai-15",
+  "q": "Metody walidacji parametrów z formularzy w PHP",
+  "a": "Walidacja danych w PHP polega na sprawdzeniu czy przesłane dane spełniają wymagania typu, formatu, zakresu i reguł biznesowych zanim trafią do logiki/bazy. Metody: wyrażenia regularne (preg_match), wbudowane filtry (filter_var($dane, FILTER_VALIDATE_EMAIL)), sprawdzanie typów/zakresów (is_int, mb_strlen, DateTimeImmutable) oraz biblioteki walidacyjne. Haczyki: walidacja != sanityzacja != escapowanie, pułapka empty('0'), brak zaufania do walidacji w JS."
+},
+{
+  "id": "progai-16",
+  "q": "Filtry w PHP (FILTER_INPUT, FILTER_VAR)",
+  "a": "Wbudowane funkcje do walidacji i czyszczenia danych. filter_var($wartosc, $filter, $opcje) działa na dowolnej zmiennej/tablicy w pamięci, a filter_input($typ, $nazwaKlucza, $filter, $opcje) czyta bezpośrednio z wejścia żądania (INPUT_GET, INPUT_POST, INPUT_COOKIE; bez $_SESSION i $_FILES). Przy FILTER_VALIDATE_* sprawdzaj === false, a SANITIZE nie zastępuje escapowania HTML ani prepared statements."
+},
+{
+  "id": "progai-17",
+  "q": "Definicja klasy w PHP, praca z obiektami",
+  "a": "Klasa w PHP to szablon pól i metod, a obiekt to jej konkretna instancja tworzona przez new. Klasa ma konstruktor, typowane właściwości i własne metody (enkapsulacja przez public/protected/private)."
+},
+{
+  "id": "progai-18",
+  "q": "Dostęp do baz danych w PHP – interfejs mysqli i PDO",
+  "a": "mysqli i PDO to dwa główne sposoby łączenia z bazami danych w PHP. mysqli obsługuje wyłącznie MySQL/MariaDB, a PDO (PHP Data Objects) zapewnia wspólny interfejs dla wielu silników baz relacyjnych. Konfigurujemy połączenie i za pomocą instancji klasy wykonujemy zapytania — w tym prepared statements (definiowanie szablonu zapytania i późniejsze bindowanie danych)."
+},
+{
+  "id": "progai-19",
+  "q": "Bezpieczeństwo aplikacji internetowych w PHP – zagrożenia i mechanizmy",
+  "a": "Bezpieczeństwo wiąże się z konkretnymi zagrożeniami: XSS (escapowanie wyjścia HTML, np. htmlspecialchars()), SQL Injection (oddzielenie SQL od danych przez prepared statements), hasła (password_hash() i password_verify(), bez md5/sha1), kontrola uprawnień (role i własność zasobu po stronie serwera) oraz CSRF (tokeny w sesji weryfikowane przez hash_equals(), aby odrzucać żądania z obcych stron)."
+},
+{
+  "id": "progai-20",
+  "q": "Transmisja danych z serwera w trybie asynchronicznym – AJAX, jQuery i PHP",
+  "a": "Asynchroniczna transmisja danych pozwala wysłać żądanie w tle bez blokowania strony. AJAX to sposób komunikacji (nie biblioteka) umożliwiający wymianę danych z serwerem bez przeładowania. jQuery to starsza biblioteka JS dająca skróty do DOM i AJAX, dziś zwykle zastępowana przez wbudowane fetch() w funkcji async z await. PHP odbiera żądanie i odsyła odpowiedź (najczęściej JSON), a JS podmienia tylko konkretny węzeł DOM."
+},
+{
+  "id": "progai-21",
+  "q": "Aktualne platformy do tworzenia aplikacji internetowych",
+  "a": "Popularne zestawy to m.in. React na frontend (często z Next.js) + Node.js na backend (runtime, zwykle z Express/NestJS), Spring Boot dla Javy, ASP.NET Core dla C# oraz Laravel dla PHP (fullstack/API). Obok nich funkcjonują m.in. Python (Django/FastAPI), Vue/Angular oraz narzędzia low-code/AI."
+},
+{
+  "id": "progai-22",
+  "q": "Ataki XSS",
+  "a": "Ataki XSS polegają na wstrzyknięciu do strony złośliwego kodu (np. JS) wykonywanego w przeglądarce ofiary. Ochrona to m.in. kodowanie znaków na wyjściu HTML (np. htmlspecialchars(), Blade {{ }}), ciasteczka z flagą HttpOnly (JS nie odczyta ich przez document.cookie) oraz CSP."
+},
+{
+  "id": "progai-23",
+  "q": "Co to jest emulacja sesji HTTP",
+  "a": "Emulacja sesji HTTP to zasymulowanie sesji użytkownika do testowania aplikacji bez otwierania przeglądarki (np. przez utrzymywanie ciasteczek lub tokenów między żądaniami). Stosuje się ją m.in. w testach obciążeniowych (JMeter) oraz przy sprawdzaniu API (Postman)."
+},
+{
+  "id": "progai-24",
+  "q": "Fetch API",
+  "a": "Fetch API to wbudowany w przeglądarkę interfejs do asynchronicznej komunikacji HTTP. Wysyłamy żądanie, a aplikacja nie blokuje się, tylko działa dalej. async oznacza funkcję, a await fetch() czeka na rozstrzygnięcie Promise. Kod JS działa na jednym wątku — warstwa sieciowa przeglądarki obsługuje zapytanie w tle, a po rozwiązaniu Promise Event Loop wznawia funkcję."
+},
+{
+  "id": "progai-25",
+  "q": "Operacje na plikach tekstowych w PHP",
+  "a": "Szybkie operacje (małe pliki): file_get_contents(ścieżka) – cały plik do stringa; file(ścieżka) – tablica linii; file_put_contents(ścieżka, dane) – zapis (z FILE_APPEND dopisuje). Strumienie (duże pliki/logi): fopen(ścieżka, tryb) (r – odczyt, a – dopisywanie, c+ – odczyt/zapis), fgets(uchwyt) – linia po linii, fwrite(uchwyt, fragment) – zapis fragmentu, fclose(uchwyt) – zamknięcie. Warto pamiętać o blokadach (LOCK_EX)."
+}
+
+
+  ]
+}

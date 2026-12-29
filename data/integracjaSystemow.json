@@ -1,0 +1,42 @@
+{
+  "subject": "Integracja systemów",
+  "cards": [
+{
+  "id": "is-01",
+  "q": "Scharakteryzować i porównać SOAP i REST",
+  "a": "Określają sposób wymiany informacji między systemami. SOAP to protokół (XML, niezależny od HTTP — może działać np. przez SMTP). REST to styl architektoniczny, nie protokół (najczęściej HTTP + JSON, choć format może być dowolny; operuje na zasobach przez URI np. /produkty/42, metodach i kodach statusu HTTP)."
+},
+{
+  "id": "is-02",
+  "q": "Architektura monolityczna i usługowa – zalety i wady",
+  "a": "Monolityczna: jedna aplikacja budowana i wdrażana jako całość (prostsze na start, łatwiejsze testy, szybsza komunikacja wewnętrzna; wady: cięższe skalowanie, trudniejsze niezależne wdrażanie). Usługowa: system rozbity na niezależne usługi komunikujące się między sobą (niezależne wdrażanie, łatwe skalowanie, dobór technologii, lepsza praca w zespołach; wady: wolniejsza komunikacja, większe koszty utrzymania)."
+},
+{
+  "id": "is-03",
+  "q": "Poziomy implementacji REST API (model Richardsona)",
+  "a": "0 – jeden endpoint (zwykle tylko do przesyłu danych / RPC). 1 – wiele URI reprezentujących zasoby. 2 – poprawne metody i kody statusu HTTP. 3 – wszystko poprzednie oraz linki do powiązanych i dostępnych operacji dla zasobu (HATEOAS)."
+},
+{
+  "id": "is-04",
+  "q": "Mechanizm przesyłania danych w formacie JSON – przykłady i użycie",
+  "a": "JSON to lekki format danych oparty na parach klucz–wartość (oraz tablicach), standard dla REST API, SPA i komunikacji między systemami. Mapuje klucze na przesyłane/odbierane wartości, często w operacjach CRUD. Haczyk: brak natywnego schematu i typów dat/decimal."
+},
+{
+  "id": "is-05",
+  "q": "Protokół MQTT",
+  "a": "Lekki, binarny protokół publish/subscribe. Publisher publikuje wiadomości na temat, Subscriber je odbiera, a Broker pośredniczy i rozsyła je po tematach do wszystkich subskrybujących klientów. Haczyki: to protokół (nie konkretny broker), a przy QoS 1/2 warto pamiętać o duplikatach i idempotentności."
+},
+{
+  "id": "is-06",
+  "q": "Architektura sterowana zdarzeniami (EDA)",
+  "a": "Sposób projektowania, w którym komunikacja między komponentami opiera się na zdarzeniach. W topologii brokera zainteresowane procesy same przechwytują zdarzenia (luźne sprzężenie). W topologii mediatora/orkiestratora centralny moduł wskazuje kolejne procesy i kontroluje przebieg."
+},
+{
+  "id": "is-07",
+  "q": "Przetwarzanie sieciowe i chmurowe w integracji systemów",
+  "a": "Przetwarzanie sieciowe to wymiana danych i operacji między komputerami/systemami po sieci (np. frontend, backend, BD przez HTTP/REST). Przetwarzanie chmurowe to korzystanie z zasobów dostawcy (np. Google Cloud, Microsoft Azure): IaaS (serwery, sieci, dyski – sami zarządzamy), PaaS (środowisko do tworzenia aplikacji), SaaS (gotowe aplikacje)."
+}
+
+
+  ]
+}
