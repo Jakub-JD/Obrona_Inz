@@ -17,6 +17,11 @@
     "noSql.json",
     "PIO.json",
     "zientarski.json",
-    "ZIO.json"
+    "ZIO.json",
+    "integracjaSystemow.json",
+    "pawcho.json",
+    "podstawyAplikacjiInternetowych.json",
+    "programowanieAplikacjiInternetowych.json",
+    "szkieletyProgramisyczne.json"
   ]
 }
