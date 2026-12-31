@@ -1,0 +1,35 @@
+{
+  "subject": "Interakcja człowiek-komputer",
+  "cards": [
+{
+  "id": "ick-01",
+  "q": "Reguła Millera w HCI",
+  "a": "Pamięć robocza człowieka potrafi jednocześnie utrzymać i przetwarzać ograniczoną liczbę elementów (średnio 7, tzw. 7 ± 2). Długie listy i nadmiar akcji naraz zwiększają czas szukania oraz liczbę pomyłek. W UI pomaga grupowanie (chunking), wyraźne nagłówki oraz przenoszenie opcji rzadziej używanych do szczegółów zamiast na pierwszy plan."
+},
+{
+  "id": "ick-02",
+  "q": "Elementy interfejsu użytkownika",
+  "a": "Elementy UI służą do komunikacji między człowiekiem a systemem: wejściowe (pozwalają na interakcje i wprowadzanie danych, np. przyciski, pola, gesty), wyjściowe (komunikują stan, wynik i błędy) oraz strukturalne (porządkują treść i hierarchię). W HCI kluczowe są też czytelne sygnały działania i sprzężenie zwrotne."
+},
+{
+  "id": "ick-03",
+  "q": "Dostępność (Accessibility) i wytyczne WCAG",
+  "a": "Dostępność to projektowanie interfejsów tak, aby mogły z nich korzystać osoby z różnymi ograniczeniami (wzrok, słuch, ruch, poznanie) oraz w trudnych warunkach (np. obsługa jedną ręką, silne słońce). WCAG porządkuje te wymagania w 4 filarach: Postrzegalność (kontrast, alt, napisy, nie tylko kolor), Funkcjonalność (klawiatura, gesty, czytniki), Zrozumiałość (przewidywalność, jasne błędy), Solidność (semantyczny kod czytelny dla maszyn/asyst). Poziomy zgodności: A, AA, AAA."
+},
+{
+  "id": "ick-04",
+  "q": "Heurystyki Nielsena, ocena heurystyczna i model KLM",
+  "a": "Heurystyki Nielsena to 10 zasad użyteczności (lista kontrolna): widoczność stanu, zgodność z rzeczywistością, kontrola i swoboda, spójność/konwencja w obrębie systemu, zapobieganie błędom, rozpoznawanie zamiast przypominania, elastyczność i efektywność, estetyka i minimalizm, obsługa błędów, pomoc i dokumentacja. Ocena heurystyczna wypisuje problemy, przypisuje heurystykę i wagę (0–4). KLM szacuje czas prostego zadania dla eksperta bez błędów przez sumę czasów mikro-operacji (K, P, H, D, M, R)."
+},
+{
+  "id": "ick-05",
+  "q": "Metody oceny jakości interfejsu bez udziału użytkownika: LUT i WUP",
+  "a": "LUT (lista użyteczności) – inspekcja interfejsu na podstawie gotowej checklisty; sprawdza punkt po punkcie zgodność ekranu z wymaganiami. WUP (wędrówka użytkownika / poznawcza) – krokowa symulacja przejścia nowego użytkownika przez zadanie; w każdym kroku ocenia się, czy zauważy kontrolkę, skojarzy ją z celem i po akcji rozpozna postęp (łatwość nauki)."
+}
+
+
+
+
+
+  ]
+}

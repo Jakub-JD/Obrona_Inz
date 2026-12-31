@@ -1,0 +1,37 @@
+{
+  "subject": "Usuniete",
+  "cards": [
+{
+  "id": "usuniete-01",
+  "q": "Bazy operacyjne (OLTP) i analityczne (OLAP / hurtownie danych)",
+  "a": "Bazy operacyjne (OLTP, np. MySQL) obsługują bieżące transakcje i pojedyncze rekordy (zapis, edycja, usuwanie). Bazy analityczne (OLAP, hurtownie danych) gromadzą zintegrowane dane historyczne na dużych wolumenach pod agregacje, raportowanie, BI oraz eksplorację danych (szukanie zależności, wzorców i anomalii)."
+},
+{
+  "id": "usuniete-02",
+  "q": "Role w zespole projektowym (podejście klasyczne i Scrum)",
+  "a": "Role zależą od metodyki (kaskadowa vs zwinna), ale zwykle obejmują zarządzanie procesem, wymaganiami, wytwarzaniem i jakością. Podejście klasyczne: Project Manager (harmonogram, budżet, zasoby, kontrola), Analityk biznesowy (wymagania od klienta), Architekt (projekt, technologie, komunikacja, bezpieczeństwo), Programista (implementacja), Tester/QA (weryfikacja jakości). Scrum: Product Owner (funkcje i priorytety w backlogu), Scrum Master (dba o proces Scrum i usuwa przeszkody — nie jest szefem), Developers (wszyscy tworzący przyrost, w tym programiści i testerzy)."
+},
+{
+  "id": "usuniete-03",
+  "q": "Systemy do elektronicznego obiegu dokumentów (Informatyzacja przedsiębiorstw)",
+  "a": "Elektroniczny obieg to przekazywanie, rejestrowanie i zatwierdzanie dokumentów w firmie za pomocą systemu informatycznego (z historią zmian i uprawnieniami). Główne komponenty: DMS (system zarządzania dokumentami — przechowywanie, katalogowanie, wyszukiwanie, wersjonowanie) oraz Workflow / BPM (system zarządzania przepływem pracy — sterowanie zadaniami między ludźmi, np. przekazywanie do kolejnego kroku lub akceptacji zależnie od danych w dokumencie)."
+},
+{
+  "id": "usuniete-04",
+  "q": "System informacyjny a system informatyczny — definicje i różnice",
+  "a": "System informacyjny (pojęcie szersze) to zbiór ludzi, procedur, danych i narzędzi służących do gromadzenia, przetwarzania i przekazywania informacji — nie musi wykorzystywać komputerów. System informatyczny (pojęcie węższe, część systemu informacyjnego) wykorzystuje sprzęt, oprogramowanie, bazy danych i sieci do automatycznego przetwarzania, przechowywania i przesyłania danych."
+},
+{
+  "id": "usuniete-05",
+  "q": "OpenMP i MPI — standardy programowania równoległego",
+  "a": "OpenMP i MPI to standardy programowania równoległego służące do przyspieszania obliczeń. OpenMP wykorzystuje wątki na wielu rdzeniach jednego komputera ze wspólną pamięcią (np. dyrektywy kompilatora). MPI (Message Passing Interface) uruchamia procesy na wielu procesorach lub osobnych komputerach w klastrze (pamięć rozproszona), komunikując się przez jawne przesyłanie komunikatów/danych."
+},
+{
+  "id": "usuniete-06",
+  "q": "Liczba zespolona — definicja i zastosowanie",
+  "a": "Rozszerzenie liczb rzeczywistych o jednostkę urojoną i, dla której i^2 = -1 (postać algebraiczna: z = a + bi). Pozwala m.in. rozwiązywać równania bez rozwiązań w R oraz liczyć pierwiastki z liczb ujemnych (np. sqrt(-1) = i), a w inżynierii upraszcza analizę sygnałów (FFT), obwodów AC i obrotów."
+}
+
+
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "subject": "Android",
+  "cards": [
+{
+  "id": "android-01",
+  "q": "Architektura aplikacji w Androidzie",
+  "a": "Opiera się na rozdzieleniu warstw i odpowiedzialności (najczęściej MVVM), bez logiki i pobierania danych w warstwie prezentacji: prezentacja (wyświetlanie stanu i akcje), domena (reguły biznesowe), dane (repozytoria spinające różne źródła). W MVVM: Model — dane i logika dostępu; View — widok; ViewModel — stan i logika jego zmiany (nie zna widoku, przechowuje dane krótkotrwałe/rotacyjne, w Androidzie przez LiveData)."
+},
+{
+  "id": "android-02",
+  "q": "Zarządcy układu w Androidzie",
+  "a": "Zarządcy układu w Androidzie określają, jak elementy UI są rozmieszczane, wyrównywane i skalowane; tworzy się je w pliku XML. ConstraintLayout — standardowy płaski układ oparty o rozmieszczenie na więzach (start/end/top/bottom do rodzica lub innego widoku), pozwala unikać głębokiego zagnieżdżania i układa elementy względem innych. LinearLayout — układa dzieci w jednym rzędzie lub kolumnie (orientation horizontal / vertical), przy czym zagnieżdżamy układy. FrameLayout — układamy jeden element na drugi. TableLayout — jako tabela. RecyclerView — do tworzenia list, tworzy tyle widoków, ile trzeba + mały zapas, i używa ich."
+},
+{
+  "id": "android-03",
+  "q": "ADB (Android Debug Bridge)",
+  "a": "ADB (Android Debug Bridge) – narzędzie terminala do sterowania telefonem lub emulatorem z komputera; instalujemy nim aplikacje, czytamy logi i przesyłamy pliki. Klient – wywołujemy go my. Serwer – proces na komputerze. Daemon – proces działający na urządzeniu, który odbiera i wykonuje polecenia."
+},
+{
+  "id": "android-04",
+  "q": "REST w Androidzie",
+  "a": "REST w Androidzie oznacza komunikację aplikacji z backendem po HTTP i jego metodach (GET, POST, PUT, DELETE), najczęściej w formacie JSON. Aplikacja jest klientem: wysyła żądania (np. przez Retrofit/OkHttp) asynchronicznie poza wątkiem UI, a serwer przetwarza dane i zwraca odpowiedź."
+},
+{
+  "id": "android-05",
+  "q": "Elementy interfejsu Android",
+  "a": "TextView (wyświetlanie tekstu), EditText (edycja tekstu), Button (wyzwala akcje przez OnClickListener), ImageView (grafiki), CheckBox / RadioButton / Switch (wybór stanu lub opcji), ProgressBar (ładowanie), RecyclerView (wydajna lista oparta na ViewHolder)."
+},
+{
+  "id": "android-06",
+  "q": "Struktura projektu aplikacji mobilnej Android",
+  "a": "res/layout – pliki XML układów ekranów i wierszy; res/values – pliki XML z wartościami do wyświetlania (np. strings, colors, themes); res/drawable – grafiki i ikony; app/src/main/java – kod aplikacji; AndroidManifest.xml – punkt wejścia, uprawnienia (np. INTERNET), ustawienia aplikacji oraz deklaracja wszystkich ekranów/komponentów."
+},
+{
+  "id": "android-07",
+  "q": "Wykonywanie zadań w tle w Androidzie",
+  "a": "Do wykonywania zadań w tle używa się przenoszenia wątków i pracy asynchronicznej dla wolnych lub niezależnych operacji (np. pobierania). Główny wątek rysuje ekran — jego zablokowanie powoduje brak reakcji (ANR). Thread wykonuje jedno zadanie i kończy pracę; HandlerThread ma pętlę wiadomości i żyje, dopóki go nie zatrzymamy."
+},
+{
+  "id": "android-08",
+  "q": "Sposoby trwałego przechowywania danych",
+  "a": "Room (SQLite) – lokalna baza relacyjna z mapowaniem obiektowym: Entity (encje), DAO (zapytania), RoomDatabase (tworzenie i łączenie z bazą), Repository (spina źródła danych i operacje, np. zapis/odczyt listy), ViewModel (trzyma stan i wywołuje operacje na repozytorium). Plik w pamięci wewnętrznej – prywatne dane/cache aplikacji. Backend – wysyłka i synchronizacja danych na serwer. SharedPreferences – małe pary klucz–wartość do prostych ustawień lub stanów."
+},
+{
+  "id": "android-09",
+  "q": "Warstwy systemów mobilnych",
+  "a": "Sprzętowa; jądro (zarządzanie procesami, pamięcią i sterownikami); HAL (ujednolicone interfejsy do sprzętu); środowisko uruchomieniowe (np. ART oraz biblioteki natywne); framework aplikacji (gotowe klasy i usługi dla programisty); aplikacje systemowe i użytkownika."
+},
+{
+  "id": "android-10",
+  "q": "Przesyłanie danych między elementami aplikacji",
+  "a": "Intent – między ekranami (pary klucz–wartość w extra), uruchamianie przez startActivity(intent), odbiór przez getIntent(). Zwracanie wyniku: setResult(RESULT_OK, intent) + finish(), odbiór w poprzednim ekranie przez ActivityResultLauncher ze sprawdzeniem kodu i reakcją. Dodatkowo można współdzielić ViewModel (np. między Fragmentami)."
+},
+{
+  "id": "android-11",
+  "q": "Podstawowe komponenty aplikacji Android",
+  "a": "Activity – pojedynczy ekran z własnym cyklem życia; stan trzyma się w ViewModel. Service – długotrwałe operacje bez własnego interfejsu, domyślnie działa na głównym wątku, więc ciężkie zadania trzeba wrzucać na osobny wątek. BroadcastReceiver – reagowanie na rozgłoszenia systemowe lub aplikacyjne. ContentProvider – udostępnianie ustrukturyzowanych danych innym aplikacjom."
+},
+{
+  "id": "android-12",
+  "q": "Android SDK w kontekście deklaratywnego podejścia do UI",
+  "a": "W ujęciu wykładowym deklaratywne UI w Androidzie to opisywanie układu w XML (co ma być na ekranie; obiekty tworzy SDK przy setContentView). Podejście programowe (imperatywne) buduje obiekty krok po kroku w kodzie. W praktyce dominuje podejście mieszane (szkielet z XML, zmiany i logika w Javie), a we współczesnym ekosystemie pojęcie deklaratywnego UI bywa też łączone z Jetpack Compose."
+},
+{
+  "id": "android-13",
+  "q": "Cykl życia aktywności w Androidzie",
+  "a": "onCreate() – wywoływane raz (inicjalizacja); onStart() – ekran widoczny; onResume() – ekran aktywny na pierwszym planie; onPause() – przesłonięcie/zejście z pierwszego planu (powrót zwykle przez onResume()); onStop() – ekran niewidoczny; onRestart() – powrót z zatrzymania przed onStart(); onDestroy() – zniszczenie aktywności (niekoniecznie całej aplikacji)."
+},
+{
+  "id": "android-14",
+  "q": "Flutter — idea i struktura projektu",
+  "a": "Framework (język Dart) do budowania aplikacji na wiele platform z jednego kodu źródłowego. Główne elementy projektu: lib/ (kod aplikacji, start w main.dart), test/ (testy jednostkowe i widgetów), integration_test/ (testy integracyjne/E2E), assets/ (zasoby np. obrazy, czcionki — rejestrowane w pubspec.yaml) oraz katalogi platformowe (android/, ios/, web/ itd. z konfiguracją i kodem natywnym)."
+},
+{
+  "id": "android-15",
+  "q": "Elementy interfejsu (widgety) we Flutterze",
+  "a": "We Flutterze interfejs buduje się z widgetów (StatelessWidget oraz StatefulWidget do stanów). Elementy treści i akcji: Text, TextField, ElevatedButton, Image, Icon. Układy (rozmieszczenie): Column (pion), Row (poziom), Stack (nakładanie jeden na drugim). Listy: ListView / ListView.builder (leniwe ładowanie długich list). Nawigacja: Navigator / GoRouter (często w szkielecie Scaffold)."
+}
+
+  ]
+}

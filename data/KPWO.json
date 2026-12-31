@@ -1,0 +1,21 @@
+{
+  "subject": "Komponentowe podejście do wytwarzania oprogramowania",
+  "cards": [
+{
+  "id": "sf-01",
+  "q": "MVC i cykl życia aplikacji (na przykładzie Salesforce / Lightning)",
+  "a": "MVC rozdziela aplikację na Model (dane i reguły), View (prezentacja) oraz Controller (warstwa pośrednicząca z logiką i operacjami na modelu). W Salesforce Lightning: Model to obiekty i rekordy (obiekt ≈ tabela, pole ≈ kolumna), View to HTML komponentu (lub inne widoki), a logikę/sterowanie realizuje JS oraz Apex. Ogólny cykl życia: uruchomienie → inicjalizacja → działanie → uśpienie → zakończenie. W Salesforce: uruchomienie → wyświetlenie widoku → akcja → kod (JS/Apex) → operacja na danych (z triggerami) → aktualizacja widoku."
+},
+{
+  "id": "sf-02",
+  "q": "Logika biznesowa na poziomie platformy (np. Force.com / Salesforce)",
+  "a": "Zestaw reguł pilnujący spójności danych, wyliczający wartości i uruchamiający automatyczne reakcje. Warstwa danych: typy pól, wymagane pola, unikalność i relacje. Reguły poprawności: warunki sprawdzane przed zapisem (blokują zapis przy błędzie). Formuły: pola wyliczane dynamicznie na podstawie innych pól (zwykle tylko do odczytu). Procesy pracy/automatyzacja: reakcje na utworzenie, edycję lub usunięcie rekordu (np. Flows, Apex Triggers)."
+},
+{
+  "id": "sf-03",
+  "q": "Język programowania Apex (Salesforce)",
+  "a": "Silnie typowany, obiektowy język platformy Salesforce (składniowo bliski Javie), kompilowany i wykonywany po stronie serwerów. Wspiera klasy, interfejsy, dziedziczenie, wyjątki i kolekcje. Zapewnia SOQL (zapytania do obiektów), DML (insert, update, delete itp.) oraz triggery (kod przed/po operacjach na rekordach). Działa w ramach transakcji objętych limitami zasobów (governor limits), więc np. unika się SOQL/DML wewnątrz pętli."
+}
+
+  ]
+}

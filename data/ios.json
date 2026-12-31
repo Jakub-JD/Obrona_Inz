@@ -1,0 +1,41 @@
+{
+  "subject": "IOS",
+  "cards": [
+{
+  "id": "ios-01",
+  "q": "Core Data w iOS",
+  "a": "Framework Apple do zarządzania grafem obiektów i utrwalania ich stanu (nie tylko baza danych; pod spodem może używać m.in. SQLite). Definiuje się encje, atrybuty i relacje (Xcode generuje klasy), a operacje wykonuje się na kontekście (NSManagedObjectContext), do którego dostęp daje np. kontroler stosu / NSPersistentContainer."
+},
+{
+  "id": "ios-02",
+  "q": "SwiftUI: zasada działania, kontenery i zarządzanie stanem",
+  "a": "Deklaratywny framework Apple do budowy UI (opisujesz wygląd dla danego stanu, a framework sam przelicza różnice zamiast ręcznego aktualizowania jak w UIKit). Widok to struct implementujący body. Kontenery: VStack/HStack/ZStack (pion, poziom, warstwy), List (zoptymalizowana lista), NavigationStack (stos nawigacji i pasek). Stan: @State (lokalny), @Binding (dwukierunkowe wiązanie przez $ do stanu rodzica), @StateObject (tworzy i utrzymuje ObservableObject przez cykl życia), @ObservedObject (obserwuje istniejący obiekt i może go zmieniać), @Published (pola wymuszające odświeżenie UI), @Environment (wartości systemowe/środowiska), @EnvironmentObject (współdzielony obiekt w hierarchii)."
+},
+{
+  "id": "ios-03",
+  "q": "Układanie elementów w iOS: SwiftUI vs UIKit (Auto Layout)",
+  "a": "SwiftUI jest deklaratywne (kontenery i modyfikatory): VStack/HStack/ZStack (pion, poziom, warstwy), Spacer (rozpycha wolne miejsce), .frame() (rozmiar), .padding() (marginesy), List (zoptymalizowana lista), LazyVStack/LazyHStack/LazyVGrid/LazyHGrid (leniwe listy i siatki tworzone na bieżąco; brak zwykłych VGrid/HGrid). UIKit jest imperatywne: pozycjonowanie przez Auto Layout (ograniczenia/constraints definiujące rozmiar i położenie względem innych widoków)."
+},
+{
+  "id": "ios-04",
+  "q": "Gesty w iOS (SwiftUI i UIKit): typy, priorytety i przesunięcia",
+  "a": "Gesty umożliwiają dodatkowe interakcje z elementem UI z własną implementacją. W SwiftUI określasz ich typ, parametry i priorytet (np. .gesture(), .highPriorityGesture(), .simultaneousGesture() — decdują o tym, kto wygrywa konflikt np. ze scrollowaniem). Przykłady: TapGesture, LongPressGesture, DragGesture. Przesunięcie na listach w SwiftUI realizuje się m.in. przez .swipeActions / .onDelete, a w UIKit istnieje osobny UIGestureRecognizer (obok m.in. UITapGestureRecognizer, UIPanGestureRecognizer)."
+},
+{
+  "id": "ios-05",
+  "q": "Storyboard w Xcode (iOS / UIKit)",
+  "a": "Wizualny edytor interfejsu dla UIKit pozwalający projektować wiele ekranów i przejścia między nimi na jednym płótnie. Kluczowe elementy: sceny (pojedynczy ekran z hierarchią widoków), segue (strzałka opisująca typ przejścia), IBOutlet (referencja/dostęp do elementu UI w kodzie) oraz IBAction (metoda obsługująca zdarzenie). W większych zespołach bywa problematyczny przy merge w Git."
+},
+{
+  "id": "ios-06",
+  "q": "SwiftData i SQLite w iOS",
+  "a": "SwiftData to nowszy od Core Data framework Apple do utrwalania danych, mocniej zintegrowany ze SwiftUI i z prostszą składnią (modele definiuje się jako klasy z makrem @Model). Pod spodem może korzystać z SQLite — lekkiej relacyjnej bazy danych, w której przechowuje się dane m.in. przez SwiftData lub Core Data. ModelContext pośredniczy między kodem a magazynem/bazą, a @Query pobiera obiekty danego typu (z opcjonalnymi filtrami/sortowaniem) i automatycznie aktualizuje dane."
+},
+{
+  "id": "ios-07",
+  "q": "Mapy i lokalizacje w iOS: MapKit, CoreLocation i przeliczanie kliknięcia",
+  "a": "Mapy obsługuje MapKit (wyświetlanie map, pinezek i tras), a współrzędne GPS zapewnia CoreLocation (tryby: jednorazowo/na żądanie, ciągłe lub w tle, z odpowiednimi zgodami w Info.plist). Na mapie można dodać gest dotknięcia (np. w SwiftUI z MapReader/MapProxy lub w UIKit przez MKMapView.convert), który przelicza kliknięty punkt na współrzędne geograficzne."
+}
+
+  ]
+}
