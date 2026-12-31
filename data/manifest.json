@@ -22,6 +22,11 @@
     "pawcho.json",
     "podstawyAplikacjiInternetowych.json",
     "programowanieAplikacjiInternetowych.json",
-    "szkieletyProgramisyczne.json"
+    "szkieletyProgramisyczne.json",
+    "dotNet.json",
+    "java.json",
+    "swift.json",
+    "systemyOperacyjne.json",
+    "zaawansowanaJava.json"
   ]
 }
