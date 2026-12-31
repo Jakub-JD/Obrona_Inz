@@ -1,0 +1,146 @@
+{
+  "subject": "Systemy operacyjne",
+  "cards": [
+{
+  "id": "os-01",
+  "q": "Zakleszczenie procesów (deadlock)",
+  "a": "Sytuacja w OS, DB lub aplikacjach wielowątkowych, w której procesy czekają na siebie nawzajem w nieskończoność (np. A ma plik 1 i czeka na 2, B ma plik 2 i czeka na 1). Warunki Coffmana: wyłączność zasobu, trzymanie i czekanie, brak wywłaszczania, oczekiwanie cykliczne. Radzenie sobie: łamanie warunków (np. stała kolejność pobierania zasobów), wykrywanie i przerwanie/rollback, ignorowanie."
+},
+{
+  "id": "os-02",
+  "q": "Problem ucztujących filozofów",
+  "a": "Klasyczny problem synchronizacji przy dzieleniu ograniczonych zasobów (N filozofów, N widelców; do jedzenia potrzeba 2). Deadlock: wszyscy naraz chwytają lewy widelec i czekają na prawy. Zagłodzenie: stół działa, ale konkretny filozof nie łapie obu naraz (np. 2 i 4 na zmianę blokują 3). Rozwiązania: złamanie 4. warunku Coffmana (np. kolejność/asymetria), arbiter/semafor (max N-1), atomowe pobranie obu widelców. Haczyk: brak deadlocka nie gwarantuje braku zagłodzenia."
+},
+{
+  "id": "os-03",
+  "q": "Procesy a wątki",
+  "a": "Proces to uruchamiany program z własną, izolowaną przestrzenią adresową i zasobami, a wątek to najmniejsza jednostka wykonawcza procesu. Wiele wątków może działać w ramach jednego procesu (każdy ma własny stos, licznik rozkazów i rejestry, dzieląc pamięć procesu). Liczba jednocześnie (równolegle) działających wątków zależy od liczby wątków sprzętowych w CPU."
+},
+{
+  "id": "os-04",
+  "q": "Sekcja krytyczna, semafory i mutex",
+  "a": "Sekcja krytyczna to fragment kodu z dostępem do współdzielonych zasobów, w którym naraz może działać tylko jeden wątek (brak ochrony daje wyścig/race condition, np. dwa wątki czytają tę samą wartość i zamiast +20 wychodzi +10). Semafor to licznik wolnych miejsc (wait: >0 zmniejsza i wpuszcza; signal: zwalnia): binarny (0/1 – 1 wątek) i licznikowy (0..N – N wątków). Mutex to blokada na wyłączność z własnością – odblokować może go tylko wątek, który go zajął. Błędna implementacja prowadzi do zakleszczenia (deadlock) lub zagłodzenia (starvation)."
+},
+{
+  "id": "os-05",
+  "q": "Komunikacja międzyprocesowa (IPC)",
+  "a": "Mechanizm wymiany danych między kilkoma procesami pomimo izolowanej przestrzeni adresowej. Potoki: jednokierunkowy strumień. Kolejki komunikatów: procesy wrzucają i odbierają paczki. Pamięć dzielona: procesy mapują ten sam obszar RAM (wymaga synchronizacji, np. mutex/semafor)."
+},
+{
+  "id": "os-06",
+  "q": "Procesy",
+  "a": "Proces to program uruchomiony w pamięci z własną, izolowaną przestrzenią adresową i przydzielonymi zasobami. Obejmuje m.in. kod, dane, przestrzeń adresową, stan, priorytet, uprawnienia oraz wątki (PCB przechowuje jego metadane). Haczyk: proces nie wykonuje instrukcji sam — robią to jego wątki."
+},
+{
+  "id": "os-07",
+  "q": "Indeksowa organizacja pamięci (alokacja indeksowa)",
+  "a": "Metoda przydzielania bloków pliku na dysku, w której plik ma blok indeksowy z adresami bloków danych (może być rozrzucony po dysku i daje dostęp bezpośredni przez indeks). Wada: narzut na blok indeksowy (nieopłacalne dla małych plików). Dla porównania: ciągła – bloki obok siebie; listowa/łączona – każdy blok wskazuje na kolejny."
+},
+{
+  "id": "os-08",
+  "q": "Programowe tworzenie procesów",
+  "a": "Mechanizm, w którym istniejący proces (rodzic) uruchamia nowy proces (dziecko). W Linuxie: fork() klonuje proces rodzica (w praktyce z Copy-on-Write), exec() podmienia obraz pamięci dziecka na inny program, a waitpid() pozwala rodzicowi zebrać kod wyjścia i uniknąć procesu zombie. W Windowsie odpowiednikiem jest m.in. CreateProcess()."
+},
+{
+  "id": "os-09",
+  "q": "Programowe tworzenie i przetwarzanie wątków",
+  "a": "Mechanizm, w którym proces uruchamia wewnątrz swojej przestrzeni adresowej wątki wykonujące zadania (współdzielą kod/stertę/zasoby, ale mają własny stos i rejestry), a system/program zarządza ich cyklem życia, synchronizacją i zakończeniem (np. pthread_create/join, std::thread, CreateThread). Haczyk: błąd pamięci w wątku może położyć cały proces."
+},
+{
+  "id": "os-10",
+  "q": "Graf przydziału zasobów (RAG)",
+  "a": "Graf skierowany modelujący powiązania między procesami a zasobami w celu wykrywania zakleszczeń. Krawędź P -> R oznacza żądanie zasobu, a R -> P oznacza przydział zasobu procesowi. Brak cyklu = brak deadlocku; cykl przy 1 instancji zasobu = deadlock; cykl przy wielu instancjach = deadlock możliwy (wymaga dalszej analizy)."
+},
+{
+  "id": "os-11",
+  "q": "Programowa obsługa sekcji krytycznych",
+  "a": "Kontrola dostępu do współdzielonego zasobu (m.in. przez mutexy i semafory binarne/licznikowe). Mutex ma własność (zwalnia wątek, który zablokował), semafor to licznik dopuszczający dostęp, gdy licznik > 0. Warunki poprawności: wzajemne wykluczanie, postęp oraz ograniczone czekanie (brak zagłodzenia)."
+},
+{
+  "id": "os-12",
+  "q": "Indeksowa organizacja systemu plików",
+  "a": "Każdy plik ma strukturę/blok indeksowy (np. tablicę numerów bloków danych w inode), co zapewnia szybki dostęp swobodny i nie wymaga ciągłego wolnego miejsca na dysku. Dla większych plików stosuje się poziomy pośrednie (pojedyncze, podwójne, potrójne pośrednictwo) lub extents. Koszt: narzut pamięciowy/dyskowy na indeksy."
+},
+{
+  "id": "os-13",
+  "q": "Listowa organizacja systemu plików",
+  "a": "Bloki pliku tworzą listę jednokierunkową rozrzuconą po dysku: każdy blok trzyma dane oraz numer/wskaźnik następnego. Nie wymaga ciągłej przestrzeni, ale dostęp do n-tego elementu jest wolny (trzeba przejść poprzednie), a awaria wskaźnika może urwać resztę pliku."
+},
+{
+  "id": "os-15",
+  "q": "Dziennikowy system plików",
+  "a": "Najpierw zapisuje zamiar zmiany w dzienniku (logu), a dopiero potem modyfikuje właściwe struktury na dysku, co pozwala szybko przywrócić spójność po awarii. Tryby: tylko metadane (szybsze, pilnuje struktur, ale dane mogą być niespójne) oraz pełny (dane i metadane — najbezpieczniejszy, ale najwolniejszy)."
+},
+{
+  "id": "os-16",
+  "q": "Organizacja oraz algorytmy wymiany stron pamięci wirtualnej",
+  "a": "Pozwala uruchamiać programy większe niż RAM: pamięć wirtualna dzieli się na strony, RAM na ramki, a brakujące strony czekają na dysku i są dociągane na żądanie. Gdy brakuje ramek, wypycha się wybrane strony: FIFO (najdłużej w RAM), LRU (najdawniej używana / najdłużej nieużywana), OPT (najpóźniej potrzebna w przyszłości — teoretyczny ideał)."
+},
+{
+  "id": "os-17",
+  "q": "Anomalia Belady'ego",
+  "a": "Zwiększenie liczby ramek pamięci RAM powoduje więcej błędów stron, a nie mniej. Występuje w algorytmie FIFO, natomiast nie występuje w LRU ani OPT."
+},
+{
+  "id": "os-18",
+  "q": "Podstawy operacji wejścia-wyjścia",
+  "a": "Sposób komunikacji OS z urządzeniami i przesyłania danych. Sterownik umożliwia systemowi obsługę sprzętu, a bufor to pamięć tymczasowa na dane w trakcie transferu. Przerwania: urządzenie (przez kontroler) sygnalizuje zakończenie, a CPU odbiera wynik. Odpytywanie (polling): CPU w pętli sprawdza rejestr gotowości. (DMA: transfer bloków do RAM bez udziału CPU)."
+},
+{
+  "id": "os-19",
+  "q": "Algorytmy planowania operacji dyskowych",
+  "a": "Decydują o kolejności obsługi żądań na dysku, żeby ograniczyć ruch głowicy. FIFO: po kolei jak przyszły. SSTF: najbliższe żądanie względem pozycji głowicy. SCAN: jedzie w jedną stronę, obsługując żądania po drodze, potem zawraca."
+},
+{
+  "id": "os-20",
+  "q": "Drzewo procesów",
+  "a": "Hierarchiczna struktura pokazująca relacje rodzic -> dziecko między procesami. Każdy proces (poza pierwszym, np. init/systemd) ma swojego rodzica i może tworzyć potomków (np. przez fork() i exec())."
+},
+{
+  "id": "os-21",
+  "q": "Biblioteki statyczne i współdzielone - użycie",
+  "a": "Paczki gotowego kodu, z których korzysta program. Statyczne: kopiują potrzebne funkcje do pliku binarnego podczas linkowania (brak zależności przy starcie). Współdzielone: łączone przy uruchamianiu (lub w locie), nie są kopiowane do programu — oszczędzają miejsce i ułatwiają aktualizacje."
+},
+{
+  "id": "os-22",
+  "q": "Uprawnienia systemów plików (podstawowe, rozszerzone, ACL) oraz rodzaje plików w Linuxie",
+  "a": "Określają, kto (użytkownik, grupa, inni) i jak może korzystać z zasobu. Podstawowe: r (odczyt), w (zapis), x (wykonanie; w katalogu wymagane do wejścia/przejścia). Rozszerzone: SUID (prawa właściciela), SGID (prawa grupy / dziedziczenie grupy katalogu), Sticky bit (ochrona usuwania w katalogu). ACL: dodatkowe reguły dla konkretnych użytkowników/grup. Typy plików: - zwykły, d katalog, l dowiązanie symboliczne, c/b urządzenia znakowe/blokowe, p potok (FIFO), s gniazdo."
+},
+{
+  "id": "os-23",
+  "q": "Przerwanie w systemie komputerowym",
+  "a": "Sygnał zmuszający CPU do chwilowego przerwania bieżącego zadania, zapisania kontekstu i uruchomienia procedury obsługi (ISR), po czym wraca do przerwanej pracy. Sprzętowe: z kontrolerów urządzeń (np. zegar, dysk). Programowe: wywołane przez kod (np. wywołania systemowe, wyjątki)."
+},
+{
+  "id": "os-24",
+  "q": "Zamek mutex",
+  "a": "Mechanizm synchronizacji zapewniający, że do sekcji krytycznej (współdzielonego zasobu) w danym momencie ma dostęp tylko jeden wątek lub proces. Po założeniu blokady inne wątki czekają, aż zwolni ją dokładnie ten sam wątek, który ją zajął."
+},
+{
+  "id": "os-26",
+  "q": "chmod i chown w Linuxie",
+  "a": "chmod zmienia uprawnienia (r=4 odczyt, w=2 zapis, x=1 wykonanie/przejście; suma nnn dla właściciela, grupy i innych, np. r-x=5; na katalogu bez x nie wejdziesz i nie pobierzesz pełnych metadanych). chown zmienia właściciela i opcjonalnie grupę (chown właściciel:grupa plik; z -R rekurencyjnie dla katalogu)."
+},
+{
+  "id": "os-27",
+  "q": "Problem głodzenia",
+  "a": "Sytuacja, w której gotowy proces lub wątek bardzo długo albo wcale nie dostaje CPU lub zasobu, bo inne mają stale wyższy priorytet (np. procesy o niskim priorytecie są ciągle wypychane). Rozwiązania: starzenie (stopniowe podnoszenie priorytetu) oraz bardziej sprawiedliwe kolejkowanie (np. FIFO/rotacja)."
+},
+{
+  "id": "os-28",
+  "q": "fork(), wait() i exec() przy tworzeniu procesów",
+  "a": "fork() tworzy proces potomny (niemal kopia rodzica, start za wywołaniem, własny PID; zwraca PID dziecka rodzicowi, 0 dziecku, -1 przy błędzie; w praktyce z Copy-on-Write). wait() usypia rodzica do zakończenia potomka (bez niego działają równolegle). exec() podmienia obraz procesu na nowy program."
+},
+{
+  "id": "os-29",
+  "q": "Strumienie, potoki, filtry, cytowanie, kontrola procesów i środowisko w Bashu",
+  "a": "Przekierowania: > nadpisuje stdout, >> dopisuje, < podaje stdin, 2> kieruje stderr. Potok (|) łączy wyjście z wejściem; filtry: grep, sort, uniq (zwykle po sort). Globbing: *, ?, [abc]. Cytowanie: '...' dosłownie, \"...\" z rozwijaniem zmiennych. Procesy: & (tło), Ctrl+C (SIGINT), Ctrl+Z (SIGTSTP), bg/fg, kill PID (domyślnie SIGTERM). Zmienne: a=1 (bez spacji, lokalna), export b=2 (środowiskowa dla potomnych). bash skrypt.sh odpala podpowłokę."
+},
+{
+  "id": "os-30",
+  "q": "Program make i pliki Makefile",
+  "a": "make automatyzuje budowanie projektów (głównie C/C++) na podstawie reguł, zależności i poleceń z pliku Makefile. Przebudowuje tylko cele, których zależności są nowsze (kompilacja przyrostowa). W regule cel: zależności kolejne linie poleceń muszą zaczynać się od TAB, np. program: main.o funkcje.o -> gcc main.o funkcje.o -o program; main.o: main.c -> gcc -c main.c."
+}
+
+  ]
+}

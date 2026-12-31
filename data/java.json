@@ -1,0 +1,91 @@
+{
+  "subject": "Programowanie obiektowe w java",
+  "cards": [
+{
+  "id": "java-01",
+  "q": "Parametryzacja typów w Java",
+  "a": "Pozwala pisać klasy, interfejsy i metody generyczne niezależne od typu danych (bezpieczeństwo typów bez rzutowania). Ograniczenia przez extends (np. <T extends Number>). Przykłady: class Pudelko<T> oraz public static <T> T funkcja(List<T> lista). Nie można parametryzować typów prostych — używa się klas opakowujących (np. int -> Integer) z powodu type erasure."
+},
+{
+  "id": "java-02",
+  "q": "Adaptery w obsłudze zdarzeń w Java",
+  "a": "Klasa implementująca interfejs *Listener pustymi metodami; dziedziczy się po niej (extends) i nadpisuje tylko te metody, których faktycznie potrzebujemy."
+},
+{
+  "id": "java-03",
+  "q": "Polimorfizm w Java (skrót)",
+  "a": "Wielopostaciowość — ta sama nazwa wykonuje różne zadania zależnie od kontekstu. Dynamiczny: @Override w podklasie, referencja typu rodzica wskazuje na obiekt dziecka (LSP). Statyczny: przeciążanie (overloading) — ta sama nazwa metody, ale inne typy lub liczba argumentów."
+},
+{
+  "id": "java-04",
+  "q": "Klasy anonimowe w Java",
+  "a": "Klasa bez nazwy, którą definiujemy i od razu instancjonujemy (new Typ() { ... }). Przydatna przy jednorazowym użyciu; musi wskazywać typ bazowy (interfejs lub klasę/adapter)."
+},
+{
+  "id": "java-05",
+  "q": "Metody wstrzymywania watków w Javie",
+  "a": "Thread t = new Thread(...) tworzy wątek. Thread.sleep(ms) usypia bieżący wątek (nie zwalnia monitora). t.join() czeka na zakończenie pracy wątku t. t.start() uruchamia nowoutworzony wątek do działania."
+},
+{
+  "id": "java-06",
+  "q": "Parametryzacja typów w kolekcjach itp kolekcje",
+  "a": "Parametryzacja typów w kolekcjach wymusza sprawdzanie typów na etapie kompilacji. Mówimy kolekcji, jaki typ danych ma przechowywać. Operujemy tylko na typach złożonych, nie prostych (np. int -> Integer). Stosujemy w <>."
+},
+{
+  "id": "java-07",
+  "q": "Opisz obsługę wyjątków",
+  "a": "Mechanizm przechwytywania i reagowania na błędy w czasie wykonywania kodu bez zabijania całego programu. try { ... } catch (Wyjatek e) { ... } finally { ... } (wykonuje się zawsze). throw — wyrzucamy wyjątek; throws — oznaczamy funkcję, która może wyrzucić dany wyjątek."
+},
+{
+  "id": "java-08",
+  "q": "Co to jest wątek i jak się go tworzy w Javie?",
+  "a": "Wątek to najmniejsza jednostka wykonawcza w ramach procesu. Runnable zadanie = () -> { ... } — implementacja zadania do wykonania; Thread t = new Thread(zadanie) — nowy wątek wykonujący zadanie; t.start() — uruchomienie wątku."
+},
+{
+  "id": "java-09",
+  "q": "Jak działają kolekcje? Wymień i opisz podstawowe interfejsy i klasy kolekcji",
+  "a": "Kolekcja to zestaw interfejsów, implementacji i algorytmów do przechowywania i przetwarzania grup obiektów. Collection — bazowy kontrakt; List — kolejność indeksowana; Set — zbiór unikalnych wartości; Map — pary klucz-wartość (poza Collection); Queue/Deque — kolejki FIFO / LIFO."
+},
+{
+  "id": "java-10",
+  "q": "Jak zapisać i odczytać tekst z pliku?",
+  "a": "Małe/średnie pliki: Path sciezka, Files.writeString(sciezka, ...), String tresc = Files.readString(sciezka, ...), List<String> lines = Files.readAllLines(sciezka, ...). Strumieniowo: BufferedWriter bw = Files.newBufferedWriter(...), bw.write(...), bw.newLine(); BufferedReader br = Files.newBufferedReader(...), String linia; while ((linia = br.readLine()) != null) { ... } — bufory w try-catch (najlepiej try-with-resources)."
+},
+{
+  "id": "java-11",
+  "q": "Jak działają strumienie bajtowe? Jakie znasz ich typy?",
+  "a": "Przesyłają dane po kolei jako surowe bajty (8 bitów), więc nadają się do dowolnych danych. read() zwraca kolejny bajt (0-255, -1 = koniec), write() zapisuje bajt. Przykłady: FileInputStream / FileOutputStream (pliki), Socket.getInputStream() / getOutputStream() (sieć), Buffered*Stream, Data*Stream, Object*Stream."
+},
+{
+  "id": "java-12",
+  "q": "Jak można przechować właściwości aplikacji Java w plikach?",
+  "a": "Właściwości aplikacji Java zapisujemy w plikach .properties, które przechowują wartości w formie klucz-wartość. Otwieramy plik, ładujemy go do obiektu klasy Properties (load/store) i pobieramy z niego właściwości (np. getProperty())."
+},
+{
+  "id": "java-14",
+  "q": "Jakie znasz metody synchronizacji wątków?",
+  "a": "Synchronizacja — ochrona przed wyścigiem, gdy kilka wątków zmienia te same dane. synchronized — przy metodzie/bloku, tylko jeden wątek może używać jej jednocześnie. wait() — zatrzymuje wątek (w synchronized) do momentu wybudzenia. notify() — budzi wątek czekający na tym obiekcie. volatile — modyfikator pola: zmiana jest widoczna dla innych wątków."
+},
+{
+  "id": "java-15",
+  "q": "Wyrażenie lambda",
+  "a": "Funkcja anonimowa (nienazwana) do przekazywania zachowania jako argumentu — np. do sortowania (Comparator) lub jako kod wątku (Runnable). Składnia: (a, b) -> { ...; } (wymaga interfejsu funkcyjnego)."
+},
+{
+  "id": "java-16",
+  "q": "HTTP w Javie",
+  "a": "HttpServer — klasa do tworzenia serwera HTTP (routing, wysyłanie odpowiedzi). HttpClient — klient HTTP. HttpRequest — budowanie zapytania. HttpResponse — odbiór odpowiedzi z client.send(request, BodyHandlers.ofString())."
+},
+{
+  "id": "java-17",
+  "q": "Interfejsy funkcyjne",
+  "a": "Interfejsy z dokładnie jedną metodą abstrakcyjną (@FunctionalInterface). Pozwalają utworzyć obiekt typu interfejsu z jedną logiką — można go zapisać lambdą, a kompilator podstawia ją pod tę jedną metodę."
+},
+{
+  "id": "java-18",
+  "q": "Trwałe przechowywanie danych w Javie",
+  "a": "Trwałe przechowywanie danych w Javie wykonujemy jako zapis do pliku (np. strumienie, NIO, serializacja) albo do baz danych (np. JDBC lub narzędzia ORM, takie jak Hibernate)."
+}
+
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "subject": "Zaawansowana Java",
+  "cards": [
+{
+  "id": "zjava-01",
+  "q": "Wady i zalety biblioteki Lombok",
+  "a": "Lombok generuje kod w czasie kompilacji przez adnotacje (@Getter, @Setter, @Builder, @NoArgsConstructor, @Data). Zalety: mniej powtarzalnego kodu, wygodne wzorce (np. builder). Wady: ukryty kod, trudniejsze debugowanie, pułapki @Data/@EqualsAndHashCode (np. w JPA) oraz zależność od kompilatora i IDE/CI."
+},
+{
+  "id": "zjava-02",
+  "q": "Wstrzykiwanie zależności (Dependency Injection) w Javie / Springu",
+  "a": "Wzorzec (element IoC): klasa dostaje zależności z zewnątrz zamiast tworzyć je sama; w Springu zarządza nimi kontener IoC. Sposoby: przez konstruktor (przy 1 konstruktorze Spring dobiera beany automatycznie), przez setter lub @Autowired. Beany oznacza się m.in. przez @Component albo @Bean w konfiguracji. Spring skanuje aplikację, tworzy i wstrzykuje beany, a potem obsługuje ruch (np. żądania i odpowiedzi)."
+},
+{
+  "id": "zjava-03",
+  "q": "Wykorzystanie plików XML w Javie",
+  "a": "W Javie XML służy do wymiany danych i zapisu konfiguracji (np. pom.xml). DocumentBuilder (DOM) ładuje cały plik do pamięci jako drzewo. JAXB wiąże obiekty z XML (marshalling / unmarshalling). SAX to strumieniowy parser zdarzeniowy (mało pamięci przy dużych plikach)."
+},
+{
+  "id": "zjava-04",
+  "q": "Bezpieczeństwo w Javie",
+  "a": "Nie ufaj danym z zewnątrz i waliduj po stronie serwera (parametryzowanie zapytań SQL przeciw SQL Injection). Nie przechowuj jawnych haseł (haszowanie, np. BCrypt/Argon2). Uwierzytelnianie i autoryzacja (np. Spring Security). Sekrety (hasła, klucze) trzymaj poza kodem — np. w zmiennych środowiskowych lub secret managerze."
+}
+
+
+  ]
+}

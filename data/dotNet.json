@@ -1,0 +1,47 @@
+{
+  "subject": "Architektura i programowanie w .NET",
+  "cards": [
+{
+  "id": "dotnet-01",
+  "q": "C# — różnica między fields a properties",
+  "a": "Pole (field) to zwykła zmienna w klasie. Właściwość (property) to kontrolowany dostęp do danych — wygląda jak zmienna, ale działa jak para metod (get przy odczycie, set przy przypisaniu). Pozwala na logikę/walidację, osobne modyfikatory dostępu (np. private set) oraz inicjalizację przez init."
+},
+{
+  "id": "dotnet-02",
+  "q": "Kontekst BD w Entity Framework (DbContext)",
+  "a": "DbContext to pośrednik między obiektami C# a bazą danych — pozwala pracować na obiektach, a EF generuje SQL. Klasy dziedziczą po DbContext i definiują DbSet<T> (odpowiedniki tabel). Operacje wykonuje się na instancji, np. db.Tabela.Add() i db.SaveChanges()."
+},
+{
+  "id": "dotnet-03",
+  "q": "Metody asynchroniczne w C# (async / await)",
+  "a": "Pozwalają wykonywać operacje (głównie I/O) bez blokowania wątku wywołującego — aplikacje nie zamarzają i lepiej skalują obciążenie. async oznacza metodę z operacją asynchroniczną; await zawiesza wykonanie na Task/Task<T> i zwalnia wątek, a po zakończeniu zadania wznawia metodę (niekoniecznie na tym samym wątku)."
+},
+{
+  "id": "dotnet-04",
+  "q": "Różnica między Razor Pages a MVC w .NET",
+  "a": "Oba służą m.in. do generowania stron HTML na serwerze w ASP.NET Core. MVC dzieli według roli (Model, View, Controller). Razor Pages dzieli według strony — każda strona ma widok (.cshtml) i obok klasę z logiką (PageModel)."
+},
+{
+  "id": "dotnet-05",
+  "q": "Inferencja typu zmiennej w C#",
+  "a": "Kompilator ustala typ na podstawie kontekstu w czasie kompilacji (to nie typowanie dynamiczne). var działa dla zmiennych lokalnych i wymaga inicjalizacji (nie można bez wartości ani z samym null). Przykład: Student s = new(); — target-typed new (typ znany z lewej strony)."
+},
+{
+  "id": "dotnet-06",
+  "q": "Metody wirtualne w C#",
+  "a": "Metody w klasie bazowej (virtual), które klasa pochodna może nadpisać (override). O wywołanej wersji decyduje rzeczywisty typ obiektu, a nie typ referencji/zmiennej (polimorfizm czasu wykonania; wspiera stosowanie LSP)."
+},
+{
+  "id": "dotnet-07",
+  "q": "Obiekty DTO (Data Transfer Object) i modele pośrednie",
+  "a": "DTO to prosty obiekt tylko do przenoszenia danych (bez logiki biznesowej, gdy chcemy przekazać tylko część danych). Model pośredniczący jest dopasowany do konkretnej warstwy lub zadania: encja — zapis w bazie danych, model domenowy — logika biznesowa, ViewModel — dane potrzebne do widoku."
+},
+{
+  "id": "dotnet-08",
+  "q": "Sekrety w .NET (Secret Manager / User Secrets)",
+  "a": "Mechanizm do lokalnego przechowywania haseł i kluczy poza repozytorium. Inicjalizacja: dotnet user-secrets init, zapis: dotnet user-secrets set \"Api:Key\" \"abc\" (oraz list, remove). Dane trafiają do secrets.json w profilu użytkownika (plain text). Odczyt przez IConfiguration (automatycznie w Development dla builderów) lub ConfigurationBuilder z .AddUserSecrets<T>()."
+}
+
+
+  ]
+}

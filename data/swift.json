@@ -1,0 +1,107 @@
+{
+  "subject": "Swift",
+  "cards": [
+{
+  "id": "swift-01",
+  "q": "Zmienne, stałe i inferencja typów w Swift",
+  "a": "var definiuje zmienną, a let stałą (preferowaną domyślnie). Inferencja typów oznacza, że kompilator sam wyznacza typ na podstawie przypisanej wartości; jawną adnotację typu można dodać (a przy pustych kolekcjach lub uściśleniu typu, np. Float, bywa wymagana)."
+},
+{
+  "id": "swift-02",
+  "q": "Struktury (struct) w Swift — cechy i rodzaje",
+  "a": "Struct to złożony typ wartościowy (właściwości i metody), przekazywany jako kopia (z Copy-on-Write dla kolekcji) i bez dziedziczenia. Warianty obejmują m.in. zwykłe struktury oraz struktury generyczne (np. struct Box<T>); modyfikacja pól w metodzie wymaga mutating."
+},
+{
+  "id": "swift-03",
+  "q": "Instrukcje warunkowe w Swift ",
+  "a": "if/else wymaga klamr {}. Operator trójargumentowy: warunek ? a : b. switch musi być wyczerpujący (np. default lub pełny enum), nie ma niejawnego fallthrough (wymusza go słowo fallthrough). guard wymusza wczesne wyjście (return/throw/break), gdy warunek nie jest spełniony. if let oraz guard let bezpiecznie rozwijają Optional (guard zostawia rozwiniętą wartość w dalszym zakresie)."
+},
+{
+  "id": "swift-04",
+  "q": "Typy opcjonalne w Swift",
+  "a": "Typ opcjonalny (np. String?) przechowuje wartość danego typu albo nil, chroniąc przed użyciem braku wartości tam, gdzie wymagana jest konkretna wartość. Bezpieczne rozpakowanie zapewniają if let, guard let, ?? (wartość domyślna) i ?.; wymuszone ! powoduje crash (fatal error), gdy w środku jest nil."
+},
+{
+  "id": "swift-05",
+  "q": "Przekazywanie parametrów w funkcji Swift",
+  "a": "Parametry mają etykiety argumentów przy wywołaniu (np. add(a: 2, b: 3)); znak _ pomija etykietę (add(2, 3)). Funkcje mogą mieć parametry domyślne, które można pominąć przy wywołaniu. inout pozwala zmodyfikować zmienną (copy-in, copy-out) i wymaga przekazania jej z & (nie działa bez inout). Klasy przekazują kopię referencji (zmiana właściwości działa bez inout), a inout pozwala podmienić sam obiekt, na który wskazuje zmienna."
+},
+{
+  "id": "swift-06",
+  "q": "Struktura i klasa w Swift",
+  "a": "Główna różnica między strukturą a klasą to semantyka: struct to typ wartościowy (przekazywana jest kopia), a class to typ referencyjny. Przy let: struktura blokuje zmianę pól (i całej wartości), natomiast klasa blokuje podmianę referencji, ale nie blokuje zmiany jej właściwości var."
+},
+{
+  "id": "swift-07",
+  "q": "Funkcja w Swift(deklaracja, wypisanie)",
+  "a": "Parametry funkcji mają etykiety argumentów przy wywołaniu: func add(a: Int, b: Int) -> Int -> add(a: 2, b: 3). Znak _ pomija etykietę: func add(_ a: Int, _ b: Int) -> Int -> add(2, 3). Funkcje mogą mieć parametry domyślne, które można pominąć. inout umożliwia zmianę zmiennej (copy-in, copy-out — po wykonaniu funkcji wraca i podmienia wartość): func zmien(value: inout Int) {}, var a = 10, zmien(&a). Znak & przy inout to obowiązkowy znacznik dla zmiennej var (nie surowy wskaźnik C). Wypisanie wyniku robi się przez print(add(a: 2, b: 3)) (samo print(add) wypisze opis funkcji, nie wynik)."
+},
+{
+  "id": "swift-08",
+  "q": "Dziedziczenie klas - metoda inicjalizacyjna w Swift",
+  "a": "Dziedziczenie w Swifcie polega na utworzeniu nowej klasy na bazie innej klasy posiadającej jej pola i metody (można dziedziczyć tylko po 1 klasie). Przy inicjalizacji (init) trzeba najpierw zainicjalizować pola podklasy, a następnie wywołać inicjalizator klasy bazowej super.init(...); nadpisanie init z nadklasy wymaga override."
+},
+{
+  "id": "swift-09",
+  "q": "Opisz funkcję filter() w Swift",
+  "a": "Funkcja .filter to metoda kolekcji w Swifcie (Array, Set, Dictionary), która zwraca nową kolekcję z elementami spełniającymi warunek, np. liczby.filter { $0 > 3 }. Dla słownika można użyć $0.key i $0.value albo nazwanych parametrów z in: { liczba in liczba > 3 } oraz { (klucz, wartosc) in wartosc > 3 }."
+},
+{
+  "id": "swift-10",
+  "q": "Co robi reduce() w Swift",
+  "a": "Reduce to metoda kolekcji i sekwencji zwijająca wszystkie elementy w jedną wartość (przyjmuje wartość początkową i domknięcie łączące). W domknięciu pierwszy parametr to poprzednia wartość/akumulator, a drugi to bieżący element: np. reduce(wartośćPoczątkowa) { $0 + $1 } lub reduce(wartośćPoczątkowa) { (l1, l2) in l1 * l2 }."
+},
+{
+  "id": "swift-11",
+  "q": "Krotka w swift i jak sie ją definiuje",
+  "a": "Krotka to uporządkowany zestaw wartości wielu typów, np. (Int, String, ...), służący m.in. do łączenia wartości lub zwracania wielu wyników z funkcji w jednej wartości. Dostęp przez indeks (krotka.0, krotka.1) lub etykiety (np. let krotka: (l: Int, s: String) = (1, \"a\"), krotka.l). Dekompozycja let (liczba, tekst) = krotka tworzy 2 stałe, a let (_, tekst) = krotka pozwala zignorować element."
+},
+{
+  "id": "swift-12",
+  "q": "Enum w Swift",
+  "a": "Typ wyliczeniowy definiujący skończony zestaw przypadków (np. enum Nazwa { case jeden, dwa, trzy }). Obsługuje surowe wartości tego samego typu (np. enum Nazwa: Int { case jeden = 1, dwa = 2, trzy = 3 }). Nazwa.jeden ma typ Nazwa, a Nazwa.jeden.rawValue zwraca 1."
+},
+{
+  "id": "swift-13",
+  "q": "Funkcja map() w Swift",
+  "a": "Metoda kolekcji i sekwencji, która przekształca każdy element i zwraca nową kolekcję tej samej długości (np. liczby.map { \"nr \\($0)\" } lub liczby.map { liczba in liczba * liczba }). Wewnątrz domknięcia można pisać zwykły kod, np. if/else (z zwróceniem wartości w każdej gałęzi)."
+},
+{
+  "id": "swift-14",
+  "q": "Protokoły w Swift",
+  "a": "Zestawy wymagań (własności, metod, inicjalizatorów), które musi spełnić typ adoptujący (struct, class lub enum). Protokół nie przechowuje stanu, tylko definiuje co typ ma posiadać (domyślne implementacje można dodać przez extension)."
+},
+{
+  "id": "swift-15",
+  "q": "Podstawowe typy w Swift",
+  "a": "Typy proste: Int, Double/Float, Bool, String, Character; kolekcje: Array (typ złożony), Set (unikalne wartości), Dictionary (pary klucz–wartość); oraz Optional (wartość lub nil). Swift nie ma niejawnej konwersji typów (np. przy dodawaniu Int i Double trzeba ręcznie skonwertować), ale wspiera inferencję typów."
+},
+{
+  "id": "swift-16",
+  "q": "Licznik ARC w Swift",
+  "a": "Automatic Reference Counting — mechanizm zarządzania pamięcią dotyczący tylko klas (nie struct/enum). Zlicza mocne referencje do instancji i zwalnia ją, gdy licznik spadnie do 0 (podobnie do std::shared_ptr w C++, ale bez osobnego GC). Cykle rozwiązuje się przez weak/unowned."
+},
+{
+  "id": "swift-17",
+  "q": "Struktura i wartość obliczana w Swift",
+  "a": "Struktura (struct) to złożony typ wartościowy z własnymi polami i metodami; przy przypisaniu lub przekazaniu do funkcji kopiowana jest wartość (nie ARC). Wartość obliczana (computed property, np. var pole: Double { szerokość * wysokość }) nie przechowuje stanu w pamięci, tylko liczy go dynamicznie; może mieć set zmieniający inne pola."
+},
+{
+  "id": "swift-18",
+  "q": "Literały i funkcje na stringach w swift",
+  "a": "String jest kolekcją Character. Literały: zwykły \"...\", interpolacja \"\\(a + b)\", wieloliniowy \"\"\"...\"\"\", surowy #\"...\"# (interpolacja \\#(...)). Wybrane składowe: count, isEmpty, uppercased(), contains(...), hasPrefix(...), hasSuffix(...), split(separator:). Brak indeksowania Int — używa String.Index, np. text[text.index(text.startIndex, offsetBy: x)]."
+},
+{
+  "id": "swift-19",
+  "q": "Domknięcia w Swift",
+  "a": "Funkcje bez nazwy (typ referencyjny, przechwytujące otoczenie), które można zapisać w zmiennej, przekazać do funkcji lub zwrócić. Przydatne w funkcjach wyższego rzędu (sorted, map, reduce), np. liczby.sorted { $0 < $1 } lub { a, b in a < b }."
+},
+{
+  "id": "swift-20",
+  "q": "Kolekcje w Swift (skrót)",
+  "a": "Główne kolekcje (value types, mutowalne przez var): Array ([Int], uporządkowana), Set<Typ> (nieuporządkowana, unikalne wartości Hashable) oraz Dictionary ([String: Int], pary klucz–wartość). Dodatkowo String zachowuje się jak kolekcja znaków Character."
+}
+
+
+  ]
+}
