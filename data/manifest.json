@@ -27,6 +27,11 @@
     "java.json",
     "swift.json",
     "systemyOperacyjne.json",
-    "zaawansowanaJava.json"
+    "zaawansowanaJava.json",
+    "android.json",
+    "czlowiekKomputer.json",
+    "ios.json",
+    "KPWO.json",
+    "usuniete.json"
   ]
 }
